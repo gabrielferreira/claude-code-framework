@@ -1,5 +1,7 @@
 ---
 description: Audita developer experience — scripts, configs, docs, hooks, setup
+trigger: Início de sessão, mudanças em scripts/configs
+default-required: recommended
 model: haiku
 model-rationale: leitura e checklist simples, sem julgamento subjetivo
 worktree: false

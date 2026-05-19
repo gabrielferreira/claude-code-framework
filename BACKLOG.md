@@ -1,6 +1,6 @@
 # Backlog — claude-code-framework
 
-> Última atualização: 2026-05-13 (OP5 implementado: STATE.md gitignored por padrão para isolamento multi-dev)
+> Última atualização: 2026-05-19 (audit projeto downstream → CE7/CE8/CE9/CE10 adicionados para reduzir boilerplate do CLAUDE.md)
 
 ## Pendentes
 
@@ -8,6 +8,10 @@
 
 | ID | Item | Sev. | Impacto | Superfície | Destino | Compat. | Tipo | Est. | Deps | Origem |
 |----|------|------|---------|-----------|---------|---------|------|------|------|--------|
+| CE7 | **Auto-geração das tabelas de Skills e Agents no CLAUDE.md**: marcadores `<!-- skills-table:start/end -->` envolvem região auto-gerada a partir do frontmatter de cada SKILL.md/agent.md. Frontmatter ganha `default-required:` e `trigger:`. `scripts/gen-registry.sh` (overwrite) gera as tabelas; setup chama in-place; update Fase 5b detecta divergência e oferece aplicar. Override via seção opcional `## Skills — overrides do projeto`. Elimina drift estrutural (CLAUDE.md hoje mostra 20 skills enquanto system-reminder lista 50+). Detalhes em `.claude/item-specs/CE7.md`. | 🟠 | 👤 Usuário | 🔺 Fluxo | 📦 Projeto | ⚠️ Migravel | Feature | 12h | — | Audit projeto downstream 2026-05-19 |
+| CE8 | **Framework defaults via `@import`**: blocos boilerplate do CLAUDE.template (Output/concisão, scope guardrail, PR rules, skills-as-prerequisite, modelos para sub-agents, orquestração de agents) movidos para `defaults/{nome}.md` (novo diretório, strategy `overwrite`). CLAUDE.template referencia via `@.claude/framework-defaults/{nome}.md`. Setup copia os defaults; update mantém sincronizados (overwrite). Reduz CLAUDE.template de 435→~200 linhas (alvo do `Simplify.md` 2d-residuo) e propaga atualização de estilo central via `/update-framework`. Cobre sugestões 1, 5, 7, 8, 10, 13 do audit. | 🟠 | 👤 Usuário | 🔺 Fluxo | 📦 Projeto | ⚠️ Migravel | Refactor | 10h | CE9 (para projetos antigos) | Audit projeto downstream 2026-05-19 |
+| CE9 | **Content patches direcionados a CLAUDE.md (exceção ao `manual`)**: hoje a Fase 3.2b aplica content patches apenas em arquivos `structural` — CLAUDE.md (strategy `manual`) fica de fora e só recebe adições, nunca remoções (AUDIT_DETAILS l.117). Resultado: CLAUDE.md velhos só crescem. Estender a Fase 3.2b para tratar CLAUDE.md como **exceção explícita**: quando o migration declara um content patch com `target: CLAUDE.md`, o update mostra diff ("este bloco foi extraído para `defaults/X.md` — remover daqui e adicionar a linha `@.claude/framework-defaults/X.md`?") e aplica só com aprovação do dev. Mantém a invariante "CLAUDE.md nunca é alterado silenciosamente" mas habilita migração guiada de blocos. **Cobre dois grupos de blocos:** (a) blocos extraídos para `defaults/` por CE8 (novos `@import`); (b) **blocos legados que já saíram do `CLAUDE.template.md` mas ainda estão presentes em projetos antigos** — confirmado em audit downstream: RPI, classificação Pequeno/Médio/Grande/Complexo, context budget table, scope guardrail, contagens, etc. (sintomas 2/3/4/5 do audit). Migration declara `target: CLAUDE.md` + bloco + ação (remover / substituir / referenciar skill). Pré-requisito do CE8 para projetos antigos. | 🟠 | 👤 Usuário | 🔺 Fluxo | 📦 Projeto | ⚠️ Migravel | Feature | 8h | — | Audit projeto downstream 2026-05-19 |
+| CE10 | **Polimento CLAUDE.template — worktrees, verificação proativa, antes de commitar**: (1) seção "Worktrees e subagents" separar regras (framework) de comandos shell (operacional); (2) "Verificação proativa (início de sessão)" reduzir parte universal para `defaults/` e manter `{Adaptar}` só para regras de domínio; (3) "Antes de commitar" consolidar como pointer puro para skill `definition-of-done` (remover duplicação de checklist). Cobre sugestões 9, 11, 12. | 🟡 | 👤 Usuário | 🔺 Fluxo | 📦 Projeto | ✅ Aditivo | Refactor | 3h | CE8 | Audit projeto downstream 2026-05-19 |
 
 ### Fase 2 — Autonomia & Automação
 
@@ -125,20 +129,29 @@ Itens que foram avaliados e descartados conscientemente — mantidos aqui para e
 
 Ordem recomendada para os itens pendentes, agrupada por impacto e interdependências.
 
-### Wave 1 — Qualidade e manutenção
+### Wave 1 — Redução de boilerplate no CLAUDE.md (audit downstream 2026-05-19)
+
+| Ordem | ID | Motivo |
+|-------|-----|--------|
+| 1 | **CE9** | Content patches direcionados a CLAUDE.md — pré-requisito de CE8 para projetos antigos não ficarem com defaults duplicados. Mexe em update-framework (mecânica core). |
+| 2 | **CE7** | Auto-gen das tabelas de Skills/Agents — maior alavanca (elimina drift estrutural). Independente de CE8/CE9 tecnicamente, mas ganho real só com CE9 disponível para projetos antigos. Spec em `.claude/item-specs/CE7.md`. |
+| 3 | **CE8** | Framework defaults via `@import` — depois que CE9 existe, mover blocos boilerplate para `defaults/` e reduzir CLAUDE.template para ~200 linhas. |
+| 4 | **CE10** | Polimento worktrees/verificação proativa/antes de commitar — encadeia após CE8 (mesmos arquivos). |
+
+### Wave 2 — Qualidade e manutenção
 
 | Ordem | ID | Motivo |
 |-------|-----|--------|
 | 1 | **TQ6** | Revisão ortográfica — sem deps, qualidade geral. |
 | 2 | **OP3** | Unificar templates-light em condicional — elimina divergência. Deps: MO9 ✅. |
 
-### Wave 2 — Autonomia de fluxo
+### Wave 3 — Autonomia de fluxo
 
 | Ordem | ID | Motivo |
 |-------|-----|--------|
 | 1 | **AU5** | Skill `/babysit-pr` — muda significativamente o fluxo pós-PR do dev; independente, sem deps. |
 
-### Wave 3 — Distribuição e escala (quando houver demanda)
+### Wave 4 — Distribuição e escala (quando houver demanda)
 
 | ID | Nota |
 |----|------|

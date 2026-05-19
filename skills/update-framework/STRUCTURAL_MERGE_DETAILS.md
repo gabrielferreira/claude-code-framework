@@ -113,6 +113,75 @@ Apos o merge structural, verificar se o migration desta versao contem **content 
 
 ---
 
+## 3.2b.CLAUDE Aplicar content patches direcionados a CLAUDE.md (excecao ao `manual`)
+
+CLAUDE.md tem strategy `manual` no MANIFEST: o framework nunca altera o arquivo automaticamente. Mas blocos extraidos para skills/docs/defaults seguem em CLAUDE.md de projetos antigos — `/update-framework` so adiciona secoes faltantes, nunca remove conteudo legado. Esta sub-fase e a unica excecao ao `manual`: permite remover blocos via patches **declarados explicitamente em migration** e **sempre com aprovacao do dev** (mesmo com `--yes`).
+
+### Pre-condicao
+
+Executar esta sub-fase **apenas se** o migration desta versao tem secao `### 🔧 Content patches — CLAUDE.md (manual, opt-in)`. Se nao tem, skip silencioso.
+
+### Diferencas do 3.2b normal
+
+| Aspecto | 3.2b (structural) | 3.2b.CLAUDE (CLAUDE.md) |
+|---|---|---|
+| Quando aplica | Apos Fase 3.2 (structural merge) | Apos Fase 3.3 (diff manual de CLAUDE.md) |
+| Default de aprovacao | Pergunta `[S/n/ver diff]` | **Sempre** pergunta, mesmo com `--yes` |
+| Matching | Por header H2/H3 + texto literal | Por header H2/H3 (loose) + heuristica de tamanho |
+| Backup | Fase 3.2 Passo 1 ja fez | Backup individual por patch |
+| Em caso de nao-match | Skip silencioso | Registrar "patch nao aplicado — bloco nao encontrado" |
+| Iteracao | 1 arquivo por patch | Iterar por todos os CLAUDE.md (L0 e L2+ se monorepo) |
+
+### Receita
+
+Para cada patch com `target: CLAUDE.md` declarado no migration:
+
+1. **Identificar arquivos-alvo:**
+   - CLAUDE.md L0 (raiz do projeto) — sempre
+   - Se monorepo (detectado na Fase 0): cada `{sub}/CLAUDE.md` listado em `## Monorepo` do CLAUDE.md L0
+2. **Para cada CLAUDE.md identificado:**
+   a. **Tentar match:** aplicar o `match` declarado (regex multi-line ou header H2/H3). Se NAO match → registrar `skip: bloco nao encontrado em {path}` e continuar para proximo patch.
+   b. **Backup individual:** copiar `{path}` para `.claude/.update-backup/{tag}/CLAUDE.md.{patch-id}` ANTES de qualquer alteracao.
+   c. **Mostrar ao dev:**
+      - Bloco encontrado (com linhas no arquivo)
+      - Acao proposta (remover / substituir / inserir `@import`)
+      - Rationale do patch ("este bloco saiu porque vive em `.claude/skills/X/README.md`")
+      - Pointer a inserir no lugar (se declarado)
+   d. **Perguntar:** `Aplicar este patch? [s/n/ver diff completo]`
+      - `s` → aplicar substituicao
+      - `n` → registrar "patch nao aplicado por escolha do dev" e seguir
+      - `ver diff completo` → mostrar diff colorido full (texto antes + depois) e perguntar novamente
+   e. **Se aplicar:** validar resultado (ver Verificacao abaixo). Se passar → seguir. Se falhar → restaurar do backup e registrar como erro.
+
+### Actions suportadas
+
+| Action | Comportamento |
+|---|---|
+| `remove` | Remover o bloco. Se `pointer` declarado, inserir essa linha no lugar. |
+| `replace` | Substituir o bloco por `replacement` (texto custom). |
+| `replace-with-import` | Substituir o bloco pela linha `@.claude/framework-defaults/{name}.md`. Modo usado quando CE8 disponibiliza defaults. |
+
+### Verificacao pos-patch (por arquivo tocado)
+
+Apos aplicar TODOS os patches em um CLAUDE.md, validar:
+
+1. **Headers obrigatorios preservados:** confirmar que o arquivo ainda tem `# CLAUDE.md`, `## Comandos`, `## Skills` (ou variantes), `## Agents` (ou variantes). Lista canonica em MANIFEST.md.
+2. **Estrutura intacta:** code fences balanceados (`` ``` `` em pares), sem linhas em branco multiplas em cascata (>3 consecutivas), sem trailing whitespace nas linhas tocadas.
+3. **Tamanho razoavel:** arquivo nao reduziu mais que 50% — se reduziu, alertar dev ("Aplicacao dos patches reduziu CLAUDE.md em X%. Verifique se nao perdeu conteudo importante. Continuar? [s/n]").
+
+Se qualquer verificacao falha → restaurar de TODOS os backups daquele arquivo (ordem reversa) e reportar.
+
+### Relatorio
+
+Registrar no relatorio final do update:
+- Patches aplicados (com path e patch-id)
+- Patches nao aplicados (com motivo: nao-match / dev escolheu nao / erro)
+- Tamanho antes/depois de cada CLAUDE.md tocado
+
+> **Por que existe:** projetos antigos acumulam blocos boilerplate (RPI, classificacao, context budget, scope guardrail, contagens) que ja vivem em skills/docs canonicas. Sem este mecanismo, CLAUDE.md so cresce — `/update-framework` adiciona mas nunca remove. Esta sub-fase e a unica via segura para limpar blocos legados sem violar a invariante "CLAUDE.md nunca e alterado silenciosamente".
+
+---
+
 ## 3.5 Verificacao pos-aplicacao (OBRIGATORIA)
 
 Apos aplicar TODOS os merges structural (Fase 3.2), rodar esta verificacao automatica antes de qualquer outra fase:

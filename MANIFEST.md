@@ -106,6 +106,20 @@ Docs têm conteúdo genérico do framework + customizações do projeto.
 | `docs/PROTECT_BACKLOG_HOOK.md` | `docs/PROTECT_BACKLOG_HOOK.md` | structural | full |
 | `docs/VERIFY_HOOK.md` | `docs/VERIFY_HOOK.md` | structural | full |
 | `docs/SKILLS_GUIDE.md` | `docs/SKILLS_GUIDE.md` | structural | full |
+| `docs/REGISTRY_AUTOGEN.md` | `docs/REGISTRY_AUTOGEN.md` | overwrite | core |
+
+### Framework defaults (overwrite)
+
+Blocos boilerplate do CLAUDE.md mantidos como arquivos centralizados — projeto importa via `@import`. Atualização propaga via `/update-framework`. **Não distribuídos via `manual` para CLAUDE.md** — vivem em diretório próprio (`.claude/framework-defaults/`).
+
+| Path no projeto | Template source | Estratégia | Tier |
+|---|---|---|---|
+| `.claude/framework-defaults/output-concision.md` | `defaults/output-concision.md` | overwrite | core |
+| `.claude/framework-defaults/orchestration.md` | `defaults/orchestration.md` | overwrite | core |
+| `.claude/framework-defaults/model-selection.md` | `defaults/model-selection.md` | overwrite | core |
+| `.claude/framework-defaults/pr-rules.md` | `defaults/pr-rules.md` | overwrite | core |
+| `.claude/framework-defaults/proactive-verification.md` | `defaults/proactive-verification.md` | overwrite | core |
+| `.claude/framework-defaults/pre-commit-gates.md` | `defaults/pre-commit-gates.md` | overwrite | core |
 
 ### GitHub configs (structural)
 
@@ -133,6 +147,14 @@ Scripts podem ter checks evolutivos adicionados pelo projeto.
 | `scripts/reports.sh` | `scripts/reports.sh` | manual | full |
 | `scripts/reports-index.js` | `scripts/reports-index.js` | manual | full |
 | `scripts/backlog-report.cjs` | `scripts/backlog-report.cjs` | manual | full |
+
+### Scripts (overwrite)
+
+Scripts que são tools do framework — projetos não customizam, recebem atualização direta via `/update-framework`.
+
+| Path no projeto | Template source | Estratégia | Tier |
+|---|---|---|---|
+| `scripts/gen-registry.sh` | `scripts/gen-registry.sh` | overwrite | core |
 
 ### Migrations (overwrite)
 

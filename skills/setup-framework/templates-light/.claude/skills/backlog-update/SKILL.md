@@ -1,6 +1,8 @@
 ---
 name: backlog-update
 description: Atualiza o backlog do projeto (adicionar, concluir, atualizar itens)
+trigger: Vai atualizar o backlog?
+default-required: always
 user_invocable: true
 ---
 <!-- framework-tag: v2.51.0 framework-file: light:skills/backlog-update/SKILL.md -->

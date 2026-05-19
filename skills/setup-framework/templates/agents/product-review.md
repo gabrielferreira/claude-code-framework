@@ -1,5 +1,7 @@
 ---
 description: Revisa specs e implementacao contra o PRD pai e valida cobertura de requisitos de produto
+trigger: Ao concluir feature, verificar cobertura PRD→specs
+default-required: recommended
 model: sonnet
 model-rationale: Validacao estruturada de specs contra PRD com criterios claros de cobertura e completude.
 worktree: false

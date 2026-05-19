@@ -1,5 +1,7 @@
 ---
 description: Varre o repositório em busca de vulnerabilidades de segurança e gera relatório estruturado
+trigger: Itens SEC*, mudanças em auth/payments/middleware
+default-required: always
 model: opus
 model-rationale: Seguranca tem consequencia real de erro — requer correlacionar findings entre vetores de ataque e julgar severidade.
 worktree: false

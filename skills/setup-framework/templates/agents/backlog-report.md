@@ -1,5 +1,7 @@
 ---
 description: Analisa o backlog e gera relatório consolidado com status do projeto
+trigger: Início de sessão, sob demanda
+default-required: recommended
 model: sonnet
 model-rationale: Analisa tendencias, velocidade e blockers com heuristicas estruturadas — vai alem de leitura simples.
 worktree: false

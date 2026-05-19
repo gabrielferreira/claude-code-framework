@@ -1,3 +1,9 @@
+---
+name: execution-plan
+description: Plano escrito decompondo em waves de execucao
+trigger: Item médio+ (3+ arquivos, 1h+)?
+default-required: always
+---
 <!-- framework-tag: v2.51.0 framework-file: skills/execution-plan/README.md -->
 
 # Execution Plan — Plano de execução obrigatório

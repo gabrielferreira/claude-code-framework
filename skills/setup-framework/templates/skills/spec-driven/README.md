@@ -1,3 +1,9 @@
+---
+name: spec-driven
+description: Classificacao de complexidade e roteamento (quick / spec / multi-spec)
+trigger: Vai implementar qualquer item não-trivial?
+default-required: always
+---
 <!-- framework-tag: v2.51.0 framework-file: skills/spec-driven/README.md -->
 # Skill: Spec-Driven Development — {NOME_DO_PROJETO}
 

@@ -75,14 +75,18 @@ Verificar presenca de cada H2 esperada:
 | Regras de codigo | 🟠 alto | code-quality |
 | Testes | 🟠 alto | testing, coverage-check |
 | Ordem de precedencia (skills) | 🟡 medio | — |
-| Modelos para sub-agents | 🟡 medio | — |
-| Verificacao proativa | 🟡 medio | — |
-| Antes de commitar | 🟡 medio | definition-of-done |
+| Output — concisão obrigatória **OU** `@.claude/framework-defaults/output-concision.md` | 🟡 medio | — |
+| Execução por agents **OU** `@.claude/framework-defaults/orchestration.md` | 🟡 medio | context-fresh, execution-plan |
+| Modelos para sub-agents **OU** `@.claude/framework-defaults/model-selection.md` | 🟡 medio | — |
+| Verificacao proativa **OU** `@.claude/framework-defaults/proactive-verification.md` | 🟡 medio | — |
+| Antes de commitar **OU** `@.claude/framework-defaults/pre-commit-gates.md` | 🟡 medio | definition-of-done |
 | Estrutura | 🟡 medio | — |
 | Padroes | 🟡 medio | — |
 | Worktrees e subagents | 🟡 medio | — |
-| Entrega via Pull Request | 🟠 alto | GIT_CONVENTIONS |
+| Entrega via Pull Request **OU** `@.claude/framework-defaults/pr-rules.md` | 🟠 alto | GIT_CONVENTIONS |
 | Contexto de negocio | ⚪ info | — |
+
+> Para seções com `**OU** @.claude/framework-defaults/...`: presença de **qualquer um dos dois** (header H2 inline OU linha `@import`) satisfaz o check. CLAUDE.md v2.52+ usa `@import` como default; versões anteriores podem ter inline.
 
 > O setup preserva secoes customizadas do CLAUDE.md existente. Se o CLAUDE.md ja existe, aplica como manual (diff + merge seletivo).
 

@@ -1,5 +1,7 @@
 ---
 description: Executa uma task individual de um spec com contexto limpo e focado
+trigger: Despachado pela skill context-fresh para executar tasks individuais
+default-required: if-subagents
 model: sonnet
 model-rationale: Implementacao estruturada seguindo briefing com criterios claros — nao requer raciocinio profundo
 worktree: true

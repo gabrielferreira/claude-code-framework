@@ -91,30 +91,44 @@ Para cada skill core em `[spec-driven, research, definition-of-done, testing, co
 
 ### Categoria 4 — Secoes do CLAUDE.md
 
-Verificar presenca de cada H2 esperada:
+#### 4.1 Marcadores de auto-gen (skills-table, agents-table)
 
-| Secao H2 | Severidade se ausente | Skills/agents que dependem |
-|---|---|---|
-| Skills (mapeamento) | 🔴 critico | Todas as skills |
-| Agents | 🔴 critico | Todos os agents |
-| Comandos | 🔴 critico | verify.sh, testing |
-| Specs e Requisitos | 🔴 critico | spec-creator, backlog-update |
-| Regras de operacao | 🟠 alto | Todas |
-| Mindset por dominio | 🟠 alto | Todas |
-| Regras absolutas de seguranca | 🟠 alto | security-audit |
-| Regras de codigo | 🟠 alto | code-quality |
-| Testes | 🟠 alto | testing, coverage-check |
-| Ordem de precedencia (skills) | 🟡 medio | — |
-| Modelos para sub-agents | 🟡 medio | — |
-| Verificacao proativa | 🟡 medio | — |
-| Antes de commitar | 🟡 medio | definition-of-done |
-| Estrutura | 🟡 medio | — |
-| Padroes | 🟡 medio | — |
-| Worktrees e subagents | 🟡 medio | — |
-| Entrega via Pull Request | 🟠 alto | GIT_CONVENTIONS |
-| Contexto de negocio | ⚪ info | — |
+Verificar se o CLAUDE.md tem os marcadores `<!-- skills-table:start -->`/`<!-- skills-table:end -->` e `<!-- agents-table:start -->`/`<!-- agents-table:end -->`.
 
-> O update nunca remove secoes customizadas do CLAUDE.md. Apenas adiciona as que faltam.
+- **Se tem os 4 marcadores:** rodar `bash scripts/gen-registry.sh --output` (do framework path) e comparar com o conteudo entre marcadores. Se divergir → mostrar diff e oferecer aplicar via content patch CLAUDE.md (sub-fase 3.2b.CLAUDE). Severidade: 🟠 alto (drift entre tabela e skills/agents reais).
+- **Se nao tem marcadores:** projeto esta na versao antiga (tabela estatica). Oferecer migracao via content patch — substituir tabela atual por marcadores + regiao auto-gerada. Severidade: 🟡 medio (funcional, mas drift garantido a cada nova skill/agent).
+- **Tem apenas um par (skills mas nao agents, ou vice-versa):** oferecer adicionar o par faltante. Severidade: 🟡 medio.
+
+#### 4.2 Headers H2 esperados (ou `@import` equivalente)
+
+Verificar presenca de cada H2 esperada **OU** seu `@import` equivalente em `.claude/framework-defaults/`. Em CLAUDE.md v2.52+ a maioria das seções universais vive em defaults importados — qualquer um dos dois conta como presente.
+
+| Secao H2 | `@import` equivalente | Severidade se ausente | Skills/agents que dependem |
+|---|---|---|---|
+| Skills (mapeamento) | — (auto-gen via marcadores) | 🔴 critico | Todas as skills |
+| Agents | — (auto-gen via marcadores) | 🔴 critico | Todos os agents |
+| Comandos | — | 🔴 critico | verify.sh, testing |
+| Specs e Requisitos | — | 🔴 critico | spec-creator, backlog-update |
+| Regras de operacao | — | 🟠 alto | Todas |
+| Mindset por dominio | — | 🟠 alto | Todas |
+| Regras absolutas de seguranca | — | 🟠 alto | security-audit |
+| Regras de codigo | — | 🟠 alto | code-quality |
+| Testes | — | 🟠 alto | testing, coverage-check |
+| Output — concisão obrigatória | `@.claude/framework-defaults/output-concision.md` | 🟡 medio | — |
+| Execução por agents — orquestração | `@.claude/framework-defaults/orchestration.md` | 🟡 medio | context-fresh, execution-plan |
+| Modelos para sub-agents | `@.claude/framework-defaults/model-selection.md` | 🟡 medio | — |
+| Verificacao proativa | `@.claude/framework-defaults/proactive-verification.md` | 🟡 medio | — |
+| Antes de commitar | `@.claude/framework-defaults/pre-commit-gates.md` | 🟡 medio | definition-of-done |
+| Entrega via Pull Request | `@.claude/framework-defaults/pr-rules.md` | 🟠 alto | GIT_CONVENTIONS |
+| Ordem de precedencia (skills) | — | 🟡 medio | — |
+| Estrutura | — | 🟡 medio | — |
+| Padroes | — | 🟡 medio | — |
+| Worktrees e subagents | — | 🟡 medio | — |
+| Contexto de negocio | — | ⚪ info | — |
+
+> Para seções com coluna `@import equivalente`: presença de **qualquer um dos dois** (header H2 inline OU linha `@import`) satisfaz o check. Migração via Patches P7-P12 da migration v2.52.0 transforma inline em `@import`.
+
+> O update nunca remove secoes customizadas do CLAUDE.md silenciosamente. Pode remover blocos legados apenas via **content patches direcionados** declarados em migration (sub-fase 3.2b.CLAUDE no `STRUCTURAL_MERGE_DETAILS.md`), sempre com aprovacao explicita do dev por patch — mesmo com `--yes`.
 
 ### Categoria 5 — Integridade de conteudo
 

@@ -95,6 +95,7 @@ check_nonmd_pair "scripts/verify.sh"                   "$TEMPLATES_DIR/scripts/v
 check_nonmd_pair "scripts/reports.sh"                  "$TEMPLATES_DIR/scripts/reports.sh"
 check_nonmd_pair "scripts/reports-index.js"            "$TEMPLATES_DIR/scripts/reports-index.js"
 check_nonmd_pair "scripts/backlog-report.cjs"          "$TEMPLATES_DIR/scripts/backlog-report.cjs"
+check_nonmd_pair "scripts/gen-registry.sh"             "$TEMPLATES_DIR/scripts/gen-registry.sh"
 
 # ─────────────────────────────────────────────────────────────────────────────
 # C. MANIFEST completeness — every "Template source" entry must exist in templates/
@@ -135,6 +136,7 @@ map_project_path_to_template() {
   case "$proj" in
     .claude/agents/*)     echo "$TEMPLATES_DIR/agents/${proj#.claude/agents/}" ;;
     .claude/skills/*)     echo "$TEMPLATES_DIR/skills/${proj#.claude/skills/}" ;;
+    .claude/framework-defaults/*) echo "$TEMPLATES_DIR/.claude/framework-defaults/${proj#.claude/framework-defaults/}" ;;
     .claude/conventions/*) echo "$TEMPLATES_DIR/.claude/conventions/${proj#.claude/conventions/}" ;;
     .claude/specs/*)      echo "$TEMPLATES_DIR/specs/${proj#.claude/specs/}" ;;
     .claude/prds/*)       echo "$TEMPLATES_DIR/prds/${proj#.claude/prds/}" ;;

@@ -158,7 +158,7 @@ Status: Criado | Atualizado (merge) | Pulado (ja existia) | N/A (modelo externo)
 | component-audit | sonnet | Arquitetura de componentes |
 
 > Modelos dos agents podem ser ajustados editando o campo `model:` no frontmatter de cada `.claude/agents/*.md`.
-> Para sub-agents built-in (Explore, Plan), o Claude segue as diretrizes da secao "Modelos para sub-agents" no CLAUDE.md.
+> Para sub-agents built-in (Explore, Plan), o Claude segue as diretrizes em `.claude/framework-defaults/model-selection.md` (importado no CLAUDE.md via `@import`).
 
 ## Configuracoes aplicadas
 

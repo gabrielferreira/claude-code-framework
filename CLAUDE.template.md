@@ -1,16 +1,7 @@
 <!-- framework-tag: v2.51.0 framework-file: CLAUDE.template.md -->
 # CLAUDE.md — {NOME_DO_PROJETO}
 
-## Output — concisão obrigatória
-
-Toda saída de texto deve ser curta e direta. Verbosidade é custo, não qualidade.
-
-- **Sem preâmbulos.** Nunca "Let me first…", "Now let me look…", "I'll start by…". Substituir por verbo de ação + sujeito: `Lendo rotas de auth…`, `Rodando testes…`
-- **Status em 1 linha.** Descrever o que está fazendo, não por quê.
-- **Sem conclusões óbvias.** Eliminar "Now I have enough context" ou "I can see that".
-- **Reports de sub-agents:** finding + arquivo + linha. Sem intro ou recap do pedido.
-- **Erros/blockers:** direto ao ponto. `FAIL: auth.spec.js:42 — timeout` e não parágrafo explicativo.
-- **Respostas a perguntas:** responder, não narrar. Pergunta curta = resposta curta.
+@.claude/framework-defaults/output-concision.md
 
 ## O que é este projeto
 
@@ -131,39 +122,45 @@ Esta é uma das regras mais importantes do projeto. Testes são escritos **ANTES
 
 ## Skills — ler ANTES de codificar
 
-{Adaptar: adicionar/remover linhas conforme o projeto precisa.}
+> A tabela abaixo é **auto-gerada** pelo `scripts/gen-registry.sh` a partir do frontmatter de cada `.claude/skills/*/SKILL.md` (ou `README.md`). NÃO editar entre os marcadores `<!-- skills-table:start -->` e `<!-- skills-table:end -->` — qualquer edição é sobrescrita na próxima execução do setup/update.
+>
+> Para sobrescrever a obrigatoriedade ou o trigger de uma skill (sem editar o frontmatter da skill), adicionar uma seção `## Skills — overrides do projeto` com tabela `Skill | Obrigatório? | Trigger custom`. O gerador respeita os overrides.
 
+<!-- skills-table:start -->
 | # | Trigger | Skill | Obrigatório? |
 |---|---------|-------|-------------|
-| 1 | Correção trivial (typo, bump, config)? | `/quick` — fast-path sem spec | ⛔ Sempre (se trivial) |
-| 2 | Vai implementar qualquer item não-trivial? | `.claude/skills/spec-driven/README.md` | ⛔ Sempre |
-| 3 | Item Grande/Complexo? Domínio novo? | `.claude/skills/research/README.md` — investigação estruturada antes do planning | ⛔ Sempre (Grande/Complexo) |
-| 4 | Item médio+ (3+ arquivos, 1h+)? | `.claude/skills/execution-plan/README.md` — plano escrito obrigatório ANTES de implementar (decomposição em waves) | ⛔ Sempre |
-| 5 | Item médio+ e projeto usa sub-agents? | `.claude/skills/context-fresh/README.md` — protocolo de despacho context-fresh para sub-agents | ⛔ Sempre (se sub-agents) |
-| 6 | Vai escrever/modificar testes? | `.claude/skills/testing/README.md` | ⛔ Sempre |
-| 7 | Vai criar/modificar rota, endpoint ou service? | `.claude/skills/security-review/README.md` | ⛔ Sempre |
-| 8 | Vai finalizar entrega? | `.claude/skills/definition-of-done/README.md` | ⛔ Sempre |
-| 9 | Vai commitar? | `.claude/skills/docs-sync/README.md` | ⛔ Sempre |
-| 10 | Vai adicionar log ou try/catch? | `.claude/skills/logging/README.md` | Recomendado |
-| 11 | Vai refatorar ou criar módulo novo? | `.claude/skills/code-quality/README.md` | Recomendado |
-| 12 | Vai mexer em tabelas, migrations ou queries? | `.claude/skills/dba-review/README.md` | ⛔ Sempre |
-| 13 | Vai criar/modificar componente visual? | `.claude/skills/ux-review/README.md` | Recomendado |
-| 14 | Vai adicionar integração externa ou mock? | `.claude/skills/mock-mode/README.md` | Recomendado |
-| 15 | Vai mexer em página pública? | `.claude/skills/seo-performance/README.md` | Recomendado |
-| 16 | Vai escrever golden/snapshot tests? | `.claude/skills/golden-tests/README.md` | Recomendado |
-| 17 | Vai validar contratos de API? | `.claude/skills/api-testing/README.md` | Recomendado |
-| 18 | Vai auditar dependencias? | `.claude/skills/dependency-audit/README.md` | Recomendado |
-| 19 | Vai iniciar sessão em feature existente? | `.claude/specs/STATE.md` (retomar de onde parou) | ⛔ Sempre |
-| 20 | Feature com gray areas, domínio novo ou escopo vago? | `/discuss {ID} {Título}` — scout + decisões + spec gerada ao final | Recomendado |
-| 21 | Vai criar nova spec? | `/spec {ID} {Título}` (aceita `--from PROJ-123`) | ⛔ Sempre |
-| 22 | Vai atualizar o backlog? | `/backlog-update {ID} {ação}` | ⛔ Sempre |
-| 23 | Vai definir produto/feature nova? | `/prd {ID} {Titulo}` (aceita `--from` e `--export`) | Recomendado |
-| 24 | Vai investigar bug antes de escalar para engenharia? | `/bug-report {ID} {Titulo}` (aceita `--from` e `--export`) | Recomendado |
-| 25 | Vai iniciar trabalho em projeto desconhecido ou após longa ausência? | `/map-codebase` — mapeamento de stack, arquitetura e convencoes | Recomendado |
-| 26 | Sessão caiu no meio de uma task (crash/timeout/context limit)? | `/resume` — retomada estruturada via STATE.md e execution-plan | ⛔ Sempre |
-| 27 | Vai abrir Pull Request? | `/pr` — preenche PR com contexto de spec + diff, abre via `gh pr create` | Recomendado |
-| 28 | Dev novo no projeto ou retomando após longa ausência? | `/onboarding` — guia contextualizado do fluxo de trabalho deste projeto | Recomendado |
-{29+. Skills específicas do domínio do projeto}
+| 1 | Vai validar contratos de API? | `.claude/skills/api-testing/README.md` | Recomendado |
+| 2 | Vai atualizar o backlog? | `.claude/skills/backlog-update/SKILL.md` | ⛔ Sempre |
+| 3 | Vai investigar bug antes de escalar para engenharia? | `.claude/skills/bug-investigation/SKILL.md` | Recomendado |
+| 4 | Vai refatorar ou criar módulo novo? | `.claude/skills/code-quality/README.md` | Recomendado |
+| 5 | Item médio+ e projeto usa sub-agents? | `.claude/skills/context-fresh/README.md` | ⛔ Sim (se sub-agents) |
+| 6 | Vai mexer em tabelas, migrations ou queries? | `.claude/skills/dba-review/README.md` | ⛔ Sempre |
+| 7 | Vai finalizar entrega? | `.claude/skills/definition-of-done/README.md` | ⛔ Sempre |
+| 8 | Vai auditar dependencias? | `.claude/skills/dependency-audit/README.md` | Recomendado |
+| 9 | Feature com gray areas, domínio novo ou escopo vago? | `.claude/skills/discuss/SKILL.md` | Recomendado |
+| 10 | Vai commitar? | `.claude/skills/docs-sync/README.md` | ⛔ Sempre |
+| 11 | Item médio+ (3+ arquivos, 1h+)? | `.claude/skills/execution-plan/README.md` | ⛔ Sempre |
+| 12 | Vai escrever golden/snapshot tests? | `.claude/skills/golden-tests/README.md` | Recomendado |
+| 13 | Vai adicionar log ou try/catch? | `.claude/skills/logging/README.md` | Recomendado |
+| 14 | Vai iniciar trabalho em projeto desconhecido ou após longa ausência? | `.claude/skills/map-codebase/SKILL.md` | Recomendado |
+| 15 | Vai adicionar integração externa ou mock? | `.claude/skills/mock-mode/README.md` | Recomendado |
+| 16 | Dev novo no projeto ou retomando após longa ausência? | `.claude/skills/onboarding/SKILL.md` | Recomendado |
+| 17 | Vai abrir Pull Request? | `.claude/skills/pr/SKILL.md` | Recomendado |
+| 18 | Vai definir produto/feature nova? | `.claude/skills/prd-creator/SKILL.md` | Recomendado |
+| 19 | Correção trivial (typo, bump, config)? | `.claude/skills/quick/SKILL.md` | ⛔ Sempre (se trivial) |
+| 20 | Item Grande/Complexo? Domínio novo? | `.claude/skills/research/README.md` | ⛔ Sempre (Grande/Complexo) |
+| 21 | Sessão caiu no meio de uma task (crash/timeout/context limit)? | `.claude/skills/resume/SKILL.md` | ⛔ Sempre |
+| 22 | Vai criar/modificar rota, endpoint ou service? | `.claude/skills/security-review/README.md` | ⛔ Sempre |
+| 23 | Vai mexer em página pública? | `.claude/skills/seo-performance/README.md` | Recomendado |
+| 24 | Vai criar nova spec? | `.claude/skills/spec-creator/SKILL.md` | ⛔ Sempre |
+| 25 | Vai implementar qualquer item não-trivial? | `.claude/skills/spec-driven/README.md` | ⛔ Sempre |
+| 26 | Vai escrever/modificar testes? | `.claude/skills/testing/README.md` | ⛔ Sempre |
+| 27 | Atualizar instalacao do framework no projeto | `.claude/skills/update-framework/SKILL.md` | Recomendado |
+| 28 | Converter projeto de modo light para full | `.claude/skills/upgrade-framework/SKILL.md` | Recomendado |
+| 29 | Vai criar/modificar componente visual? | `.claude/skills/ux-review/README.md` | Recomendado |
+<!-- skills-table:end -->
+
+{Adaptar: para sobrescrever defaults, criar seção `## Skills — overrides do projeto` abaixo com tabela `Skill | Obrigatório? | Trigger custom`.}
 
 ### Ordem de precedência
 
@@ -174,149 +171,53 @@ Quando várias skills se aplicam na mesma tarefa:
 
 ## Agents — executar sob demanda
 
-{Adaptar: adicionar/remover conforme o projeto. Cada agent define worktree e model no frontmatter.}
+> A tabela abaixo é **auto-gerada** pelo `scripts/gen-registry.sh` a partir do frontmatter de cada `.claude/agents/*.md`. NÃO editar entre os marcadores `<!-- agents-table:start -->` e `<!-- agents-table:end -->`.
+>
+> Para sobrescrever obrigatoriedade ou trigger, adicionar `## Agents — overrides do projeto` com tabela análoga.
 
+<!-- agents-table:start -->
 | # | Agent | Quando invocar | Obrigatório? |
 |---|-------|---------------|-------------|
-| 1 | `security-audit.md` | Itens SEC*, mudanças em auth/payments/middleware | ⛔ Sim |
-| 2 | `spec-validator.md` | Antes de mover spec para done/ | ⛔ Sim |
-| 3 | `coverage-check.md` | Após testes, antes de commit | Recomendado |
-| 4 | `backlog-report.md` | Início de sessão, sob demanda | Recomendado |
-| 5 | `code-review.md` | Após 3+ arquivos modificados, refatoração | Recomendado |
-| 6 | `component-audit.md` | Após 2+ componentes visuais modificados | Recomendado |
-| 7 | `seo-audit.md` | Mudanças em páginas públicas, meta tags | Recomendado |
-| 8 | `product-review.md` | Ao concluir feature, verificar cobertura PRD→specs | Recomendado |
-| 9 | `refactor-agent.md` | Refatoração a partir de findings de auditoria | Recomendado |
-| 10 | `test-generator.md` | Gaps de coverage identificados | Recomendado |
-| 11 | `dx-audit.md` | Início de sessão, mudanças em scripts/configs | Recomendado |
-| 12 | `performance-audit.md` | Queries pesadas, componentes lentos, pré-release | Recomendado |
-| 13 | `infra-audit.md` | Mudanças em deploy, Docker, CI/CD | Recomendado |
-| 14 | `task-runner.md` | Despachado pela skill context-fresh para executar tasks individuais | ⛔ Sim (se sub-agents) |
-| 15 | `stuck-detector.md` | Invocado por context-fresh quando loop de retry detectado | ⛔ Sim (se sub-agents) |
-| 16 | `debugger.md` | Falha durante implementação — diagnóstico estruturado | Recomendado |
+| 1 | `backlog-report.md` | Início de sessão, sob demanda | Recomendado |
+| 2 | `code-review.md` | Após 3+ arquivos modificados, refatoração | Recomendado |
+| 3 | `component-audit.md` | Após 2+ componentes visuais modificados | Recomendado |
+| 4 | `coverage-check.md` | Após testes, antes de commit | Recomendado |
+| 5 | `debugger.md` | Falha durante implementação — diagnóstico estruturado | Recomendado |
+| 6 | `dx-audit.md` | Início de sessão, mudanças em scripts/configs | Recomendado |
+| 7 | `infra-audit.md` | Mudanças em deploy, Docker, CI/CD | Recomendado |
+| 8 | `performance-audit.md` | Queries pesadas, componentes lentos, pré-release | Recomendado |
+| 9 | `product-review.md` | Ao concluir feature, verificar cobertura PRD→specs | Recomendado |
+| 10 | `refactor-agent.md` | Refatoração a partir de findings de auditoria | Recomendado |
+| 11 | `security-audit.md` | Itens SEC*, mudanças em auth/payments/middleware | ⛔ Sempre |
+| 12 | `seo-audit.md` | Mudanças em páginas públicas, meta tags | Recomendado |
+| 13 | `spec-validator.md` | Antes de mover spec para done/ | ⛔ Sempre |
+| 14 | `stuck-detector.md` | Invocado por context-fresh quando loop de retry detectado | ⛔ Sim (se sub-agents) |
+| 15 | `task-runner.md` | Despachado pela skill context-fresh para executar tasks individuais | ⛔ Sim (se sub-agents) |
+| 16 | `test-generator.md` | Gaps de coverage identificados | Recomendado |
+<!-- agents-table:end -->
 
 **Regra:** **Agents de auditoria** (read-only: security-audit, code-review, spec-validator, etc.) devolvem relatórios — nunca aplicar fix direto do report sem passar pelo fluxo spec-driven. **Agents de execução** (task-runner, refactor-agent) são infraestrutura de orquestração e operam em worktree isolada.
 
-## Execução por agents — orquestração
+@.claude/framework-defaults/orchestration.md
 
-A sessão principal atua como **tech lead**: planeja, delega, integra. Sub-agents são desenvolvedores que executam partes específicas.
+{Adaptar: remover a referência acima se o projeto não usa sub-agents ou se a equipe prefere execução linear simples.}
 
-### Checkpoint obrigatório
+@.claude/framework-defaults/model-selection.md
 
-Antes de começar a implementar, verificar: **quantos itens do backlog estão no escopo?**
+@.claude/framework-defaults/proactive-verification.md
 
-- **1 item:** implementar direto (ou com sub-agents para partes independentes)
-- **N itens:** executar **sequencialmente**, um por um, cada um com seu próprio ciclo (spec → plan → implement → verify → done)
+{Adaptar: agents/skills a invocar automaticamente conforme o contexto deste projeto. Exemplos:}
 
-> **Regra:** nunca tratar múltiplos itens do backlog como "partes paralelas de um só trabalho". Cada item tem seu ciclo independente. Exceção: o usuário pedir explicitamente execução paralela.
-
-### Decomposicao e planejamento dentro de um item (obrigatorio para medio+)
-
-**Execucao orientada por criterios verificaveis.** Transformar tarefas em objetivos verificaveis antes de implementar:
-- "Adicionar validacao" → "Escrever testes para inputs invalidos, depois fazer passarem"
-- "Corrigir o bug" → "Escrever teste que reproduz, depois fazer passar"
-- "Refatorar X" → "Garantir que testes passam antes e depois"
-
-Criterios fortes permitem loop autonomo. Criterios vagos ("fazer funcionar") exigem clarificacao constante.
-
-Antes de executar qualquer item Medio+ (3+ arquivos ou 1h+), **criar execution-plan e salvar em `.claude/specs/{id}-plan.md`** usando a skill **execution-plan** (`.claude/skills/execution-plan/README.md`). Se o arquivo `{id}-plan.md` nao existe no disco, **NAO iniciar implementacao.** Plano na conversa ou mental nao conta — o artefato precisa ser verificavel.
-
-Fluxo da sessao principal:
-0. Verificar STATE.md "Execucao ativa" — se ja tem item em andamento, retomar da fase atual em vez de comecar do zero
-1. Ler o item/spec
-2. Se Grande/Complexo e research ainda nao foi feito: seguir `.claude/skills/research/README.md` para investigar antes de planejar
-3. Invocar execution-plan para gerar plano de decomposicao (com waves derivadas do grafo de dependencias). Se houve research, os achados alimentam o plan.
-4. Identificar partes independentes (sem overlap de arquivos)
-5. Implementar seguindo o plano (ver modo de execucao abaixo)
-6. Integrar os resultados e validar
-
-**Modo de execucao:**
-- **Default:** implementar sequencialmente seguindo a ordem do execution-plan, uma parte por vez.
-- **Com sub-agents:** delegar cada parte seguindo o protocolo da skill context-fresh (`.claude/skills/context-fresh/README.md`). Tasks paralelas (`[P]`) sao despachadas simultaneamente; sequenciais uma por vez. Sessao principal planeja, orquestra e integra.
-
-Excecoes:
-- Item Pequeno (≤3 arquivos, sem nova abstração, sem mudança de schema): implementar direto, sem execution-plan
-- O usuario pediu execucao linear explicitamente
-
-### Regras de delegação
-
-- **Nunca delegar decisão.** Sub-agents executam e reportam ambiguidades — quem decide é a sessão principal. Ambiguidade surfaceada > ambiguidade resolvida silenciosamente.
-- **Nunca delegar integração.** A sessão principal garante que as partes se encaixam.
-- **Briefing completo.** Ao delegar: arquivos exatos, linhas, o que mudar, o que NÃO mudar. Sub-agent sem contexto suficiente vai assumir — e assumptions erradas custam retrabalho.
-- **Plano escrito ANTES de sub-agents.** Plano mental não conta — usar execution-plan skill para itens médios+.
-- **Backlog e specs:** só a sessão principal usa `/backlog-update` e `/spec`.
-
-{Adaptar: remover esta secao se o projeto nao usa sub-agents ou se a equipe prefere execucao linear simples.}
-
-## Modelos para sub-agents
-
-Cada agent custom define `model:` no frontmatter — o Claude Code usa esse modelo automaticamente ao disparar o agent. Para sobrescrever pontualmente, passar `model` na chamada do Agent tool.
-
-**Hierarquia de decisão de modelo:**
-1. Override pontual (`model` no Agent tool) → maior prioridade
-2. Frontmatter do agent (`model:` no `.md`)
-3. Diretriz abaixo (para built-in e como fallback)
-
-**Tabela de decisão (para qualquer dispatch de sub-agent):**
-
-| Quando usar | Modelo | Exemplos |
-|---|---|---|
-| Raciocínio profundo, análise de segurança, decisão arquitetural com trade-offs complexos | `opus` | Security audit, design de sistema, refactor com impacto amplo |
-| Análise estruturada, checklists, comparação, code review, planejamento de implementação | `sonnet` | Code review, spec validation, Plan agent, Explore com análise |
-| Busca simples, leitura de arquivos, agregação de dados, formatação de relatórios | `haiku` | Grep/glob em muitos arquivos, backlog report, Explore rápido |
-
-**Regra prática:** checklist explícito → sonnet. "Pensar como atacante" ou trade-offs → opus. Só lê e formata → haiku. Na dúvida → sonnet.
-
-**Agents built-in:**
-
-| Agent built-in | Modelo default | Quando subir/descer |
-|---|---|---|
-| Explore | haiku | Subir para sonnet se precisa analisar (não só buscar) |
-| Plan | sonnet | Subir para opus se decisão arquitetural complexa |
-| general-purpose | sonnet | Subir para opus se envolve segurança ou decisão crítica |
-
-{Adaptar: para sobrescrever o modelo de um agent custom, editar o campo `model:` no frontmatter de cada `.claude/agents/*.md`.}
-
-## Verificação proativa (início de sessão)
-
-{Adaptar: agents/skills a invocar automaticamente conforme o contexto da sessao:}
-
-- **Antes de implementar qualquer item:** ler a spec, verificar que o código atual bate com as premissas da spec, listar divergências. Spec desatualizada = corrigir a spec primeiro, não o código.
 - **{Regras de domínio}:** Se a sessão envolve {área de domínio} → invocar agent `.claude/agents/{domain-audit}.md`
 - **{Segurança}:** Se a sessão envolve auth, pagamentos ou dados sensíveis → ler skill `.claude/skills/security-review/README.md`
 
-## Antes de commitar (obrigatório)
+@.claude/framework-defaults/pre-commit-gates.md
 
-Aplicar a skill **Definition of Done** (`.claude/skills/definition-of-done/README.md`). Gates mínimos:
+@.claude/framework-defaults/pr-rules.md
 
-1. **Testes passando** — `{comando testes}` zero falhas
-2. **Coverage** — `{comando coverage}` {X}% nos módulos críticos
-3. **verify.sh** — `bash scripts/verify.sh` zero ❌ — **EXECUTAR DE FATO (Bash tool), nao apenas mencionar. Se nao rodou, o commit e invalido.**
-4. **Spec verificada** — cada critério de aceitação confirmado no código, 1 por 1
-
-**REGRA ABSOLUTA:** os gates acima devem ser EXECUTADOS (tool calls reais), nao apenas declarados. "Rodei verify.sh" sem ter chamado Bash e violacao. Na duvida, rodar de novo.
-
-Detalhes completos (verificação de spec, status parcial, docs, regras novas) → ver skill Definition of Done.
-
-## Entrega via Pull Request (obrigatorio)
-
-Sessoes de trabalho NUNCA fazem push direto para `main` (ou branch principal). Toda entrega e via Pull Request.
-
-### Fluxo
-
-1. Trabalhar na branch da feature/fix (ex: `feat/xyz`, `fix/abc`)
-2. Ao concluir: abrir PR seguindo o formato de `docs/GIT_CONVENTIONS.md`
-3. Aguardar review/CI (nao fazer merge do proprio PR, a menos que o time permita explicitamente)
-
-### Formato do PR
+### Formato do PR (adaptar ao projeto)
 
 {Adaptar: formato do PR conforme as convencoes do projeto. O padrao esta em docs/GIT_CONVENTIONS.md secao "Pull Requests". Se o projeto tem template de PR (.github/pull_request_template.md), seguir o template.}
-
-### Regras absolutas
-
-- **NUNCA `git push` direto para `main`.** Sempre via PR.
-- **NUNCA `git push --force` para `main`.** Sem excecoes.
-- Se o projeto usa branch `develop`, mesma regra: nunca push direto, sempre PR.
 
 ## Estrutura
 

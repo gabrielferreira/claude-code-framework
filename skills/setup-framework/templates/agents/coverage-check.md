@@ -1,5 +1,7 @@
 ---
 description: Identifica gaps de cobertura de testes e sugere cenários de teste faltantes
+trigger: Após testes, antes de commit
+default-required: recommended
 model: sonnet
 model-rationale: Checklist estruturado comparando metricas de coverage contra targets definidos.
 worktree: false

@@ -1,6 +1,8 @@
 ---
 name: upgrade-framework
 description: Converte projeto de modo light para modo full do claude-code-framework
+trigger: Converter projeto de modo light para full
+default-required: recommended
 user_invocable: true
 ---
 <!-- framework-tag: v2.51.0 framework-file: skills/upgrade-framework/SKILL.md -->
@@ -89,9 +91,11 @@ Para cada arquivo tier=`full` que nao existe no projeto:
    O CLAUDE.md light tem estrutura diferente do full (menos secoes, tabelas menores). O enriquecimento nao e merge aditivo puro — e uma **transformacao**:
    - **Substituir** o CLAUDE.md light pelo template full como base, **preservando dados customizados** (nome do projeto, stack, comandos, regras de seguranca, mindset preenchido)
    - Na pratica: ler dados customizados do CLAUDE.md light atual → gerar CLAUDE.md full com esses dados preenchidos + secoes novas com `{Adaptar:}` placeholders
-   - Expandir tabela de Skills: de 11 core para todas as instaladas
-   - Expandir tabela de Agents: de 5 core para todos os instalados
-   - Adicionar secoes full-only: Execucao por agents, Worktrees, Modelos para sub-agents, Context budget
+   - Expandir tabela de Skills: de 11 core para todas as instaladas (CE7: a tabela é auto-gerada via marcadores `<!-- skills-table:start/end -->`)
+   - Expandir tabela de Agents: de 5 core para todos os instalados (CE7: auto-gerada via marcadores `<!-- agents-table:start/end -->`)
+   - Adicionar secoes full-only: Worktrees, Context budget (inline)
+   - Adicionar `@.claude/framework-defaults/` (criar o diretório no projeto) + inserir as linhas `@import` no CLAUDE.md: Output, Execução por agents, Modelos para sub-agents, PR rules, Verificação proativa, Antes de commitar — copiar de `${FRAMEWORK_PATH}/defaults/*.md` (CE8/CE10)
+   - Após inserir markers e adicionar skills/agents: rodar `bash scripts/gen-registry.sh --inplace CLAUDE.md` para popular as tabelas
    - Adicionar `## Integracao Notion (specs)` se Notion foi escolhido
    - Adicionar `## Monorepo` se monorepo foi escolhido na Fase 2
    - Remover `<!-- framework-mode: light -->` (agora e full)

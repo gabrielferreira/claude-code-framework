@@ -1,5 +1,7 @@
 ---
 description: Audita performance — queries, componentes, pool, timeouts, bundle
+trigger: Queries pesadas, componentes lentos, pré-release
+default-required: recommended
 model: sonnet
 model-rationale: checklist com thresholds e analise de impacto requer julgamento estruturado
 worktree: false

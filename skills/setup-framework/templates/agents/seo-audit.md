@@ -1,5 +1,7 @@
 ---
 description: Audita SEO, performance e acessibilidade de páginas públicas
+trigger: Mudanças em páginas públicas, meta tags
+default-required: recommended
 model: sonnet
 model-rationale: Checklist estruturado com thresholds claros para meta tags, Core Web Vitals e acessibilidade.
 worktree: false

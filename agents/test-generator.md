@@ -1,5 +1,7 @@
 ---
 description: Gera stubs de teste a partir de gaps de coverage identificados pelo coverage-check
+trigger: Gaps de coverage identificados
+default-required: recommended
 model: sonnet
 model-rationale: geracao de testes segue patterns conhecidos por tipo de modulo, sem julgamento complexo
 worktree: true

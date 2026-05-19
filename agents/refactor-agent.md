@@ -1,5 +1,7 @@
 ---
 description: Gera plano de refatoracao a partir de findings de code-review ou code-quality
+trigger: Refatoração a partir de findings de auditoria
+default-required: recommended
 model: sonnet
 model-rationale: planejamento estruturado de refatoracao segue heuristicas claras, sem necessidade de raciocinio profundo
 worktree: true

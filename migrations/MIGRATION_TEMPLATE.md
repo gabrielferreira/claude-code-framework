@@ -80,6 +80,37 @@ Remover a secao `## {secao obsoleta}` (substituida por {alternativa}).
 
 ---
 
+### 🔧 Content patches — CLAUDE.md (manual, opt-in)
+
+> CLAUDE.md tem strategy `manual` no MANIFEST — o framework nunca toca o arquivo automaticamente.
+> Esta secao e a UNICA excecao: patches declarados aqui sao apresentados pelo `/update-framework` ao dev (com diff + rationale + aprovacao explicita), via sub-fase 3.2b.CLAUDE do `STRUCTURAL_MERGE_DETAILS.md`.
+> **Cada patch precisa de aprovacao individual.** Mesmo com `--yes` no update, patches CLAUDE.md sempre perguntam.
+
+#### Patch P{N} — {descricao curta}
+
+- **target:** `CLAUDE.md` (aplicado tambem a cada CLAUDE.md L2+ em monorepo)
+- **action:** `remove` | `replace` | `replace-with-import`
+- **match:** {regex multi-line ou header H2/H3 + heuristica de tamanho — conservador para evitar falso positivo}
+- **replacement:** {vazio para `remove`; texto novo para `replace`; caminho `@.claude/framework-defaults/{name}.md` para `replace-with-import`}
+- **pointer:** {linha curta opcional inserida no lugar — ex: "Ver classificacao em `.claude/skills/spec-driven/README.md`."}
+- **rationale:** {motivo da extracao — onde o conteudo vive agora}
+- **impacto se nao aplicar:** {ex: "CLAUDE.md continua com bloco duplicado do que ja vive em skill"}
+
+Exemplo concreto (catalogo inicial CE9 da v2.52.0):
+
+```markdown
+#### Patch P1 — Remover seção H2 "## Fluxo RPI"
+
+- **target:** CLAUDE.md
+- **action:** remove
+- **match:** seção H2 com header "## Fluxo RPI" (ou variantes "## Research → Plan → Implement") até o próximo H2
+- **pointer:** "Para Grande/Complexo, ver fluxo RPI em `.claude/skills/research/README.md`."
+- **rationale:** RPI vive em skill research desde v2.25.0. Manter em CLAUDE.md duplica conteúdo de skill.
+- **impacto se não aplicar:** CLAUDE.md continua com ~30 linhas de boilerplate; sem regressão funcional.
+```
+
+---
+
 ### 👀 Manual (decisao humana)
 
 > Estes arquivos sao altamente customizados. Revise o diff e decida o que aplicar.
@@ -144,6 +175,7 @@ Apos aplicar, verifique:
 - [ ] Arquivos overwrite substituidos
 - [ ] Secoes novas adicionadas nos arquivos structural
 - [ ] Content patches aplicados (ou revisados e decididos)
+- [ ] Content patches CLAUDE.md (manual, opt-in) revisados e aplicados conforme decisao do dev
 - [ ] Arquivos manual revisados
 - [ ] Arquivos novos instalados (os relevantes)
 - [ ] Framework-tags atualizados para v{TO}

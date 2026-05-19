@@ -178,9 +178,10 @@ Apos o bump e antes do commit de release, gerar o arquivo de migration para esta
      - Motivo da mudanca
      > **Importante:** o merge structural do update so adiciona/remove secoes — nao atualiza conteudo dentro de secoes existentes. Mudancas intra-secao precisam ser documentadas no migration para que o usuario aplique manualmente.
    - Para cada arquivo **manual**: incluir o diff relevante para o usuario decidir
+   - **Content patches direcionados a CLAUDE.md (excecao ao `manual`):** se a release extrai blocos do CLAUDE.template ou move conteudo para `defaults/`/skills/docs, declarar patches na secao `### 🔧 Content patches — CLAUDE.md (manual, opt-in)` do migration. Cada patch tem `target: CLAUDE.md`, `action` (remove/replace/replace-with-import), `match` (regex/header conservador), `rationale` e opcional `pointer`. O `/update-framework` aplica via sub-fase **3.2b.CLAUDE** com aprovacao explicita por patch — mesmo com `--yes`. Ver formato no `migrations/MIGRATION_TEMPLATE.md`.
    - Para cada arquivo **novo**: descrever o que e, para que serve, e quando e relevante
    - Para cada arquivo **removido**: explicar o motivo e apontar substituto
-   - Agrupar por estrategia, na ordem: overwrite → structural (secoes novas) → structural (content patches) → manual → novos → removidos
+   - Agrupar por estrategia, na ordem: overwrite → structural (secoes novas) → structural (content patches) → content patches CLAUDE.md → manual → novos → removidos
    - Omitir secoes vazias (ex: se nao tem arquivos removidos, nao incluir a secao)
 
 4. **Validar:** o migration deve ser auto-contido — alguem sem acesso ao Claude Code consegue ler e aplicar cada passo manualmente.

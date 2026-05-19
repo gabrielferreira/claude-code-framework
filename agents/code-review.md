@@ -1,5 +1,7 @@
 ---
 description: Analisa qualidade do código — duplicação, complexidade, dead code e inconsistências
+trigger: Após 3+ arquivos modificados, refatoração
+default-required: recommended
 model: sonnet
 model-rationale: Checklist estruturado com thresholds numericos para duplicacao, complexidade e dead code.
 worktree: false

@@ -1,6 +1,8 @@
 ---
 name: map-codebase
 description: Analisa o projeto em paralelo e gera mapa estruturado de stack, arquitetura, convencoes e concerns
+trigger: Vai iniciar trabalho em projeto desconhecido ou após longa ausência?
+default-required: recommended
 user_invocable: true
 ---
 <!-- framework-tag: v2.51.0 framework-file: skills/map-codebase/SKILL.md -->

@@ -835,6 +835,7 @@ Preencher com dados coletados:
   - **Se single-repo:** remover a secao inteira do template (nao deixar placeholders `{Adaptar}`)
 
 - Item 8 "Validacao pre-implementacao" → manter como esta no template (validar arquivos mencionados na spec antes de codificar)
+- **Tabelas de Skills e Agents (auto-gen):** o template tem marcadores `<!-- skills-table:start -->` e `<!-- agents-table:start -->`. Apos copiar as skills/agents para `.claude/skills/` e `.claude/agents/` (Fase 3.6+), rodar `bash scripts/gen-registry.sh --inplace CLAUDE.md` a partir da raiz do projeto. Isso regenera as tabelas a partir do frontmatter (`description`, `trigger`, `default-required`) de cada skill/agent instalada. **NAO** preencher as tabelas manualmente — o auto-gen e a fonte de verdade.
 - **Modelo spec-driven** → configurar conforme Bloco 2:
   - Se **repo**: manter secao "Specs e Requisitos" padrao
   - Se **externo**: adaptar caminhos para referenciar IDs externos (ex: `PROJ-123` em vez de `.claude/specs/auth.md`), adicionar instrucao de como consultar specs externas via MCP ou link direto
@@ -908,6 +909,17 @@ Apos gerar, informar: "Criei `.claude/conventions/estimation.md` com a escala {p
     - Copiar `${FRAMEWORK_PATH}/PRDS_INDEX.template.md` para `.claude/prds/PRDS_INDEX.md` (adaptar nome do projeto)
 - Se **modelo externo (incluindo Notion):**
   > **[Notion]** Ver `NOTION_DETAILS.md` secao "Secao 3.5" para regras de skip de arquivos locais quando Notion/externo (NAO copiar TEMPLATE.md, backlog.md, etc.).
+
+### 3.5b Framework defaults (.claude/framework-defaults/)
+
+Copiar `${FRAMEWORK_PATH}/defaults/*.md` para `.claude/framework-defaults/` no projeto. Esses arquivos são referenciados via `@import` no CLAUDE.template — sem eles, as seções importadas (Output, Modelos para sub-agents, Orquestração, PR rules) ficam quebradas.
+
+```bash
+mkdir -p .claude/framework-defaults
+cp "${FRAMEWORK_PATH}/defaults/"*.md .claude/framework-defaults/
+```
+
+Estratégia: `overwrite` (atualiza via `/update-framework` sem perder customização — projeto deve override no próprio CLAUDE.md adicionando seção própria, não editando o default).
 
 ### 3.6 Skills
 
@@ -983,7 +995,9 @@ Substituir por: nome real do projeto (ex: "Minha Plataforma", "api-pagamentos")
 
 **Validacao:** apos substituicao, nenhum arquivo gerado pelo setup deve conter a string literal `{NOME_DO_PROJETO}`. Se encontrar, substituir antes de prosseguir.
 
-### 3.7 scripts/verify.sh
+### 3.7 scripts/verify.sh + scripts/gen-registry.sh
+
+Copiar `${FRAMEWORK_PATH}/scripts/gen-registry.sh` para `scripts/gen-registry.sh` no projeto (estratégia `overwrite` — script é tool, não customizado pelo projeto). Garante que projetos possam re-rodar `gen-registry.sh --inplace CLAUDE.md` quando adicionarem skill/agent local.
 
 Copiar `${FRAMEWORK_PATH}/scripts/verify.sh` e adaptar:
 
@@ -1091,6 +1105,26 @@ Se modelo **externo ou hibrido**, adaptar os SKILL.md de `/spec` e `/backlog-upd
 3. product-review: so instalar se PRD foi ativado no Bloco 2b
 
 Todos sao `structural` — agents podem ter conteudo customizado pelo projeto (`{Adaptar:}` preenchidos pelo setup, `model:` editado pelo projeto). O update preserva conteudo customizado e adiciona secoes novas do framework.
+
+### 3.11b Regenerar tabelas de Skills e Agents no CLAUDE.md (auto-gen, CE7)
+
+Apos copiar skills (Fase 3.6) e agents (Fase 3.11), as tabelas de Skills e Agents no CLAUDE.md gerado em Fase 3.2 ainda refletem os defaults do template. Regenerar a partir do frontmatter real do que foi instalado:
+
+```bash
+bash scripts/gen-registry.sh --inplace CLAUDE.md
+```
+
+Em monorepo, rodar para cada CLAUDE.md L2+ que existir:
+
+```bash
+for sub in {lista de sub-projetos}; do
+  (cd "$sub" && bash ../scripts/gen-registry.sh --inplace CLAUDE.md)
+done
+```
+
+**Output esperado:** `OK: CLAUDE.md atualizado (skills=2 marcador(es), agents=2 marcador(es))`.
+
+Se o output disser que **nao ha marcadores**, o template ou CLAUDE.md customizado pelo usuario removeu os marcadores. Avisar no SETUP_REPORT.md como warning ⚪ (nao-bloqueante — projeto ainda funciona, mas perde auto-gen).
 
 ### 3.12 Hook de verificação pós-commit
 

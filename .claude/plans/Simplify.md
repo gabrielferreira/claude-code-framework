@@ -4,6 +4,41 @@
 
 O framework cresceu de v0 a v2.34 em ~10 dias, acumulando 22 skills, 17 agents e 20 docs. Uma análise identificou redundâncias, overlap de conteúdo, contradições de guardrails e overengineering. Este plano implementa as correções acordadas com o usuário.
 
+## Status (auditoria 2026-05-19, v2.51.0)
+
+A maior parte do plano foi executada entre v2.34 e v2.51. Resumo:
+
+| Grupo | Status | Notas |
+|---|---|---|
+| 1. Eliminações | ✅ Concluído | syntax-check, performance-profiling, plan-checker removidos. Nenhuma referência órfã restante (exceto em migrations/, esperado) |
+| 2a. Fast-path triviais (cerimônia excessiva) | ✅ Concluído | Resolvido por DF13/`/quick` em v2.36.0 |
+| 2b. DoD checklists tipo-específicos | ✅ Concluído | Seção "Checklists por tipo de entrega" com `{Adaptar}` |
+| 2c. Overlap entre docs | ✅ Concluído | CONCEPTUAL_MAP referencia SPEC_DRIVEN_GUIDE; SKILLS_MAP enxuto |
+| 2d. CLAUDE.template ~200 linhas | ⚠️ **Parcial** | Sub-tabela "Agents custom" removida, mas template atual tem **435 linhas** (alvo: ~200). Ver item residual abaixo |
+| 2e. Contagem de testes opcional | ✅ Concluído | Seção `## Contagens (opcional)` em docs-sync |
+| 2f. Refactor da tríade de orquestração | ⚠️ **Parcial** | Cross-refs aplicados, mas spec-driven (l. 44, 52, 137, 290) e execution-plan (regra 3, seção waves) ainda repetem orientações sobre despacho. context-fresh é fonte de verdade |
+| 3a. Agents read-only vs task-runner/refactor | ✅ Concluído | CLAUDE.md l. 198 com nova redação ("Agents de auditoria… Agents de execução…") |
+| 3b. TDD default | ✅ Concluído | `{Adaptar}` na seção "⛔ TDD obrigatório" respeita CLAUDE.md do projeto |
+| 3c. Coverage adaptável | ✅ Concluído | Tabela com `{X}%/{Y}%` + `{Adaptar}` em backend/frontend |
+| 3d. Fast-path em "toda mudança tem spec" | ✅ Concluído | Linha 21 do spec-driven; mensagem de quick task explícita |
+| 3e. Default de execução invertido | ✅ Concluído | "Implementar sequencialmente seguindo a ordem do execution-plan. Se sub-agents: delegar" |
+| 3f. STATE.md simplificado | ⚠️ **Parcial** | Template canônico (`specs/STATE.md`) tem 3 seções (Em andamento / Próximos passos / Notas). **Refs stale** sobreviveram em `skills/resume/SKILL.md` ("Log de transições"), `agents/debugger.md`, `docs/SPEC_DRIVEN_GUIDE.md` e `specs/DESIGN_TEMPLATE.md` (AD-NNN) |
+| 4. Backlog (descartar/mover/promover) | ✅ Concluído | SW3/OP1/DF4 descartados; SW10 em decisões futuras; DF13 promovido e concluído em v2.36.0 |
+
+### Itens residuais (pendentes desta simplificação)
+
+- **2d-residuo** — CLAUDE.template ainda em 435 linhas. Já existe agora um item maior em discussão (ver "Sucessor" abaixo) que reformula a divisão do CLAUDE.md por camadas (framework defaults vs project parameters). Recomendado: **não atacar 2d isoladamente**, encaminhar via plano sucessor.
+- **2f-residuo** — Limpar regras de despacho duplicadas em `skills/spec-driven/README.md` e `skills/execution-plan/README.md`. Ganho pequeno isolado, mas adequado se mexer na tríade por outro motivo.
+- **3f-residuo** — Atualizar refs stale ao "Log de transições" e "AD-NNN" em:
+  - `skills/resume/SKILL.md` (Passo 1) e mirror em `skills/setup-framework/templates/skills/resume/SKILL.md`
+  - `skills/setup-framework/templates/agents/debugger.md` (tabela de inputs)
+  - `docs/SPEC_DRIVEN_GUIDE.md` e mirror (l. 572)
+  - `skills/setup-framework/templates/specs/DESIGN_TEMPLATE.md` (l. 12)
+
+### Sucessor
+
+Em 2026-05-19, audit de um projeto rodando versão antiga do framework levantou 13 sugestões para reduzir boilerplate do CLAUDE.md (mover defaults para o framework via `@import`, auto-gerar tabelas de skills/agents a partir de frontmatter, etc.). Essas sugestões **englobam o objetivo de 2d** e vão além — devem ser tratadas como **plano novo** (proposta de "Framework defaults via @import"), com 2d e 2f-residuo absorvidos como pré-requisitos ou consequência.
+
 ---
 
 ## Visão geral das mudanças

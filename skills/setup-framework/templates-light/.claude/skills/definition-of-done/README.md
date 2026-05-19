@@ -1,3 +1,9 @@
+---
+name: definition-of-done
+description: Checklist universal + tipo de entrega antes de commit/PR
+trigger: Vai finalizar entrega?
+default-required: always
+---
 <!-- framework-tag: v2.51.0 framework-file: light:skills/definition-of-done/README.md -->
 <!-- framework-mode: light -->
 # Skill: Definition of Done — {NOME_DO_PROJETO}

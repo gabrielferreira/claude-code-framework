@@ -1,5 +1,7 @@
 ---
 description: Analisa arquitetura de componentes e módulos — estrutura, responsabilidades e oportunidades de extração
+trigger: Após 2+ componentes visuais modificados
+default-required: recommended
 model: sonnet
 model-rationale: Checklist estruturado com thresholds numericos para tamanho, responsabilidades e acoplamento de componentes.
 worktree: false

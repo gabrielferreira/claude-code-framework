@@ -1,6 +1,8 @@
 ---
 name: bug-investigation
 description: Guia investigacao estruturada de bugs para times N2/N3 antes de escalar para engenharia, com analise de causa raiz e evidencias completas
+trigger: Vai investigar bug antes de escalar para engenharia?
+default-required: recommended
 user_invocable: true
 ---
 <!-- framework-tag: v2.51.0 framework-file: skills/bug-investigation/SKILL.md -->

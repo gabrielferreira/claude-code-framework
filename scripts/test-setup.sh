@@ -136,6 +136,9 @@ copy_file "PROJECT_CONTEXT.md" "."
 copy_file "SPECS_INDEX.md" "."
 # NOTE: CLAUDE.template.md and SPECS_INDEX.template.md are raw templates — NOT copied
 
+# .claude/framework-defaults/ -> .claude/framework-defaults/ (CE8)
+copy_dir ".claude/framework-defaults" ".claude/framework-defaults"
+
 # .claude-plugin/
 copy_dir ".claude-plugin" ".claude-plugin"
 
@@ -342,6 +345,38 @@ if [ -s "$TMPDIR_PROJECT/CLAUDE.md" ]; then
   check_pass "CLAUDE.md is non-empty"
 else
   check_fail "CLAUDE.md is empty or missing"
+fi
+echo ""
+
+# --- 3m. Framework defaults + auto-gen (CE7/CE8) ---
+echo "-- Framework defaults and auto-gen"
+DEFAULTS_DIR="$TMPDIR_PROJECT/.claude/framework-defaults"
+EXPECTED_DEFAULTS="output-concision orchestration model-selection pr-rules proactive-verification pre-commit-gates"
+for name in $EXPECTED_DEFAULTS; do
+  if [ -f "$DEFAULTS_DIR/${name}.md" ]; then
+    check_pass ".claude/framework-defaults/${name}.md exists"
+  else
+    check_fail ".claude/framework-defaults/${name}.md missing"
+  fi
+done
+
+if grep -q "<!-- skills-table:start -->" "$TMPDIR_PROJECT/CLAUDE.md" 2>/dev/null; then
+  check_pass "CLAUDE.md has skills-table markers"
+else
+  check_fail "CLAUDE.md missing skills-table markers"
+fi
+if grep -q "<!-- agents-table:start -->" "$TMPDIR_PROJECT/CLAUDE.md" 2>/dev/null; then
+  check_pass "CLAUDE.md has agents-table markers"
+else
+  check_fail "CLAUDE.md missing agents-table markers"
+fi
+
+if [ -x "$TMPDIR_PROJECT/scripts/gen-registry.sh" ]; then
+  check_pass "scripts/gen-registry.sh is executable"
+elif [ -f "$TMPDIR_PROJECT/scripts/gen-registry.sh" ]; then
+  check_fail "scripts/gen-registry.sh exists but is not executable"
+else
+  check_fail "scripts/gen-registry.sh missing"
 fi
 echo ""
 

@@ -1,5 +1,7 @@
 ---
 description: Diagnostica por que o Claude está em loop e sugere caminhos de resolução
+trigger: Invocado por context-fresh quando loop de retry detectado
+default-required: if-subagents
 model: sonnet
 model-rationale: Matching de padrão de falha com categorias pré-definidas — heurística estruturada, não julgamento profundo
 worktree: false

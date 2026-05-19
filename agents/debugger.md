@@ -1,5 +1,7 @@
 ---
 description: Coleta contexto de falha automaticamente e produz diagnóstico estruturado com hipóteses ranqueadas
+trigger: Falha durante implementação — diagnóstico estruturado
+default-required: recommended
 model: sonnet
 model-rationale: Correlação de erro com contexto de código e STATE.md, ranking de hipóteses por evidência — heurística estruturada com julgamento moderado
 worktree: false

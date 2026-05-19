@@ -1,5 +1,7 @@
 ---
 description: Compara specs com o código atual e identifica divergências antes da implementação
+trigger: Antes de mover spec para done/
+default-required: always
 model: sonnet
 model-rationale: Checklist estruturado que verifica existencia de arquivos, funcoes e comportamentos — validacao metodica, nao julgamento profundo.
 worktree: false

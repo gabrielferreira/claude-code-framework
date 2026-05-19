@@ -1,3 +1,9 @@
+---
+name: context-fresh
+description: Protocolo de despacho context-fresh para sub-agents
+trigger: Item médio+ e projeto usa sub-agents?
+default-required: if-subagents
+---
 <!-- framework-tag: v2.51.0 framework-file: skills/context-fresh/README.md -->
 # Skill: Context-Fresh Execution — Orquestração por sub-agents
 

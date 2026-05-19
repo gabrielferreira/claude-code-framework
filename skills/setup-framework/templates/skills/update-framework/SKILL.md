@@ -1,6 +1,8 @@
 ---
 name: update-framework
 description: Atualiza o claude-code-framework em um repositório que já o utiliza
+trigger: Atualizar instalacao do framework no projeto
+default-required: recommended
 user_invocable: true
 ---
 <!-- framework-tag: v2.51.0 framework-file: skills/update-framework/SKILL.md -->
@@ -361,7 +363,7 @@ Para arquivos `migrations/v{X}-to-v{Y}.md`, o comportamento é diferente do over
 
 Informar ao usuário: "Migrations aplicadas: {lista de copiadas}. Migrations removidas: {lista de deletadas}."
 
-> **[Structural]** Para arquivos structural/renames: ler `STRUCTURAL_MERGE_DETAILS.md` — contem receita mecanica de merge (3.1b renames, 3.2 structural, 3.2b content patches), filtros pre-aplicacao, verificacao pos-aplicacao (3.5) e remocao de obsoletos (3.6).
+> **[Structural]** Para arquivos structural/renames: ler `STRUCTURAL_MERGE_DETAILS.md` — contem receita mecanica de merge (3.1b renames, 3.2 structural, 3.2b content patches, 3.2b.CLAUDE content patches direcionados a CLAUDE.md), filtros pre-aplicacao, verificacao pos-aplicacao (3.5) e remocao de obsoletos (3.6).
 
 ### 3.3 Aplicar manual
 
@@ -370,6 +372,8 @@ Informar ao usuário: "Migrations aplicadas: {lista de copiadas}. Migrations rem
 3. Sugerir as edições específicas
 4. Aguardar confirmação do usuário para cada edição
 5. Atualizar o header `framework-tag` após aplicar
+
+> **[CLAUDE.md cleanup opt-in]** Apos 3.3, se o migration desta versao tem secao `### 🔧 Content patches — CLAUDE.md (manual, opt-in)`, executar sub-fase **3.2b.CLAUDE** (ver `STRUCTURAL_MERGE_DETAILS.md`). Cada patch e apresentado individualmente com diff + rationale; aprovacao explicita por patch, mesmo com `--yes`. Aplica a CLAUDE.md L0 e cada CLAUDE.md L2+ em monorepo. Se o migration nao tem essa secao → skip silencioso.
 
 ### 3.4 Instalar novos
 

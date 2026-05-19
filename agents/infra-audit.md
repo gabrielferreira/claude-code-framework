@@ -1,5 +1,7 @@
 ---
 description: Audita infraestrutura — deploy, Docker, CI/CD, DNS, monitoramento
+trigger: Mudanças em deploy, Docker, CI/CD
+default-required: recommended
 model: sonnet
 model-rationale: checklist com thresholds de infra requer analise estruturada
 worktree: false

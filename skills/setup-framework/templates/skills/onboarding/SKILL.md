@@ -1,6 +1,8 @@
 ---
 name: onboarding
 description: Guia contextualizado do fluxo de trabalho para devs novos no projeto
+trigger: Dev novo no projeto ou retomando após longa ausência?
+default-required: recommended
 user_invocable: true
 ---
 <!-- framework-tag: v2.51.0 framework-file: skills/onboarding/SKILL.md -->
