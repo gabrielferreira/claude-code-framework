@@ -52,7 +52,7 @@ Todo arquivo distribuido pro projeto deve ter um header `<!-- framework-tag: vX.
 Arquivos **nao distribuidos** nao levam framework-tag. A regra geral: se o arquivo nao aparece no MANIFEST.md (ou aparece como `skip`), nao leva tag. Exemplos:
 
 - Arquivos skip do projeto: `STATE.md`, `backlog.md`
-- Arquivos internos do framework (repo-fonte): `CLAUDE.md`, `MANIFEST.md`, `CHANGELOG.md`, `README.md`, `VERSION`, `CONTRIBUTING.md`, `references/ECOSYSTEM.md`, `.claude/TASK_CHECKLIST.md`, `.claude/item-specs/*.md`
+- Arquivos internos do framework (repo-fonte): `CLAUDE.md`, `MANIFEST.md`, `CHANGELOG.md`, `README.md`, `VERSION`, `CONTRIBUTING.md`, `references/ECOSYSTEM.md`, `.claude/TASK_CHECKLIST.md`, `.claude/item-specs/*.md`, `docs/UPDATE_TO_V*_PROMPT.md` (prompts portáteis de transição entre versões, compartilhados com usuários sob demanda)
 
 Quando o `framework-tag` aparece dentro de blocos de codigo (exemplos, instrucoes), nao e considerado tag real — o `validate-tags.sh` ignora conteudo dentro de code fences.
 
