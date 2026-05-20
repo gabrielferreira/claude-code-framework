@@ -4,7 +4,7 @@ description: SEO, Core Web Vitals, meta tags
 trigger: Vai mexer em página pública?
 default-required: recommended
 ---
-<!-- framework-tag: v2.51.0 framework-file: skills/seo-performance/README.md -->
+<!-- framework-tag: v2.52.0 framework-file: skills/seo-performance/README.md -->
 # Skill: SEO & Performance
 
 > **PROATIVA:** Executar ao criar ou modificar qualquer página pública.

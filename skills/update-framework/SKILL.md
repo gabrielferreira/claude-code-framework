@@ -5,7 +5,7 @@ trigger: Atualizar instalacao do framework no projeto
 default-required: recommended
 user_invocable: true
 ---
-<!-- framework-tag: v2.51.0 framework-file: skills/update-framework/SKILL.md -->
+<!-- framework-tag: v2.52.0 framework-file: skills/update-framework/SKILL.md -->
 
 # /update-framework — Atualização do Claude Code Framework
 
@@ -507,6 +507,37 @@ Ao atualizar sub-projetos, consultar `## Monorepo` do CLAUDE.md L0 como fonte de
 > **[Notion]** Se `## Integracao Notion` detectado: ler `NOTION_UPDATE_DETAILS.md` — contem Fase 4b completa (cenarios A-C, erros comuns, notion-fetch).
 
 Falha de Notion NUNCA bloqueia o update. Se Notion nao esta acessivel, pular e avisar.
+
+### Cleanup — SPECS_INDEX.md em modo Notion (depreca v2.52.0, SW8)
+
+A partir de v2.52.0, `SPECS_INDEX.md` e `SPECS_INDEX_ARCHIVE.md` deixam de ser usados em modo Notion (database e o indice). O update faz cleanup automatico em projetos Notion na transicao.
+
+**Aplica quando:** `FRAMEWORK_MODE != light` E `## Integracao Notion (specs)` existe no CLAUDE.md do projeto E (`SPECS_INDEX.md` OU `SPECS_INDEX_ARCHIVE.md`) existe no projeto.
+
+**Procedimento:**
+
+1. **Para `SPECS_INDEX.md`:**
+   - Ler o arquivo. Contar entradas com dados (linhas de tabela nao-vazias alem dos cabecalhos `|---|` e linhas de header).
+   - **Se ha N entradas com dados (N > 0):** perguntar ao usuario:
+     > "Detectei `SPECS_INDEX.md` com {N} entradas no projeto, mas o modo Notion nao usa mais este arquivo (a database e o indice). Mover as {N} entradas para `SPECS_INDEX_ARCHIVE.md` antes de remover? [Sim/Nao]"
+     - **Se Sim:** append em `SPECS_INDEX_ARCHIVE.md` (criar se nao existir) uma secao `## Migracao v2.52 — entradas orfas em modo Notion` com as {N} entradas preservando formato. Em seguida, remover `SPECS_INDEX.md`.
+     - **Se Nao:** remover `SPECS_INDEX.md` direto.
+   - **Se vazio (so cabecalhos/headers, 0 entradas com dados):** remover sem perguntar.
+2. **Para `SPECS_INDEX_ARCHIVE.md` (apos o cleanup do ativo):**
+   - Se foi usado como destino da migracao no passo 1: **manter** (servira de historico das entradas orfas).
+   - Se o usuario optou por remover sem migrar OU se nao havia ativo e o archive existe vazio: perguntar:
+     > "`SPECS_INDEX_ARCHIVE.md` tambem nao e mais usado em modo Notion. Remover? [Sim/Nao]"
+     - **Se Sim:** remover.
+     - **Se Nao:** manter (sera ignorado pelas skills).
+3. **Registrar no `SETUP_REPORT.md`** linhas indicando a remocao:
+   ```
+   - SPECS_INDEX.md removido (modo Notion, SW8 v2.52.0). {N} entradas migradas para SPECS_INDEX_ARCHIVE.md. | OU: arquivo vazio removido.
+   - SPECS_INDEX_ARCHIVE.md removido (modo Notion). | OU: mantido com {N} entradas orfas migradas.
+   ```
+
+**NAO aplica em:**
+- Modo local (sem `## Integracao Notion (specs)` no CLAUDE.md) — `SPECS_INDEX.md` continua obrigatorio.
+- Modo light — nao tem Notion por design.
 
 ---
 

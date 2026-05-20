@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.51.0 framework-file: skills/setup-framework/NOTION_DETAILS.md -->
+<!-- framework-tag: v2.52.0 framework-file: skills/setup-framework/NOTION_DETAILS.md -->
 # Notion Details — setup-framework
 
 > Conteudo condicional carregado pelo SKILL.md quando usuario escolhe modelo Notion.
@@ -122,8 +122,10 @@ Se **Notion com MCP**: **OBRIGATORIO** adicionar secao `## Integracao Notion (sp
 - `/backlog-update done` atualiza Status no Notion via `notion-update-page`
 - Para ler uma spec: usar `notion-fetch` com o URL da pagina
 - Nunca criar specs locais em `.claude/specs/` — Notion e a fonte de verdade
-- SPECS_INDEX.md serve como indice local com links para o Notion
+- Skills consultam o Notion direto via `notion-search` / `notion-fetch` — sem indice local
 ```
+
+> **Mudanca em v2.52.0 (SW8):** `SPECS_INDEX.md` deixou de existir em modo Notion. Antes funcionava como "ponte local" → database. Agora a database e o indice; nao ha duplicacao.
 
 Se **PRD opt-in + Notion com database separada de PRDs:** adicionar tambem:
 
@@ -142,18 +144,23 @@ Se **PRD opt-in + Notion com database separada de PRDs:** adicionar tambem:
 ### Regras de integracao
 - `/prd` cria pagina no Notion usando `notion-create-pages` na database de PRDs
 - Para ler um PRD: usar `notion-fetch` com o URL da pagina
-- PRDS_INDEX.md serve como indice local com links para o Notion
+- PRDS_INDEX.md serve como indice local com links para o Notion (mantido — escopo de PRDs e diferente de specs)
 ```
 
 ---
 
-## Secao 3.4 — SPECS_INDEX.md modo Notion
+## Secao 3.4 — SPECS_INDEX.md em modo Notion
 
-Se **modelo externo (incluindo Notion):**
-- Usar a variante external comentada no template (descomentar e remover a variante local)
-- Colunas: `ID | Spec | Status | Owner | Fonte | Resumo` (mesma estrutura, Fonte = External ID)
-- Preencher regras de acesso com a ferramenta escolhida no Bloco 2
-- Adicionar instrucao: "Specs completas vivem em {ferramenta}. Este indice serve como ponte."
+**Nao criar.** Em modo Notion, a database "Specs" e o indice. `SPECS_INDEX.md` e `SPECS_INDEX_ARCHIVE.md` sao pulados silenciosamente. Skills consultam o Notion direto via `notion-search` / `notion-fetch`.
+
+Registrar no `SETUP_REPORT.md`:
+
+```
+- SPECS_INDEX.md — N/A (modo Notion, indice vive na database)
+- SPECS_INDEX_ARCHIVE.md — N/A (modo Notion)
+```
+
+> Antes da v2.52.0 (SW8) o setup criava `SPECS_INDEX.md` com variante external (colunas `ID | Spec | Status | Owner | Fonte | Resumo`) como "ponte local" → Notion. Verificacao em projetos clientes mostrou que essas tabelas viravam esqueleto sem valor (ninguem atualizava o indice local, e Claude lia tabelas vazias como ausencia de specs). A database do Notion sempre foi a fonte de verdade — agora e tambem o unico indice.
 
 ---
 
@@ -162,9 +169,9 @@ Se **modelo externo (incluindo Notion):**
 Se **modelo externo (incluindo Notion):**
 - **NAO copiar** TEMPLATE.md, backlog.md, STATE.md nem DESIGN_TEMPLATE.md locais
 - **NAO criar** `.claude/specs/` — specs vivem na ferramenta externa
-- Criar apenas `SPECS_INDEX.md` na raiz como indice de referencia (links para Notion/Jira/etc.)
-- Se Notion: a `/spec` cria paginas direto no Notion via `notion-create-pages`. O SPECS_INDEX.md serve so como ponte local → Notion.
-- Se outra ferramenta: criar `.claude/specs/README.md` com instrucoes de como referenciar specs externas
+- **NAO criar** `SPECS_INDEX.md` nem `SPECS_INDEX_ARCHIVE.md` — a database do Notion e o indice (SW8, v2.52.0)
+- Se Notion: a `/spec` cria paginas direto no Notion via `notion-create-pages`; consultas usam `notion-search`/`notion-fetch`
+- Se outra ferramenta (sem MCP nativo): criar `.claude/specs/README.md` com instrucoes de como referenciar specs externas
 
 > **CRITICO para Notion:** o backlog do projeto **NAO e local** (`backlog.md`). O backlog vive no Notion. NAO copiar `backlog.md` para o projeto. A skill `/backlog-update` deve atualizar direto no Notion via MCP. Se o CLAUDE.md tiver a secao "Integracao Notion (specs)", a `/spec` e `/backlog-update` operam em modo Notion automaticamente.
 
@@ -177,8 +184,8 @@ A severidade de arquivos depende do modelo de specs escolhido:
 | Arquivo | Modo repo | Modo Notion | Modo externo |
 |---|---|---|---|
 | `CLAUDE.md` | 🔴 critico | 🔴 critico | 🔴 critico |
-| `SPECS_INDEX.md` | 🔴 critico | 🔴 critico (ponte local→Notion) | 🔴 critico |
-| `SPECS_INDEX_ARCHIVE.md` | 🟡 medio | 🟡 medio | 🟡 medio |
+| `SPECS_INDEX.md` | 🔴 critico | ⚪ **desnecessario** — database do Notion e o indice (SW8) | 🔴 critico |
+| `SPECS_INDEX_ARCHIVE.md` | 🟡 medio | ⚪ **desnecessario** — Status na database (SW8) | 🟡 medio |
 | `.claude/specs/TEMPLATE.md` | 🔴 critico | ⚪ **desnecessario** — templates vivem no Notion | ⚪ desnecessario |
 | `.claude/specs/backlog.md` | 🔴 critico | ⚪ **desnecessario** — backlog e a database do Notion | ⚪ desnecessario |
 | `scripts/verify.sh` | 🔴 critico | 🔴 critico | 🔴 critico |
@@ -195,6 +202,6 @@ Os SKILL.md de `/spec` e `/backlog-update` ja suportam Notion nativamente — ba
 - `/backlog-update` le e atualiza propriedades direto no Notion
 
 Se ferramenta != Notion (sem MCP):
-- `/spec` adaptado: em vez de criar arquivo local, instrucao para registrar no SPECS_INDEX.md com link externo
+- `/spec` adaptado: em vez de criar arquivo local, instrucao para registrar referencia em `.claude/specs/README.md` com link externo
 - Sugerir formato de ID consistente com a ferramenta (ex: `PROJ-123`)
-- `/backlog-update` adaptado: acao `done` atualiza SPECS_INDEX.md com status, sem mover arquivo local
+- `/backlog-update` adaptado: acao `done` atualiza status na ferramenta externa, sem mover arquivo local

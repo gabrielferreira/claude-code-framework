@@ -1,15 +1,15 @@
 ---
 name: spec
-description: Cria uma nova spec a partir do template, atualiza SPECS_INDEX e backlog
+description: Cria uma nova spec a partir do template (modo local: arquivo + SPECS_INDEX; modo Notion: página na database) e atualiza o backlog
 trigger: Vai criar nova spec?
 default-required: always
 user_invocable: true
 ---
-<!-- framework-tag: v2.51.0 framework-file: skills/spec-creator/SKILL.md -->
+<!-- framework-tag: v2.52.0 framework-file: skills/spec-creator/SKILL.md -->
 
 # /spec — Criar nova spec
 
-Cria uma nova spec a partir do TEMPLATE.md, registra no SPECS_INDEX.md e no backlog.
+Cria uma nova spec e a registra no backlog. Em **modo local** (sem `## Integracao Notion (specs)` no `CLAUDE.md`): copia do `TEMPLATE.md` e registra em `SPECS_INDEX.md`. Em **modo Notion**: cria página na database via MCP — a database é o índice, não há `SPECS_INDEX.md`.
 
 ## Quando usar
 
@@ -83,7 +83,8 @@ Se o usuario passou `--from {referencia}`, resolver a fonte ANTES de criar a spe
    - Adicionar `> Fonte: [{tipo}]({url})` logo apos a data
 
 5. **Verificar se ja existem specs para esta fonte:**
-   - Buscar no `SPECS_INDEX.md` por entradas com a mesma fonte/External ID
+   - **Modo Notion** (`## Integracao Notion (specs)` presente no `CLAUDE.md`): `notion-search` filtrando a property "Fonte" (ou equivalente) pelo External ID. `notion-fetch` para confirmar matches.
+   - **Modo local**: buscar no `SPECS_INDEX.md` por entradas com a mesma fonte/External ID.
    - Se encontrou: informar ao usuario: "Ja existem specs para {fonte}: {lista de IDs}. Criar mais uma? Isso e normal quando um card grande e quebrado em multiplas specs."
    - **Multiplas specs por fonte e permitido e encorajado** para cards grandes (ex: epic do Jira → N specs no framework)
 
@@ -315,12 +316,8 @@ Quando a seção `## Integracao Notion (specs)` existe no CLAUDE.md, as specs s�
    - Mesmas properties (Título com prefixo "Design — ", mesmo Status, Projeto, etc.)
    - Preencher body com decisões de arquitetura coletadas
 
-6. **Registrar no SPECS_INDEX.md** (se existir):
-   - Adicionar linha com link para a página criada no Notion
-   - **Se monorepo (SUB_PROJECT != null):** formato com coluna Sub-projeto:
-     `| {ID} | [Notion]({url}) | rascunho | — | {SUB_PROJECT} | {fonte ou —} | {resumo} |`
-   - **Se single-repo:** formato padrao:
-     `| {ID} | [Notion]({url}) | rascunho | — | {fonte ou —} | {resumo} |`
+6b. **Sem passo de indexação adicional** (mudanca SW8, v2.52.0).
+   A spec já vive na database do Notion, que é o índice. **Não criar nem atualizar `SPECS_INDEX.md`.** Se o projeto ainda tem `SPECS_INDEX.md` herdado de versão anterior, deixar intacto — `/update-framework` faz o cleanup automático ao atualizar para v2.52.0+.
 
 7. **Verificação pós-criação** (OBRIGATÓRIO):
    Ler a página criada no Notion via `notion-fetch` e validar **duas dimensões**: properties e conteúdo.
@@ -386,7 +383,7 @@ Quando a seção `## Integracao Notion (specs)` existe no CLAUDE.md, as specs s�
 ## Regras
 
 - Spec criada sempre começa como `rascunho`. Para avançar de status, validar os gates de transição em `.claude/skills/spec-driven/README.md` seção "Gates de transição de status"
-- Sempre registrar no SPECS_INDEX.md. Se não existir, criar com estrutura mínima (ver passo 0c)
+- **Modo local:** sempre registrar no `SPECS_INDEX.md`. Se não existir, criar com estrutura mínima (ver passo 0c). **Modo Notion:** spec já fica indexada na database — não há `SPECS_INDEX.md` (SW8, v2.52.0)
 - **Autor:** preencher na criacao com a identidade de quem solicitou a spec. Resolucao de identidade por modo: **Notion** → usar `notion-get-users` com `user_id: "self"` para obter o usuario logado. **Repo** → tentar `git config user.name`; se disponivel, usar como default e confirmar com o usuario; se nao, perguntar. No Notion, preencher a property "Autor" (tipo People). No modo repo, preencher o campo `> Autor:` no header
 - **Responsavel:** preencher APENAS ao concluir a spec — e quem implementou (o usuario da sessao que executou a implementacao). Mesma logica de resolucao de identidade do Autor por modo. No Notion, preencher a property "Responsavel" (tipo People). No modo repo, preencher o campo `> Responsavel:` no header
 - **Concluida em:** preencher APENAS ao marcar status como `concluida` — data do dia. No Notion, preencher a property "Concluida em". No modo repo, preencher o campo `> Concluida em:` no header
@@ -394,7 +391,7 @@ Quando a seção `## Integracao Notion (specs)` existe no CLAUDE.md, as specs s�
 - **Modo Notion:** criar via `notion-create-pages` com template correto — nunca criar arquivo local. **Sempre preencher o body** com conteúdo coletado (Contexto, Requisitos, Critérios). Nunca criar página com body vazio
 - **Modo Notion — campo "Arquivo":** se a database do Notion tem uma property "Arquivo" (ou similar referenciando path no repo), deixar vazio — a spec vive no Notion, nao como arquivo local. Se o projeto usa modo hibrido (spec no Notion + implementacao no repo), o campo pode conter o path do branch ou PR associado, mas nao um path de arquivo .md
 - **`--from`:** quando fornecido, resolver fonte externa ANTES de criar a spec. Registrar referencia no header
-- **Multiplas specs por fonte:** um card/epic externo pode gerar N specs. Cada spec tem seu proprio ID unico, mas todas referenciam a mesma Fonte. Isso e normal e encorajado para cards grandes. A coluna Fonte no SPECS_INDEX.md permite rastrear quais specs vieram do mesmo card
+- **Multiplas specs por fonte:** um card/epic externo pode gerar N specs. Cada spec tem seu proprio ID unico, mas todas referenciam a mesma Fonte. Isso e normal e encorajado para cards grandes. A coluna Fonte no `SPECS_INDEX.md` (modo local) ou a property "Fonte" na database do Notion (modo Notion) permite rastrear quais specs vieram do mesmo card
 - Seções obrigatórias do template devem ser mantidas (podem ficar com placeholder)
 - Pequeno: cria spec light (contexto + critério mínimo) em ambos os modos. No modo repo: arquivo `.claude/specs/{id}.md`. No modo Notion: página com template Pequeno
 - Grande/Complexo = oferecer design doc
@@ -403,9 +400,9 @@ Quando a seção `## Integracao Notion (specs)` existe no CLAUDE.md, as specs s�
 
 ## Checklist
 
-- [ ] ID único verificado no SPECS_INDEX (sem duplicatas)
+- [ ] ID único verificado (modo local: `SPECS_INDEX.md` + `SPECS_INDEX_ARCHIVE.md`; modo Notion: `notion-search` por ID na database)
 - [ ] Complexidade classificada antes de criar (Pequeno/Médio/Grande/Complexo)
 - [ ] Seções obrigatórias preenchidas conforme complexidade (não apenas placeholder)
-- [ ] Spec registrada no SPECS_INDEX.md com status `rascunho`
+- [ ] Spec registrada com status `rascunho` (modo local: `SPECS_INDEX.md`; modo Notion: já fica na database, sem passo extra)
 - [ ] Item adicionado ao backlog (se não existia)
 - [ ] Para Grande/Complexo: design doc criado ou ofertado

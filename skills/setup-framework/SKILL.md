@@ -3,7 +3,7 @@ name: setup-framework
 description: Wizard interativo para implantar o claude-code-framework em um repositorio existente
 user_invocable: true
 ---
-<!-- framework-tag: v2.51.0 framework-file: skills/setup-framework/SKILL.md -->
+<!-- framework-tag: v2.52.0 framework-file: skills/setup-framework/SKILL.md -->
 
 # /setup-framework — Setup interativo do Claude Code Framework
 
@@ -723,7 +723,7 @@ Alguns arquivos são essenciais para o framework funcionar. Se o usuario pular u
 | `CLAUDE.md` | **Sim** — sem ele o Claude não tem regras | Avisar: "Sem CLAUDE.md o framework não funciona." Registrar pendência. |
 | `.claude/specs/TEMPLATE.md` | **Sim (modo repo)** — `/spec` depende dele. No Notion/externo: NAO criar | Avisar e registrar pendência (so modo repo). |
 | `.claude/specs/backlog.md` | **Sim (modo repo)** — `/backlog-update` depende dele. No Notion/externo: NAO criar (backlog vive na ferramenta) | Avisar e registrar pendência (so modo repo). |
-| `SPECS_INDEX.md` | **Sim** — `/spec` e `/backlog-update` dependem dele (em todos os modos, serve como indice/ponte) | Avisar e registrar pendência. |
+| `SPECS_INDEX.md` | **Modo local apenas** — em modo Notion, o índice é a própria database. Skip silencioso no setup Notion (SW8, v2.52.0). | Avisar e registrar pendência (só modo local). |
 | `scripts/verify.sh` | **Sim** — DoD depende dele | Avisar e registrar pendência. |
 | `.claude/specs/STATE.md` | Opcional — útil mas não bloqueia | Pular sem aviso. |
 | `.claude/specs/DESIGN_TEMPLATE.md` | Opcional — só pra Grande/Complexo | Pular sem aviso. |
@@ -855,23 +855,21 @@ Usar `${FRAMEWORK_PATH}/PROJECT_CONTEXT.md` como base. Preencher com dados colet
 
 ### 3.4 SPECS_INDEX.md
 
-Usar `${FRAMEWORK_PATH}/SPECS_INDEX.md` como base:
-
-- Se **modelo repo ou hibrido:**
+- Se **modelo repo ou hibrido:** usar `${FRAMEWORK_PATH}/SPECS_INDEX.md` como base:
   - Criar com dominios relevantes ao projeto (ex: se nao tem pagamentos, nao criar dominio "Pagamentos")
   - Adaptar nomes de dominio ao projeto real
   - Manter coluna `Owner` (opcional — util para times onde specs têm responsaveis diferentes)
-- Se **modelo externo (incluindo Notion):** ver `NOTION_DETAILS.md` secao "Secao 3.4" para variante external do SPECS_INDEX.
+- Se **modelo Notion (ou externo via MCP):** **NAO criar** `SPECS_INDEX.md`. A database do Notion ja e o indice — skills consultam direto via `notion-search`/`notion-fetch`. Registrar no `SETUP_REPORT.md`: `SPECS_INDEX.md — N/A (modo Notion, indice vive na database)`. Ver `NOTION_DETAILS.md` secao "Secao 3.4".
 
 ### 3.4b SPECS_INDEX_ARCHIVE.md
 
-Se `SPECS_INDEX_ARCHIVE.md` ja existe: pular (nao sobrescrever — conteudo do projeto).
+- Se **modelo Notion (ou externo via MCP):** **NAO criar** `SPECS_INDEX_ARCHIVE.md`. Specs concluidas/descontinuadas vivem na database do Notion com Status apropriado. Registrar no `SETUP_REPORT.md`: `SPECS_INDEX_ARCHIVE.md — N/A (modo Notion)`. Pular o restante desta sub-fase.
 
-Se nao existe: criar usando `${FRAMEWORK_PATH}/SPECS_INDEX_ARCHIVE.md` como base:
-- Substituir `{NOME_DO_PROJETO}` pelo nome do projeto
-- Se **modelo externo (incluindo Notion):** criar igualmente — serve como historico local de specs concluidas
+- Se **modelo repo ou hibrido:**
+  - Se `SPECS_INDEX_ARCHIVE.md` ja existe: pular (nao sobrescrever — conteudo do projeto).
+  - Se nao existe: criar usando `${FRAMEWORK_PATH}/SPECS_INDEX_ARCHIVE.md` como base. Substituir `{NOME_DO_PROJETO}` pelo nome do projeto.
 
-**Migracao em re-run:** se o projeto ja tem `SPECS_INDEX.md` com entries concluidas/descontinuadas:
+**Migracao em re-run (so modo repo/hibrido):** se o projeto ja tem `SPECS_INDEX.md` com entries concluidas/descontinuadas:
 - Escanear `SPECS_INDEX.md` procurando linhas com status `concluída` ou `descontinuada`
 - Se encontrar: informar "Detectei {N} specs concluidas/descontinuadas no SPECS_INDEX.md. Quer mover para SPECS_INDEX_ARCHIVE.md?"
 - Se sim: mover entries (preservando formato e colunas) para a secao correspondente (Concluidas ou Descontinuadas)

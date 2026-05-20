@@ -5,7 +5,7 @@ trigger: Vai atualizar o backlog?
 default-required: always
 user_invocable: true
 ---
-<!-- framework-tag: v2.51.0 framework-file: skills/backlog-update/SKILL.md -->
+<!-- framework-tag: v2.52.0 framework-file: skills/backlog-update/SKILL.md -->
 
 # /backlog-update — Atualizar backlog
 
@@ -242,7 +242,7 @@ Quando a seção `## Integracao Notion (specs)` existe no CLAUDE.md, o backlog �
      "Responsavel": "{user_id obtido no passo 2}"
    }
    ```
-4. Se existir SPECS_INDEX.md local, atualizar status lá também
+4. **Sem atualização de índice local** (SW8, v2.52.0). A database do Notion é o índice — o Status já foi atualizado no passo 3. Se o projeto ainda tem `SPECS_INDEX.md` herdado de versão anterior, deixar intacto: `/update-framework` faz o cleanup automático na transição para v2.52.0+.
 
 #### Ação: `update`
 

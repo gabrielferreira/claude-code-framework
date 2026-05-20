@@ -4,7 +4,7 @@ description: Padroes de logs estruturados e error handling
 trigger: Vai adicionar log ou try/catch?
 default-required: recommended
 ---
-<!-- framework-tag: v2.51.0 framework-file: skills/logging/README.md -->
+<!-- framework-tag: v2.52.0 framework-file: skills/logging/README.md -->
 # Skill: Logging & Error Handling — {NOME_DO_PROJETO}
 
 > Use esta skill ao adicionar logs, tratar erros, ou escrever try/catch.

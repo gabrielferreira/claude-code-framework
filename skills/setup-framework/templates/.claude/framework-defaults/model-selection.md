@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.51.0 framework-file: defaults/model-selection.md -->
+<!-- framework-tag: v2.52.0 framework-file: defaults/model-selection.md -->
 ## Modelos para sub-agents
 
 Cada agent custom define `model:` no frontmatter — o Claude Code usa esse modelo automaticamente ao disparar o agent. Para sobrescrever pontualmente, passar `model` na chamada do Agent tool.

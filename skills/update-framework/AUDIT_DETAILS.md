@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.51.0 framework-file: skills/update-framework/AUDIT_DETAILS.md -->
+<!-- framework-tag: v2.52.0 framework-file: skills/update-framework/AUDIT_DETAILS.md -->
 # Audit Details — update-framework
 
 > Auditoria de completude: 8 categorias de verificacao pos-update.
@@ -24,8 +24,8 @@ Verificar que todos os arquivos obrigatorios e opcionais existem no projeto:
 | Arquivo | Modo repo | Modo Notion | Modo externo |
 |---|---|---|---|
 | `CLAUDE.md` | 🔴 critico | 🔴 critico | 🔴 critico |
-| `SPECS_INDEX.md` | 🔴 critico | 🔴 critico (ponte local->Notion) | 🔴 critico |
-| `SPECS_INDEX_ARCHIVE.md` | 🟡 medio | 🟡 medio | 🟡 medio |
+| `SPECS_INDEX.md` | 🔴 critico | ⚪ **desnecessario** — database e o indice (SW8 v2.52.0). Fase 4b faz cleanup automatico. | 🔴 critico |
+| `SPECS_INDEX_ARCHIVE.md` | 🟡 medio | ⚪ **desnecessario** em modo Notion (SW8) | 🟡 medio |
 | `.claude/specs/TEMPLATE.md` | 🔴 critico | ⚪ **desnecessario** — templates vivem no Notion | ⚪ desnecessario |
 | `.claude/specs/backlog.md` | 🔴 critico | ⚪ **desnecessario** — backlog e a database do Notion | ⚪ desnecessario |
 | `scripts/verify.sh` | 🔴 critico | 🔴 critico | 🔴 critico |
@@ -135,10 +135,10 @@ Verificar presenca de cada H2 esperada **OU** seu `@import` equivalente em `.cla
 1. **`{placeholders}` nao preenchidos** no CLAUDE.md — contar e listar os que ainda tem `{Adaptar:` ou `{placeholder}`. 🟡 cada
 2. **Referencias dangling** — paths na secao Skills/Agents do CLAUDE.md que nao existem no disco. 🟠 cada
 3. **Scripts sem permissao de execucao** (`verify.sh`, `reports.sh`). 🟡 cada
-4. **SPECS_INDEX.md vazio** (sem nenhuma spec registrada). ⚪ info
-4b. **SPECS_INDEX_ARCHIVE.md ausente.** Se nao existe: informar "Novo arquivo do framework: `SPECS_INDEX_ARCHIVE.md` separa specs ativas de concluidas, reduzindo contexto consumido. Quer criar com template vazio?" Se sim, criar usando o template do framework. 🟡
+4. **SPECS_INDEX.md vazio** (sem nenhuma spec registrada). ⚪ info — **apenas em modo local**. Em modo Notion o arquivo nao deve existir (SW8 v2.52.0); se existir, a Fase 4b faz cleanup automatico.
+4b. **SPECS_INDEX_ARCHIVE.md ausente.** **Apenas em modo local:** se nao existe, informar "Novo arquivo do framework: `SPECS_INDEX_ARCHIVE.md` separa specs ativas de concluidas, reduzindo contexto consumido. Quer criar com template vazio?" Se sim, criar usando o template do framework. 🟡. Em modo Notion: skip — o arquivo nao deve existir (SW8).
 4d. **Docs por sub-projeto ausentes (monorepo).** Se `## Monorepo` existe no CLAUDE.md: verificar se cada sub-projeto listado em `### Estrutura` tem `{path}/docs/`. Se nao tem: informar "Sub-projeto {nome} nao tem docs proprios em `{path}/docs/`. Quer criar com docs relevantes a sua stack?" Se sim, criar diretorio e copiar docs pertinentes. Verificar tambem se `### Documentacao por sub-projeto` existe na secao Monorepo — se ausente, oferecer adicionar via structural merge. 🟡
-4e. **Specs concluidas/descontinuadas no SPECS_INDEX.md.** Se `SPECS_INDEX_ARCHIVE.md` existe (ou acabou de ser criado): escanear `SPECS_INDEX.md` procurando entries com status `concluida` ou `descontinuada`. Se encontrar: informar "Detectei {N} specs com status concluida/descontinuada no SPECS_INDEX.md. Quer mover para SPECS_INDEX_ARCHIVE.md?" Se sim, mover as entries (preservando formato) e confirmar quantas foram movidas. ⚪ info
+4e. **Specs concluidas/descontinuadas no SPECS_INDEX.md.** **Apenas em modo local.** Se `SPECS_INDEX_ARCHIVE.md` existe (ou acabou de ser criado): escanear `SPECS_INDEX.md` procurando entries com status `concluida` ou `descontinuada`. Se encontrar: informar "Detectei {N} specs com status concluida/descontinuada no SPECS_INDEX.md. Quer mover para SPECS_INDEX_ARCHIVE.md?" Se sim, mover as entries (preservando formato) e confirmar quantas foram movidas. ⚪ info. Em modo Notion: skip — Fase 4b ja faz cleanup completo.
 5. **Secao "Agents" no CLAUDE.md lista agent que nao existe** em `.claude/agents/`. 🟠 cada
 6. **`.gitignore` sem entradas do framework** — verificar se `.claude/worktrees/` e `.claude/.update-backup/` estao no `.gitignore`. 🟠 se `.claude/worktrees/` falta (worktrees podem ser committed acidentalmente), 🟡 se `.claude/.update-backup/` falta. Se entradas faltam: sugerir adicionar e pedir confirmacao ao usuario.
 

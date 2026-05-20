@@ -4,7 +4,7 @@ description: Classificacao de complexidade e roteamento (quick / spec / multi-sp
 trigger: Vai implementar qualquer item não-trivial?
 default-required: always
 ---
-<!-- framework-tag: v2.51.0 framework-file: skills/spec-driven/README.md -->
+<!-- framework-tag: v2.52.0 framework-file: skills/spec-driven/README.md -->
 # Skill: Spec-Driven Development — {NOME_DO_PROJETO}
 
 > **OBRIGATÓRIA:** Ler ANTES de implementar qualquer feature, bug fix ou refatoração.
@@ -30,7 +30,9 @@ Para tudo que não é quick task, seguir o fluxo abaixo:
 
 ## Fluxo: da demanda ao código
 
-1. **Consultar `SPECS_INDEX.md`** na raiz do projeto para localizar a spec relevante ao domínio.
+1. **Localizar a spec relevante ao domínio:**
+   - **Modo Notion** (`## Integracao Notion (specs)` presente no `CLAUDE.md`): `notion-search` na database "Specs" filtrando por domínio/título. `notion-fetch` para abrir.
+   - **Modo local**: consultar `SPECS_INDEX.md` na raiz do projeto.
 2. **Abrir APENAS a spec identificada** no índice. Não ler todas as specs.
 3. **Dentro da spec, focar na seção relevante** (ex: se é endpoint novo, ler "Critérios de aceitação" e "Arquivos afetados").
 4. **Verificar status da spec:**
@@ -59,14 +61,18 @@ Para tudo que não é quick task, seguir o fluxo abaixo:
 >
 > Se qualquer arquivo estiver faltando → **PARAR e criar.** Implementar sem artefatos persistidos é violação do fluxo.
 
-6. **Ao criar spec nova:** adicionar entrada no `SPECS_INDEX.md` no domínio correto.
-7. **Dependências entre specs:** Consultar a seção "Dependências entre specs" no final do `SPECS_INDEX.md`. Limite: máximo 2 specs dependentes por tarefa.
+6. **Ao criar spec nova:**
+   - **Modo Notion**: a spec já fica indexada na database — sem passo de indexação extra (SW8, v2.52.0).
+   - **Modo local**: adicionar entrada no `SPECS_INDEX.md` no domínio correto.
+7. **Dependências entre specs:** Limite: máximo 2 specs dependentes por tarefa.
+   - **Modo Notion**: usar a property "Depende de" (ou equivalente) na database.
+   - **Modo local**: consultar a seção "Dependências entre specs" no final do `SPECS_INDEX.md`.
 
 ## Validação pré-implementação
 
 Após ler a spec e ANTES de escrever código:
 
-1. **Ler a spec** do item — em `.claude/specs/` (modo repo) ou via `notion-fetch` com a URL do Notion (modo Notion). Consultar `SPECS_INDEX.md` para localizar.
+1. **Ler a spec** do item — em `.claude/specs/` (modo repo) ou via `notion-fetch` com a URL do Notion (modo Notion). Para localizar: `SPECS_INDEX.md` no modo local; `notion-search` por ID/título no modo Notion.
 2. **Verificar o código atual** — abrir os arquivos que a spec menciona e confirmar que as premissas ainda são verdadeiras.
 3. **Listar divergências** — se algo mudou, atualizar a spec ANTES de implementar.
 4. **Confirmar que o item ainda faz sentido** — pode ter sido resolvido por outro item.
@@ -268,20 +274,20 @@ Specs sem marcadores continuam funcionando — os marcadores sao aditivos.
 > **REGRA:** cada passo abaixo deve ser EXECUTADO (Read, Edit, Bash), nao apenas mencionado. Se a spec nao foi aberta e editada, se o STATE.md nao foi resetado, se o verify.sh nao foi rodado — a conclusao e invalida. "Ja fiz" sem tool call = nao fez.
 
 1. **Marcar checkboxes na spec** — abrir a spec (Read), marcar cada `- [ ]` como `- [x]` (Edit), atualizar status para `concluida`, atualizar metadata (Responsavel, Concluida em).
-2. **Mover spec para done/** — `mv .claude/specs/{id}.md .claude/specs/done/` (Bash). **Mover entrada do SPECS_INDEX.md para SPECS_INDEX_ARCHIVE.md** (Edit).
+2. **Mover spec para done/** (apenas modo local) — `mv .claude/specs/{id}.md .claude/specs/done/` (Bash). **Mover entrada do `SPECS_INDEX.md` para `SPECS_INDEX_ARCHIVE.md`** (Edit). No **modo Notion**: atualizar a property "Status" para `concluida` via `notion-update-page` — não há arquivo a mover nem índice a atualizar (SW8, v2.52.0).
 3. **Se a spec nao foi 100% coberta:** NAO mover para `done/`. Status `parcial`, criar sub-itens no backlog.
-4. **Se spec descontinuada:** atualizar status, mover entrada para SPECS_INDEX_ARCHIVE.md (secao Descontinuadas).
+4. **Se spec descontinuada:** atualizar status. Modo local: mover entrada para `SPECS_INDEX_ARCHIVE.md` (secao Descontinuadas). Modo Notion: Status `descontinuada` na database, sem passo extra.
 5. **Se adicionou regra nova:** adicionar check em `scripts/verify.sh` (secao CHECKS EVOLUTIVOS).
 6. **Resetar STATE.md** — limpar "Em andamento" (nenhum item ativo), "Proximo" com proximo item do backlog (ou vazio), "Notas" limpo de contexto do item concluido. Nenhum trabalho em progresso.
 7. **Rodar verify.sh** — `bash scripts/verify.sh` (Bash). Zero ❌.
 8. **Deletar artefatos de trabalho** — remover `{id}-plan.md` e `{id}-research.md` de `.claude/specs/` (Bash). Commitar a remocao (fica no historico do PR mas nao polui o repo apos merge).
 9. **Sugerir finalizar PR** — perguntar ao dev: "DoD completo. PR draft #{number} esta pronto para review. Quer executar `/pr` para atualizar o body e marcar como ready? [Sim/Nao]". Se sim: executar `/pr`. Se nao: informar que o PR draft continua aberto para o dev finalizar manualmente. Nunca push direto para `main`.
 
-> Se `SPECS_INDEX_ARCHIVE.md` nao existe no projeto, criar com o template do framework antes de mover.
+> **Modo local:** se `SPECS_INDEX_ARCHIVE.md` nao existe no projeto, criar com o template do framework antes de mover. **Modo Notion:** sem `SPECS_INDEX_ARCHIVE.md` — Status concluida na database e suficiente.
 
 ## Checklist
 
-- [ ] Spec localizada no SPECS_INDEX ou criada com `/spec`
+- [ ] Spec localizada (modo local: `SPECS_INDEX.md`; modo Notion: `notion-search`) ou criada com `/spec`
 - [ ] Status da spec verificado: não está `descontinuada`
 - [ ] Complexidade classificada (Pequeno/Médio/Grande/Complexo)
 - [ ] Para Médio+: spec aprovada E execution-plan existem como arquivos no disco

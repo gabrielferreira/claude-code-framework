@@ -7,6 +7,23 @@ Este projeto segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [2.52.0] — 2026-05-20
+
+### Adicionado
+
+- **Content patches direcionados a CLAUDE.md** (CE9). Sub-fase `3.2b.CLAUDE` no `/update-framework`: migrations podem declarar patches específicos para remover/substituir blocos legados, sempre com aprovação explícita do dev por patch.
+- **Auto-geração das tabelas de Skills e Agents no CLAUDE.md** (CE7). Região delimitada por marcadores `<!-- skills-table:start/end -->` e `<!-- agents-table:start/end -->`, regenerada por `scripts/gen-registry.sh` a partir do frontmatter de cada skill/agent. Frontmatter ganha `trigger` e `default-required`. Overrides via seção opcional `## Skills — overrides do projeto`.
+- **Framework-defaults** (CE8): novo diretório `.claude/framework-defaults/` com arquivos boilerplate (`output-concision`, `orchestration`, `model-selection`, `pr-rules`, `pre-commit-gates`, `proactive-verification`) referenciados via `@import` no CLAUDE.template. Permite evoluir defaults central sem editar CLAUDE.md de cada projeto.
+
+### Mudado
+
+- **`SPECS_INDEX.md` deprecado em modo Notion** (SW8). Em projetos com `## Integracao Notion (specs)` no CLAUDE.md, `SPECS_INDEX.md` e `SPECS_INDEX_ARCHIVE.md` deixam de existir — a database do Notion é o índice. Skills consultam direto via `notion-search` / `notion-fetch`. **Modo local não muda** (sem essa seção no CLAUDE.md, o índice continua sendo `SPECS_INDEX.md`). Skills afetadas (ganham fallback Notion/local explícito): `spec-creator`, `backlog-update`, `spec-driven`, `quick`, `pr`, `discuss`, `prd-creator`, `update-framework`.
+- **`/update-framework` Fase 4b ganha sub-seção de cleanup** (SW8). Detecta `SPECS_INDEX.md` órfão em projetos Notion e oferece migrar entradas para `SPECS_INDEX_ARCHIVE.md` antes de remover (se houver dados) ou remove direto (se vazio). Atualiza `SETUP_REPORT.md` com as remoções.
+
+### Migração
+
+- Ver `migrations/v2.51.0-to-v2.52.0.md` — inclui content patches CLAUDE.md (P1-P12), cleanup automático de `SPECS_INDEX.md` em modo Notion e procedimento manual equivalente.
+
 ## [2.51.0] — 2026-05-13
 
 ### Adicionado

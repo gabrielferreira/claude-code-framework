@@ -4,7 +4,7 @@ description: Auditoria de dependencias, vulnerabilidades, updates
 trigger: Vai auditar dependencias?
 default-required: recommended
 ---
-<!-- framework-tag: v2.51.0 framework-file: skills/dependency-audit/README.md -->
+<!-- framework-tag: v2.52.0 framework-file: skills/dependency-audit/README.md -->
 # Skill: Dependency Audit
 
 > Use esta skill ao adicionar, atualizar ou revisar dependencias do projeto.

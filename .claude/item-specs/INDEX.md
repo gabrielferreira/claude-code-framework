@@ -10,6 +10,7 @@ Ao **concluir** um item: mover para `done/` e atualizar tabela abaixo. Ao **desc
 |----|---------|------|------|
 | CE9 | [CE9.md](CE9.md) | Fase 1 | Wave 1 |
 | CE7 | [CE7.md](CE7.md) | Fase 1 | Wave 1 |
+| SW8 | [SW8.md](SW8.md) | Fase 1 | Wave 1 |
 | AU5 | [AU5.md](AU5.md) | Fase 2 | Wave 3 |
 | DX01 | [DX01.md](DX01.md) | Fase 3 | Wave 4 |
 | MO8 | [MO8.md](MO8.md) | Fase 4 | Wave 4 |

@@ -5,7 +5,7 @@ trigger: Correção trivial (typo, bump, config)?
 default-required: if-trivial
 user_invocable: true
 ---
-<!-- framework-tag: v2.51.0 framework-file: skills/quick/SKILL.md -->
+<!-- framework-tag: v2.52.0 framework-file: skills/quick/SKILL.md -->
 
 # /quick — Quick Task (fast-path)
 
@@ -56,7 +56,7 @@ Implementação direta sem spec, sem STATE.md, sem DoD completo. Para correçõe
 
 ## Regras
 
-1. **Sem spec.** Não criar spec, não atualizar SPECS_INDEX.
+1. **Sem spec.** Não criar spec, não atualizar índice (modo local: `SPECS_INDEX.md`; modo Notion: nada a fazer — database é o índice).
 2. **Sem STATE.md.** Não atualizar STATE.md.
 3. **verify.sh obrigatório.** Sem exceções.
 4. **Se complicou, parar.** Se durante a implementação perceber que é mais complexo do que parecia → parar, desfazer, criar spec via `/spec`.

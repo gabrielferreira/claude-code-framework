@@ -203,8 +203,8 @@ Nunca tocados pelo update — conteúdo 100% do projeto.
 |---|---|---|
 | `CLAUDE.md` | manual (mostrar diff do template, nunca aplicar automaticamente) | core |
 | `PROJECT_CONTEXT.md` | manual (mostrar diff do template, perguntar) | core |
-| `SPECS_INDEX.md` | skip | core |
-| `SPECS_INDEX_ARCHIVE.md` | skip | core |
+| `SPECS_INDEX.md` | skip — **só modo local** (sem `## Integracao Notion (specs)` no CLAUDE.md). Em modo Notion: nao instalado pelo setup e removido pela Fase 4b do update (SW8 v2.52.0) | core (modo local) / N/A (modo Notion) |
+| `SPECS_INDEX_ARCHIVE.md` | skip — **só modo local**. Em modo Notion: nao instalado; arquivo legado removido pela Fase 4b (SW8 v2.52.0) | core (modo local) / N/A (modo Notion) |
 | `.claude/specs/backlog.md` | skip | core |
 | `.claude/specs/STATE.md` | manual + gitignored — pessoal por dev, nunca commitado. Setup cria o arquivo e adiciona ao .gitignore. Update detecta versões antigas com STATE.md trackeado e mostra comandos de migração | core |
 | `.claude/specs/TEMPLATE.md` | structural (projeto pode ter adicionado seções custom ao template) | core |

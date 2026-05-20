@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.51.0 framework-file: defaults/proactive-verification.md -->
+<!-- framework-tag: v2.52.0 framework-file: defaults/proactive-verification.md -->
 ## Verificação proativa (início de sessão)
 
 **Antes de implementar qualquer item:** ler a spec, verificar que o código atual bate com as premissas da spec, listar divergências. Spec desatualizada = corrigir a spec primeiro, não o código.

@@ -6,7 +6,7 @@ model: sonnet
 model-rationale: Checklist estruturado comparando metricas de coverage contra targets definidos.
 worktree: false
 ---
-<!-- framework-tag: v2.51.0 framework-file: agents/coverage-check.md -->
+<!-- framework-tag: v2.52.0 framework-file: agents/coverage-check.md -->
 # Agent: Coverage Check
 
 > Sub-agente autônomo que identifica gaps de cobertura de testes e sugere cenários.

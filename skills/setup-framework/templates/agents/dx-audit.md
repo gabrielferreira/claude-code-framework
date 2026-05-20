@@ -6,7 +6,7 @@ model: haiku
 model-rationale: leitura e checklist simples, sem julgamento subjetivo
 worktree: false
 ---
-<!-- framework-tag: v2.51.0 framework-file: agents/dx-audit.md -->
+<!-- framework-tag: v2.52.0 framework-file: agents/dx-audit.md -->
 
 # DX Audit — Auditoria de Developer Experience
 

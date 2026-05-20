@@ -4,7 +4,7 @@ description: Revisao de seguranca em endpoints, auth, payloads
 trigger: Vai criar/modificar rota, endpoint ou service?
 default-required: always
 ---
-<!-- framework-tag: v2.51.0 framework-file: skills/security-review/README.md -->
+<!-- framework-tag: v2.52.0 framework-file: skills/security-review/README.md -->
 # Skill: Security Review
 
 > Use esta skill ao implementar novas features, endpoints ou modificar lógica existente.

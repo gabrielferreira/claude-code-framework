@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.51.0 framework-file: defaults/pr-rules.md -->
+<!-- framework-tag: v2.52.0 framework-file: defaults/pr-rules.md -->
 ## Entrega via Pull Request (obrigatorio)
 
 Sessoes de trabalho NUNCA fazem push direto para `main` (ou branch principal). Toda entrega e via Pull Request.

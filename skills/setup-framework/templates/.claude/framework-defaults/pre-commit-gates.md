@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.51.0 framework-file: defaults/pre-commit-gates.md -->
+<!-- framework-tag: v2.52.0 framework-file: defaults/pre-commit-gates.md -->
 ## Antes de commitar (obrigatório)
 
 Aplicar a skill **Definition of Done** (`.claude/skills/definition-of-done/README.md`). Checklist universal + por tipo de entrega vive lá.

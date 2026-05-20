@@ -5,7 +5,7 @@ trigger: Sessão caiu no meio de uma task (crash/timeout/context limit)?
 default-required: always
 user_invocable: true
 ---
-<!-- framework-tag: v2.51.0 framework-file: skills/resume/SKILL.md -->
+<!-- framework-tag: v2.52.0 framework-file: skills/resume/SKILL.md -->
 # /resume — Retomada estruturada
 
 > Use esta skill ao iniciar sessão nova após crash, timeout ou context limit.

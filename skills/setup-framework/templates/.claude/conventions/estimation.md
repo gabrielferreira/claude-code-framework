@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.51.0 framework-file: conventions/estimation.md -->
+<!-- framework-tag: v2.52.0 framework-file: conventions/estimation.md -->
 # Estimativa (convencao do projeto)
 
 Definir aqui a escala de Estimativa usada no projeto, em **qualquer formato** (pontos Fibonacci, horas, T-shirt P/M/G, story points, etc). O framework le este arquivo para saber os valores validos do campo Estimativa em specs e no backlog.

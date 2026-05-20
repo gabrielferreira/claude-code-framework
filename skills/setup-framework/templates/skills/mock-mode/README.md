@@ -4,7 +4,7 @@ description: Mocks externos, contratos, ambientes determinísticos
 trigger: Vai adicionar integração externa ou mock?
 default-required: recommended
 ---
-<!-- framework-tag: v2.51.0 framework-file: skills/mock-mode/README.md -->
+<!-- framework-tag: v2.52.0 framework-file: skills/mock-mode/README.md -->
 # Skill: Mock Mode — {NOME_DO_PROJETO}
 
 > **PROATIVA:** Executar ao adicionar nova integração externa, novo endpoint ou nova feature que depende de serviço externo.

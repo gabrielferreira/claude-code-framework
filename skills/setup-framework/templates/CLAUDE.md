@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.51.0 framework-file: CLAUDE.template.md -->
+<!-- framework-tag: v2.52.0 framework-file: CLAUDE.template.md -->
 # CLAUDE.md — {NOME_DO_PROJETO}
 
 @.claude/framework-defaults/output-concision.md
@@ -62,7 +62,7 @@ Adotar a postura de especialista sênior do domínio em que estiver trabalhando.
 
 Antes de implementar qualquer feature ou corrigir comportamento de negócio → ler a skill **spec-driven** (`.claude/skills/spec-driven/README.md`). Ela define o fluxo completo: consulta de specs, classificação de complexidade, TDD, backlog, fluxo RPI e scope guardrail.
 
-Specs: consultar `SPECS_INDEX.md` para localizar. Em modo repo: `.claude/specs/` (ativas) e `.claude/specs/done/` (concluídas). Em modo Notion: specs vivem na database do Notion (ver secao "Integracao Notion" se existir).
+Specs: **modo repo** — consultar `SPECS_INDEX.md` para localizar; specs vivem em `.claude/specs/` (ativas) e `.claude/specs/done/` (concluídas). **Modo Notion** (presença de `## Integracao Notion (specs)` abaixo) — usar `notion-search`/`notion-fetch` direto na database; sem `SPECS_INDEX.md` local (SW8, v2.52.0).
 PRDs (se habilitados): `.claude/prds/` (ativos) e `.claude/prds/done/` (concluídos).
 
 **Convenções do projeto:** `.claude/conventions/` contém arquivos que definem padrões locais. Atualmente: `estimation.md` (escala de Estimativa usada no backlog e specs — independente de Complexidade). Skills `/backlog-update`, `/spec` e `spec-creator` leem desses arquivos.

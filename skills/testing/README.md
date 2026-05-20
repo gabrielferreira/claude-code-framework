@@ -4,7 +4,7 @@ description: Padroes de teste, mocks, golden, TDD
 trigger: Vai escrever/modificar testes?
 default-required: always
 ---
-<!-- framework-tag: v2.51.0 framework-file: skills/testing/README.md -->
+<!-- framework-tag: v2.52.0 framework-file: skills/testing/README.md -->
 # Skill: Testing — {NOME_DO_PROJETO}
 
 > Use esta skill ao escrever, modificar ou revisar testes.

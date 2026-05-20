@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.51.0 framework-file: skills/update-framework/NOTION_UPDATE_DETAILS.md -->
+<!-- framework-tag: v2.52.0 framework-file: skills/update-framework/NOTION_UPDATE_DETAILS.md -->
 # Notion Update Details — update-framework
 
 > Detalhes de integracao Notion no update: filtros pre-aplicacao (Passos 1-4) + Fase 4b completa.
@@ -47,7 +47,7 @@ O CLAUDE.md do projeto pode ter secoes geradas pelo setup que referenciam arquiv
 | # | O que procurar | Acao |
 |---|---|---|
 | 1 | Secao `### Padrao do backlog` (qualquer H3 que mencione "backlog" e referencie `.claude/specs/backlog.md`) | **Remover a secao inteira** (H3 ate o proximo H2/H3). Backlog vive no Notion. |
-| 2 | Linha contendo `Specs tecnicas locais:` ou `specs/` seguido de `(ativas)` e `done/` | **Substituir** por: `Specs: consultar SPECS_INDEX.md para localizar. Specs vivem na database do Notion (ver secao "Integracao Notion").` |
+| 2 | Linha contendo `Specs tecnicas locais:` ou `specs/` seguido de `(ativas)` e `done/` | **Substituir** por: `Specs: consultar via notion-search/notion-fetch — vivem na database do Notion (ver secao "Integracao Notion").` (SW8 v2.52.0 removeu SPECS_INDEX.md em modo Notion) |
 | 3 | Qualquer referencia a `.claude/specs/backlog.md` como local de backlog | **Remover** a linha ou substituir por referencia ao Notion |
 | 4 | Linha tipo `backlog.md` na secao de estrutura de arquivos do projeto | **Remover** a linha |
 | 5 | Secao mencionando `TEMPLATE.md` como template local para specs | **Remover** ou substituir por: "Templates vivem no Notion (ver secao Integracao Notion)." |
@@ -80,8 +80,8 @@ Informar no relatorio final: "Modo Notion detectado. Removidos {N} arquivos loca
 > Se o MCP Notion nao estiver funcionando, orientar o usuario a configurar antes (ver docs do `/setup-framework`).
 
 Detectar se o projeto usa Notion para specs. Sinais:
-- CLAUDE.md menciona "Notion" ou "specs externas"
-- SPECS_INDEX.md tem colunas de External ID ou links notion.so
+- CLAUDE.md menciona "Notion" ou "specs externas" (sinal principal: secao `## Integracao Notion (specs)`)
+- `SPECS_INDEX.md` tem colunas de External ID ou links notion.so (sinal legado — arquivo nao deve mais existir apos cleanup da Fase 4b, mas pode estar presente em projetos vindos de versoes <v2.52.0)
 - Existe `.claude/specs/README.md` com instrucoes de referencia externa
 
 ### Cenario A — Usa Notion mas NAO tem secao `## Integracao Notion (specs)` no CLAUDE.md

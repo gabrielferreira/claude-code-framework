@@ -4,7 +4,7 @@ description: Checklist universal + tipo de entrega antes de commit/PR
 trigger: Vai finalizar entrega?
 default-required: always
 ---
-<!-- framework-tag: v2.51.0 framework-file: skills/definition-of-done/README.md -->
+<!-- framework-tag: v2.52.0 framework-file: skills/definition-of-done/README.md -->
 # Skill: Definition of Done — {NOME_DO_PROJETO}
 
 > Use esta skill ANTES de finalizar qualquer entrega (feature, bugfix, refactor).

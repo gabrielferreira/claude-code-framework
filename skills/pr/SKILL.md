@@ -5,7 +5,7 @@ trigger: Vai abrir Pull Request?
 default-required: recommended
 user_invocable: true
 ---
-<!-- framework-tag: v2.51.0 framework-file: skills/pr/SKILL.md -->
+<!-- framework-tag: v2.52.0 framework-file: skills/pr/SKILL.md -->
 
 # /pr — Pull Request com contexto de spec
 
@@ -111,7 +111,9 @@ Buscar a spec que esta sendo implementada, na seguinte ordem de prioridade:
 
 1. **STATE.md** — ler `.claude/specs/STATE.md`, secao "Execucao ativa". Se tem spec em andamento, usar essa.
 
-2. **Branch name** — extrair ID da branch (ex: `feat/AUTH-5-sso-login` → `AUTH-5`). Buscar em `SPECS_INDEX.md` ou `.claude/specs/` por match de ID.
+2. **Branch name** — extrair ID da branch (ex: `feat/AUTH-5-sso-login` → `AUTH-5`). Localizar a spec pelo ID:
+   - **Modo Notion** (`## Integracao Notion (specs)` presente no `CLAUDE.md`): usar `notion-search` com o ID como query na database de specs; `notion-fetch` para ler a spec completa.
+   - **Modo local**: buscar em `SPECS_INDEX.md` ou diretamente em `.claude/specs/{ID}.md`.
 
 3. **Spec mais recente na branch** — buscar arquivos `.claude/specs/*.md` modificados nos commits da branch:
    ```bash

@@ -4,7 +4,7 @@ description: Revisao de schema, queries e migrations
 trigger: Vai mexer em tabelas, migrations ou queries?
 default-required: always
 ---
-<!-- framework-tag: v2.51.0 framework-file: skills/dba-review/README.md -->
+<!-- framework-tag: v2.52.0 framework-file: skills/dba-review/README.md -->
 # Skill: DBA Review — {NOME_DO_PROJETO}
 
 > Executar quando criar ou modificar tabelas, migrations, queries ou índices.

@@ -5,7 +5,7 @@ trigger: Feature com gray areas, domínio novo ou escopo vago?
 default-required: recommended
 user_invocable: true
 ---
-<!-- framework-tag: v2.51.0 framework-file: skills/discuss/SKILL.md -->
+<!-- framework-tag: v2.52.0 framework-file: skills/discuss/SKILL.md -->
 
 # /discuss — Discussão estruturada antes da spec
 
@@ -84,7 +84,9 @@ Se o usuario passou `--from {referencia}`, resolver a fonte ANTES de iniciar a d
 ### Passo 1 — Carregar contexto existente
 
 1. **Ler `PROJECT_CONTEXT.md`** (se existir) — stack, decisões arquiteturais, restrições
-2. **Ler `SPECS_INDEX.md`** — identificar specs existentes no mesmo domínio para evitar re-discussão
+2. **Consultar specs existentes no mesmo domínio para evitar re-discussão:**
+   - **Modo Notion** (`## Integracao Notion (specs)` presente no `CLAUDE.md`): `notion-search` filtrando por domínio relevante na database de specs. `notion-fetch` para ler specs candidatas.
+   - **Modo local**: ler `SPECS_INDEX.md` na raiz do projeto.
 3. **Ler `.claude/CODEBASE_MAP.md`** (se existir, produzido por `/map-codebase`) — arquitetura e padrões mapeados
 
 > **Se nem `PROJECT_CONTEXT.md` nem `CODEBASE_MAP.md` existirem:** sugerir ao usuário: "Recomendo rodar `/map-codebase` antes para melhorar a qualidade do scout. Quer prosseguir mesmo assim?"
@@ -251,7 +253,7 @@ A spec segue o mesmo formato e fluxo do `/spec`, incorporando as decisões do di
    - Se `SPECS_INDEX.md` não existe → criar com estrutura mínima
    - Se `.claude/specs/backlog.md` não existe → criar com estrutura padrão
 
-1. **Validar ID:** verificar se já existe em `SPECS_INDEX.md`. Se sim, avisar.
+1. **Validar ID:** verificar se já existe (modo local: `SPECS_INDEX.md`; modo Notion: `notion-search` por ID na database). Se sim, avisar.
 2. **Criar arquivo:** copiar `.claude/specs/TEMPLATE.md` para `.claude/specs/{id-em-kebab-case}.md`
 3. **Preencher header:**
    - Título: `# {ID} — {Título}`
@@ -284,7 +286,7 @@ Quando a seção `## Integracao Notion (specs)` existe no CLAUDE.md:
 3. **Preencher body** com conteúdo das decisões (mesmo formato do modo repo) — **NUNCA criar página vazia**
 4. **Criar página** via `notion-create-pages` com template conforme complexidade. Se `template_id` falhar, reenviar sem ele
 5. **Se Grande/Complexo:** oferecer Design Doc (segunda página no Notion)
-6. **Registrar no SPECS_INDEX.md** (se existir) com link para página do Notion
+6. **Sem passo de indexação adicional** — a spec já vive na database, que é o índice (SW8, v2.52.0). Não há `SPECS_INDEX.md` em modo Notion.
 
 ---
 
@@ -357,7 +359,7 @@ Verificação: {✅ completa | ⚠️ N seções pendentes}
 - **`--from`:** mesma resolução de fonte externa do `/spec`. Registrar referência no header
 - Complexidade classifica para cima na dúvida
 - Se durante o discuss ficar claro que **não há gray areas**, oferecer gerar spec direto (atalho com contexto já coletado)
-- Registrar sempre no SPECS_INDEX.md e backlog
+- Registrar sempre no índice (modo local: `SPECS_INDEX.md`; modo Notion: já fica na database — sem passo extra) e no backlog
 - **Autor:** mesma lógica de resolução do `/spec` — Notion: `notion-get-users` com `user_id: "self"`. Repo: `git config user.name`
 - **Gray areas ordenadas por impacto/risco** — itens que bloqueiam escopo ou estimativa primeiro
 - **Consolidação obrigatória** (Passo 4b) — nunca pular direto para geração de spec sem confirmar decisões
@@ -372,7 +374,7 @@ Verificação: {✅ completa | ⚠️ N seções pendentes}
 - [ ] Complexidade classificada (preliminar e final, com motivo se mudou)
 - [ ] Spec gerada com decisões incorporadas nas seções corretas
 - [ ] Gray areas não exploradas marcadas como `{A DETALHAR — impacto: "..."}` com impacto documentado
-- [ ] Spec registrada no SPECS_INDEX.md com status `rascunho`
+- [ ] Spec registrada com status `rascunho` (modo local: `SPECS_INDEX.md`; modo Notion: status na database)
 - [ ] Item no backlog (se não existia)
 - [ ] Verificação pós-criação aprovada (seções obrigatórias + decisões refletidas)
 - [ ] Métricas apresentadas: identificadas / exploradas / decididas / pendentes

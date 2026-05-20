@@ -4,7 +4,7 @@ description: Classificacao de complexidade e roteamento (quick / spec / multi-sp
 trigger: Vai implementar qualquer item não-trivial?
 default-required: always
 ---
-<!-- framework-tag: v2.51.0 framework-file: light:skills/spec-driven/README.md -->
+<!-- framework-tag: v2.52.0 framework-file: light:skills/spec-driven/README.md -->
 <!-- framework-mode: light -->
 # Skill: Spec-Driven Development — {NOME_DO_PROJETO}
 
