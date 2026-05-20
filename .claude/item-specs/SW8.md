@@ -18,7 +18,7 @@ Detecção de modo nas skills: presença de `## Integracao Notion (specs)` no `C
 - [ ] `skills/setup-framework/SKILL.md` tabela de obrigatoriedade reflete modo Notion = skip silencioso
 - [ ] `skills/setup-framework/SKILL.md` seções 3.4 e 3.4b skipam em modo Notion (e registram em SETUP_REPORT.md)
 - [ ] `skills/setup-framework/NOTION_DETAILS.md` seção 3.4 external removida e substituída por nota de "não criar"
-- [ ] 9 skills (`spec-driven`, `spec-creator`, `backlog-update`, `quick`, `pr`, `discuss`, `prd-creator`, `onboarding`, `update-framework`) com fallback Notion/local explícito nos pontos que mencionam SPECS_INDEX
+- [x] 8 skills (`spec-driven`, `spec-creator`, `backlog-update`, `quick`, `pr`, `discuss`, `prd-creator`, `update-framework`) com fallback Notion/local explícito nos pontos que mencionam SPECS_INDEX. **`onboarding` ficou de fora justificadamente** — já era mode-aware via blocos de template `{Se usa Notion:}` / `{Se repo mode:}` substituídos no setup, sem menção dura a `SPECS_INDEX.md`.
 - [ ] `skills/update-framework/SKILL.md` ganha fase de cleanup automático para projetos Notion
 - [ ] `MANIFEST.md` entradas SPECS_INDEX* refletem "só modo local"
 - [ ] Migration `v2.51.0-to-v2.52.0.md` ganha seção dedicada documentando comportamento

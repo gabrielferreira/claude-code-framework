@@ -18,7 +18,7 @@ Este projeto segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 ### Mudado
 
 - **`SPECS_INDEX.md` deprecado em modo Notion** (SW8). Em projetos com `## Integracao Notion (specs)` no CLAUDE.md, `SPECS_INDEX.md` e `SPECS_INDEX_ARCHIVE.md` deixam de existir — a database do Notion é o índice. Skills consultam direto via `notion-search` / `notion-fetch`. **Modo local não muda** (sem essa seção no CLAUDE.md, o índice continua sendo `SPECS_INDEX.md`). Skills afetadas (ganham fallback Notion/local explícito): `spec-creator`, `backlog-update`, `spec-driven`, `quick`, `pr`, `discuss`, `prd-creator`, `update-framework`.
-- **`/update-framework` Fase 4b ganha sub-seção de cleanup** (SW8). Detecta `SPECS_INDEX.md` órfão em projetos Notion e oferece migrar entradas para `SPECS_INDEX_ARCHIVE.md` antes de remover (se houver dados) ou remove direto (se vazio). Atualiza `SETUP_REPORT.md` com as remoções.
+- **`/update-framework` Fase 4b ganha sub-seção de cleanup** (SW8). Detecta `SPECS_INDEX.md` órfão em projetos Notion; **pergunta** se é Notion puro, híbrido ou pular antes de tocar qualquer arquivo; faz **backup obrigatório** em `.claude/.update-backup/v2.52.0/{escopo}/` antes de remover; usa **regex explícito** (`^\| [A-Z][A-Z0-9]*-?[0-9]+`) para contar entradas; itera por sub-projetos em monorepo `distributed`. Se o usuário respondeu "Híbrido" ou "Pular", o arquivo é mantido intocado. Atualiza `SETUP_REPORT.md` com a decisão por escopo.
 
 ### Migração
 
