@@ -195,6 +195,14 @@ Estes scripts existem apenas no repo do framework. NAO são copiados para projet
 | `skills/update-framework/NOTION_UPDATE_DETAILS.md` | Auxiliar: conteúdo condicional de Notion extraído do SKILL.md (PF7) |
 | `skills/update-framework/AUDIT_DETAILS.md` | Auxiliar: auditoria de completude extraída do SKILL.md (PF7) |
 
+### Hooks de automação
+
+| Arquivo no projeto | Source no framework | Estratégia | Tier |
+|---|---|---|---|
+| `.claude/hooks/pre-commit-verify.sh` | `skills/setup-framework/templates/.claude/hooks/pre-commit-verify.sh` | overwrite | full |
+
+`.claude/settings.json` não está nesta tabela — é gerado dinamicamente pelo setup/update, não copiado de template estático.
+
 ### Projeto-específicos (skip)
 
 Nunca tocados pelo update — conteúdo 100% do projeto.

@@ -698,19 +698,29 @@ Após salvar:
 - Sugerir: "Revise os arquivos `manual` listados acima e ajuste conforme seu projeto."
 - **Se instalou skills novas com SKILL.md (slash commands):** avisar: "Skills novas instaladas so ficam disponiveis como slash commands apos iniciar uma **nova sessao** (ou `/clear`)."
 
-### Check: Hook de verificação pós-commit
+### Check: Hooks pré-commit e PR
 
 Se `scripts/verify.sh` ou `scripts/check.sh` existir no projeto:
 
 ```bash
-HOOK_OK=$(jq -e '.hooks.PostToolUse // empty' .claude/settings.json 2>/dev/null)
+HOOK_NEW=$(jq -e '.hooks.PreToolUse // empty' .claude/settings.json 2>/dev/null)
+HOOK_OLD=$(jq -e '.hooks.PostToolUse // empty' .claude/settings.json 2>/dev/null)
+SCRIPT_EXISTS=$([ -f .claude/hooks/pre-commit-verify.sh ] && echo yes || echo no)
 ```
 
-- **Hook ausente ou settings.json não existe:** adicionar ao UPDATE_REPORT.md:
+- **PreToolUse presente + script existe:** silêncio (ok — hooks configurados corretamente).
+- **PostToolUse legado presente:** adicionar ao UPDATE_REPORT.md:
   ```
-  💡 Hook pós-commit não configurado. Economiza tokens após cada git commit — ver docs/VERIFY_HOOK.md
+  ⚠️  Hook pós-commit legado (PostToolUse) detectado — migrar para PreToolUse com permissionDecision: deny. Ver docs/VERIFY_HOOK.md
   ```
-- **Hook já presente:** silêncio (não mencionar).
+- **Nenhum hook + settings.json não existe ou sem PreToolUse:** adicionar ao UPDATE_REPORT.md:
+  ```
+  💡 Hooks pré-commit não configurados — bloqueia commits quebrados antes de executar. Ver docs/VERIFY_HOOK.md
+  ```
+- **PreToolUse presente mas script `.claude/hooks/pre-commit-verify.sh` ausente:** adicionar ao UPDATE_REPORT.md:
+  ```
+  ⚠️  settings.json tem PreToolUse mas .claude/hooks/pre-commit-verify.sh não existe — recriar o script (ver docs/VERIFY_HOOK.md)
+  ```
 
 ---
 

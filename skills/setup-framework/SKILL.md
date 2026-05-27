@@ -1124,87 +1124,86 @@ done
 
 Se o output disser que **nao ha marcadores**, o template ou CLAUDE.md customizado pelo usuario removeu os marcadores. Avisar no SETUP_REPORT.md como warning ⚪ (nao-bloqueante — projeto ainda funciona, mas perde auto-gen).
 
-### 3.12 Hook de verificação pós-commit
+### 3.12 Hooks pré-commit e PR
 
-Configurar hook que roda `scripts/verify.sh` em background após cada `git commit`. Zero tokens quando passa; injeta apenas linhas de erro quando falha.
+Configurar hooks que bloqueiam ou alertam antes de `git commit` e `gh pr create`. Zero tokens quando tudo ok; bloqueia ou pede confirmação quando necessário.
 
-**Passo 1 — Detectar script e flags:**
+**Passo 1 — Detectar script de verify e pré-requisitos:**
 ```bash
 VERIFY_SCRIPT=""
-VERIFY_FLAGS=""
-if [ -f scripts/verify.sh ]; then VERIFY_SCRIPT="scripts/verify.sh"
-elif [ -f scripts/check.sh ]; then VERIFY_SCRIPT="scripts/check.sh"
-fi
+[ -f scripts/verify.sh ] && VERIFY_SCRIPT="scripts/verify.sh"
+[ -f scripts/check.sh  ] && VERIFY_SCRIPT="scripts/check.sh"
 
-# Detectar se aceita --changed (roda só em arquivos alterados — mais rápido)
-if [ -n "$VERIFY_SCRIPT" ] && grep -q '\-\-changed' "$VERIFY_SCRIPT" 2>/dev/null; then
-  VERIFY_FLAGS="--changed"
-fi
+PYTHON3_OK=false
+command -v python3 &>/dev/null && PYTHON3_OK=true
 ```
 
-**Passo 2 — Montar comando do hook:**
+Se `VERIFY_SCRIPT` vazio: omitir esta fase — nao configurar hooks.
 
-Se `VERIFY_SCRIPT` encontrado:
-
+**Passo 2 — Copiar script pré-commit** (modo `full` apenas):
+```bash
+mkdir -p .claude/hooks
+cp "${FRAMEWORK_PATH}/.claude/hooks/pre-commit-verify.sh" .claude/hooks/
+chmod +x .claude/hooks/pre-commit-verify.sh
 ```
-VERIFY_CMD="bash {VERIFY_SCRIPT} {VERIFY_FLAGS}"
-```
-
-O comando completo do hook (uma linha):
-```
-if echo "${CLAUDE_TOOL_INPUT_COMMAND:-}" | grep -q 'git commit'; then FAILS=$(bash {VERIFY_SCRIPT} {VERIFY_FLAGS} 2>&1 | grep '❌' | head -20); if [ -n "$FAILS" ]; then printf '{"hookSpecificOutput":{"hookEventName":"PostToolUse","additionalContext":"verify.sh falhou:\\n%s"}}' "$FAILS"; exit 2; fi; fi
-```
-
-(Nao depende de `jq` — usa `printf` para gerar JSON. Funciona em qualquer sistema.)
 
 **Passo 3 — Escrever `.claude/settings.json`:**
 
-```bash
-mkdir -p .claude
-HOOK_CMD='{comando montado no passo 2}'
-```
-
-- **Nao existe `.claude/settings.json`:** criar com Write tool:
-  ```json
-  {
-    "hooks": {
-      "PostToolUse": [
-        {
-          "matcher": "Bash",
-          "hooks": [
-            {
-              "type": "command",
-              "command": "{HOOK_CMD}"
-            }
-          ]
-        }
-      ]
-    }
+Estrutura com os 3 hooks dentro de uma única entrada `matcher: "Bash"`:
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(*git commit*)",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/pre-commit-verify.sh"
+          },
+          {
+            "type": "command",
+            "command": "if echo \"${CLAUDE_TOOL_INPUT_COMMAND:-}\" | grep -q 'git commit'; then SENSITIVE=$(git diff --cached --name-only 2>/dev/null | grep -E '/(handlers|middleware|services|gateway|webhooks|nfe)/' | head -5); if [ -n \"$SENSITIVE\" ]; then echo '{\"hookSpecificOutput\":{\"additionalContext\":\"Staged files incluem codigo sensivel (handlers/middleware/services/gateway/webhooks/nfe). Verifique .claude/skills/security-review/README.md antes de commitar.\"}}'; fi; fi",
+            "once": true
+          },
+          {
+            "type": "command",
+            "command": "if echo \"${CLAUDE_TOOL_INPUT_COMMAND:-}\" | grep -q 'gh pr create'; then echo '{\"hookSpecificOutput\":{\"additionalContext\":\"DoD obrigatorio antes de abrir PR. Verifique .claude/skills/definition-of-done/README.md e confirme todos os itens aplicaveis antes de prosseguir.\"}}'; fi",
+            "once": true
+          }
+        ]
+      }
+    ]
   }
-  ```
-
-- **Existe, sem `.hooks.PostToolUse`:** ler o JSON, adicionar a chave `hooks.PostToolUse` preservando conteudo existente. Se `jq` disponivel: usar `jq`. Se nao: usar Read + Edit para inserir o bloco manualmente no JSON.
-
-- **Existe, ja tem `PostToolUse` com matcher `Bash`:** nao sobrescrever — informar: "Hook pos-commit ja configurado."
-
-**Passo 4 — Validar que o hook funciona:**
-
-Executar o hook simulado para confirmar que nao tem erro de sintaxe:
-```bash
-# Simular git commit para testar o hook
-CLAUDE_TOOL_INPUT_COMMAND="git commit -m test" bash -c '{HOOK_CMD}' 2>&1
-echo "Exit code: $?"
+}
 ```
 
-- Se exit code 0 (verify.sh passou) ou 2 (verify.sh falhou mas hook funcionou): **hook valido** ✅
-- Se exit code 1 ou erro de sintaxe: **hook quebrado** — reportar erro e tentar corrigir (path errado? script sem permissao? flag invalida?)
+Condições de merge:
+- **Nao existe `.claude/settings.json`:** criar com Write tool usando a estrutura acima
+- **Existe, sem `.hooks.PreToolUse`:** ler o JSON, adicionar a chave `hooks.PreToolUse` preservando conteudo existente
+- **Existe, ja tem `.hooks.PreToolUse`:** nao sobrescrever — informar: "Hooks PreToolUse ja configurados."
+- **Existe com `.hooks.PostToolUse`** (formato legado): registrar no SETUP_REPORT: `⚠️ PostToolUse legado detectado — migrar para PreToolUse (ver docs/VERIFY_HOOK.md)`
 
-**Passo 5 — Registrar:**
+**Passo 4 — Validar:**
+```bash
+bash .claude/hooks/pre-commit-verify.sh 2>&1
+echo "Exit: $?"
+```
+Exit 0 (verify.sh passou) ou 2 (verify.sh falhou, hook funcionou) → OK. Outro exit → reportar erro.
 
-- Hook valido: `✅ Hook pos-commit configurado em .claude/settings.json (${VERIFY_SCRIPT} ${VERIFY_FLAGS})`
-- Hook com flag `--changed`: adicionar nota `(roda apenas em arquivos alterados)`
-- Hook quebrado: `⚠️ Hook pos-commit configurado mas falhou na validacao. Verificar manualmente.`
-- Script nao encontrado: omitir — nao configurar hook.
+**Passo 5 — Registrar no SETUP_REPORT:**
+```
+✅ Hooks pré-commit configurados:
+   - .claude/hooks/pre-commit-verify.sh (bloqueia commit quando verify.sh falha)
+   - aviso de arquivos sensíveis no git commit (adaptar padrão em .claude/settings.json)
+   - lembrete DoD antes de gh pr create
+```
+
+Se `PYTHON3_OK=false`:
+```
+⚠️ python3 nao encontrado — pre-commit-verify.sh foi copiado mas nao bloqueara commits ate python3 ser instalado
+```
 
 ### 3.13 Migrations
 
