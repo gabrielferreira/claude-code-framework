@@ -5,7 +5,7 @@ trigger: Vai escrever golden/snapshot tests?
 default-required: recommended
 user_invocable: false
 ---
-<!-- framework-tag: v2.52.0 framework-file: skills/golden-tests/README.md -->
+<!-- framework-tag: v2.53.0 framework-file: skills/golden-tests/README.md -->
 # Skill: Golden Tests (Snapshot Testing)
 
 > Use esta skill ao criar, modificar ou revisar golden tests (snapshot tests).

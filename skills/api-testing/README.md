@@ -5,7 +5,7 @@ trigger: Vai validar contratos de API?
 default-required: recommended
 user_invocable: false
 ---
-<!-- framework-tag: v2.52.0 framework-file: skills/api-testing/README.md -->
+<!-- framework-tag: v2.53.0 framework-file: skills/api-testing/README.md -->
 # Skill: API Testing
 
 > Use esta skill ao criar, modificar ou revisar endpoints de API.

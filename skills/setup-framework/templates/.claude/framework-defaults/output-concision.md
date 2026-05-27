@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.52.0 framework-file: defaults/output-concision.md -->
+<!-- framework-tag: v2.53.0 framework-file: defaults/output-concision.md -->
 ## Output — concisão obrigatória
 
 Toda saída de texto deve ser curta e direta. Verbosidade é custo, não qualidade.

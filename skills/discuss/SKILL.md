@@ -5,7 +5,7 @@ trigger: Feature com gray areas, domínio novo ou escopo vago?
 default-required: recommended
 user_invocable: true
 ---
-<!-- framework-tag: v2.52.0 framework-file: skills/discuss/SKILL.md -->
+<!-- framework-tag: v2.53.0 framework-file: skills/discuss/SKILL.md -->
 
 # /discuss — Discussão estruturada antes da spec
 

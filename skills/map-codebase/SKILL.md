@@ -5,7 +5,7 @@ trigger: Vai iniciar trabalho em projeto desconhecido ou após longa ausência?
 default-required: recommended
 user_invocable: true
 ---
-<!-- framework-tag: v2.52.0 framework-file: skills/map-codebase/SKILL.md -->
+<!-- framework-tag: v2.53.0 framework-file: skills/map-codebase/SKILL.md -->
 
 # /map-codebase — Mapeamento de codebase
 

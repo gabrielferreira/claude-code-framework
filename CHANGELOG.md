@@ -7,6 +7,18 @@ Este projeto segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [2.53.0] — 2026-05-27
+
+### Adicionado
+
+- **`user_invocable` no frontmatter de todas as skills distribuídas.** Campo `user_invocable: false` adicionado ao frontmatter YAML das 17 skills de referência (`README.md`) e `user_invocable: true` nas skills de slash command (`SKILL.md`). Permite ao Claude Code indexar e selecionar skills automaticamente por contexto, sem parsear o arquivo inteiro para inferir relevância.
+- **`/update-framework` Fase 3.5b — correção automática de frontmatter em skills.** Para cada skill em `.claude/skills/`, verifica e corrige frontmatter ausente ou incompleto (`name`, `description`, `user_invocable`). Aplicado automaticamente sem confirmação (é correção de infraestrutura, não de conteúdo do usuário).
+- **Auditoria de completude check 2b expandido** (setup e update). Detecta frontmatter ausente ou incompleto em qualquer skill — tanto `README.md` quanto `SKILL.md`. Distingue dois sub-casos: frontmatter totalmente ausente (inserir canônico do template) vs frontmatter parcial (adicionar só o campo faltante).
+
+### Migração
+
+- Ver `migrations/v2.52.0-to-v2.53.0.md` — frontmatter `user_invocable` nas skills é aplicado automaticamente pelo `/update-framework` Fase 3.5b; nenhuma ação manual necessária.
+
 ## [2.52.0] — 2026-05-20
 
 ### Adicionado

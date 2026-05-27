@@ -5,7 +5,7 @@ trigger: Vai implementar qualquer item não-trivial?
 default-required: always
 user_invocable: false
 ---
-<!-- framework-tag: v2.52.0 framework-file: skills/spec-driven/README.md -->
+<!-- framework-tag: v2.53.0 framework-file: skills/spec-driven/README.md -->
 # Skill: Spec-Driven Development — {NOME_DO_PROJETO}
 
 > **OBRIGATÓRIA:** Ler ANTES de implementar qualquer feature, bug fix ou refatoração.

@@ -5,7 +5,7 @@ trigger: Item Grande/Complexo? Domínio novo?
 default-required: if-large
 user_invocable: false
 ---
-<!-- framework-tag: v2.52.0 framework-file: skills/research/README.md -->
+<!-- framework-tag: v2.53.0 framework-file: skills/research/README.md -->
 # Skill: Research — Investigação estruturada antes do planning
 
 > Protocolo para investigar o codebase antes de planejar e implementar.

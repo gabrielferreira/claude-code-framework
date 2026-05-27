@@ -5,7 +5,7 @@ trigger: Item médio+ e projeto usa sub-agents?
 default-required: if-subagents
 user_invocable: false
 ---
-<!-- framework-tag: v2.52.0 framework-file: skills/context-fresh/README.md -->
+<!-- framework-tag: v2.53.0 framework-file: skills/context-fresh/README.md -->
 # Skill: Context-Fresh Execution — Orquestração por sub-agents
 
 > Protocolo para despachar tasks de um spec a sub-agents com contexto limpo, evitando context rot.

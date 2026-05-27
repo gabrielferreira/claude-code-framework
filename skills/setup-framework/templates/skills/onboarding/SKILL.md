@@ -5,7 +5,7 @@ trigger: Dev novo no projeto ou retomando após longa ausência?
 default-required: recommended
 user_invocable: true
 ---
-<!-- framework-tag: v2.52.0 framework-file: skills/onboarding/SKILL.md -->
+<!-- framework-tag: v2.53.0 framework-file: skills/onboarding/SKILL.md -->
 
 # /onboarding — Guia de como trabalhar neste projeto
 

@@ -5,7 +5,7 @@ trigger: Vai finalizar entrega?
 default-required: always
 user_invocable: false
 ---
-<!-- framework-tag: v2.52.0 framework-file: skills/definition-of-done/README.md -->
+<!-- framework-tag: v2.53.0 framework-file: skills/definition-of-done/README.md -->
 # Skill: Definition of Done — {NOME_DO_PROJETO}
 
 > Use esta skill ANTES de finalizar qualquer entrega (feature, bugfix, refactor).

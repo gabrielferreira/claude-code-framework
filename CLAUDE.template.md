@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.52.0 framework-file: CLAUDE.template.md -->
+<!-- framework-tag: v2.53.0 framework-file: CLAUDE.template.md -->
 # CLAUDE.md — {NOME_DO_PROJETO}
 
 @.claude/framework-defaults/output-concision.md

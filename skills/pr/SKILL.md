@@ -5,7 +5,7 @@ trigger: Vai abrir Pull Request?
 default-required: recommended
 user_invocable: true
 ---
-<!-- framework-tag: v2.52.0 framework-file: skills/pr/SKILL.md -->
+<!-- framework-tag: v2.53.0 framework-file: skills/pr/SKILL.md -->
 
 # /pr — Pull Request com contexto de spec
 

@@ -5,7 +5,7 @@ trigger: Vai criar/modificar componente visual?
 default-required: recommended
 user_invocable: false
 ---
-<!-- framework-tag: v2.52.0 framework-file: skills/ux-review/README.md -->
+<!-- framework-tag: v2.53.0 framework-file: skills/ux-review/README.md -->
 # Skill: UX Review — {NOME_DO_PROJETO}
 
 > **PROATIVA:** Executar ao criar/modificar telas, componentes visuais ou fluxos do usuário.

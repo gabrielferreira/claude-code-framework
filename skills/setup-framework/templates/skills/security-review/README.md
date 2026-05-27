@@ -5,7 +5,7 @@ trigger: Vai criar/modificar rota, endpoint ou service?
 default-required: always
 user_invocable: false
 ---
-<!-- framework-tag: v2.52.0 framework-file: skills/security-review/README.md -->
+<!-- framework-tag: v2.53.0 framework-file: skills/security-review/README.md -->
 # Skill: Security Review
 
 > Use esta skill ao implementar novas features, endpoints ou modificar lógica existente.

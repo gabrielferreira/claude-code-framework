@@ -6,7 +6,7 @@ model: sonnet
 model-rationale: checklist com thresholds e analise de impacto requer julgamento estruturado
 worktree: false
 ---
-<!-- framework-tag: v2.52.0 framework-file: agents/performance-audit.md -->
+<!-- framework-tag: v2.53.0 framework-file: agents/performance-audit.md -->
 
 # Performance Audit — Auditoria de Performance
 

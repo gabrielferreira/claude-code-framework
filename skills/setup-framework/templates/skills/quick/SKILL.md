@@ -5,7 +5,7 @@ trigger: Correção trivial (typo, bump, config)?
 default-required: if-trivial
 user_invocable: true
 ---
-<!-- framework-tag: v2.52.0 framework-file: skills/quick/SKILL.md -->
+<!-- framework-tag: v2.53.0 framework-file: skills/quick/SKILL.md -->
 
 # /quick — Quick Task (fast-path)
 

@@ -5,7 +5,7 @@ trigger: Atualizar instalacao do framework no projeto
 default-required: recommended
 user_invocable: true
 ---
-<!-- framework-tag: v2.52.0 framework-file: skills/update-framework/SKILL.md -->
+<!-- framework-tag: v2.53.0 framework-file: skills/update-framework/SKILL.md -->
 
 # /update-framework — Atualização do Claude Code Framework
 

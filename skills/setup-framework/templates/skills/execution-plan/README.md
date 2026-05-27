@@ -5,7 +5,7 @@ trigger: Item médio+ (3+ arquivos, 1h+)?
 default-required: always
 user_invocable: false
 ---
-<!-- framework-tag: v2.52.0 framework-file: skills/execution-plan/README.md -->
+<!-- framework-tag: v2.53.0 framework-file: skills/execution-plan/README.md -->
 
 # Execution Plan — Plano de execução obrigatório
 

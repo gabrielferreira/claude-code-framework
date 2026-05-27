@@ -5,7 +5,7 @@ trigger: Vai auditar dependencias?
 default-required: recommended
 user_invocable: false
 ---
-<!-- framework-tag: v2.52.0 framework-file: skills/dependency-audit/README.md -->
+<!-- framework-tag: v2.53.0 framework-file: skills/dependency-audit/README.md -->
 # Skill: Dependency Audit
 
 > Use esta skill ao adicionar, atualizar ou revisar dependencias do projeto.

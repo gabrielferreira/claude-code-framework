@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.52.0 framework-file: .github/pull_request_template.md -->
+<!-- framework-tag: v2.53.0 framework-file: .github/pull_request_template.md -->
 
 ## O que muda
 

@@ -5,7 +5,7 @@ trigger: Vai commitar?
 default-required: always
 user_invocable: false
 ---
-<!-- framework-tag: v2.52.0 framework-file: skills/docs-sync/README.md -->
+<!-- framework-tag: v2.53.0 framework-file: skills/docs-sync/README.md -->
 # Skill: Docs Sync — {NOME_DO_PROJETO}
 
 > Use esta skill ao finalizar qualquer entrega para garantir que a documentação

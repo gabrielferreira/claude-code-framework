@@ -5,7 +5,7 @@ trigger: Vai criar nova spec?
 default-required: always
 user_invocable: true
 ---
-<!-- framework-tag: v2.52.0 framework-file: light:skills/spec-creator/SKILL.md -->
+<!-- framework-tag: v2.53.0 framework-file: light:skills/spec-creator/SKILL.md -->
 <!-- framework-mode: light -->
 
 # /spec — Criar nova spec
