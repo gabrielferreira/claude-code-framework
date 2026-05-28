@@ -644,7 +644,7 @@ Antes de escrever qualquer codigo:
 O agente de IA (ou o dev) segue a spec:
 
 - A spec diz **o que** fazer. O codigo diz **como**.
-- Cada requisito funcional implementado recebe comentario: `// Implements RF-XXX from SPEC-ID`
+- Cada criterio de aceitacao tem teste correspondente. Nome do teste descreve comportamento. Rastreabilidade spec↔implementacao vive no PR description e no Done checklist (review bate 1:1 criterio vs teste).
 - Escrever testes primeiro (TDD) baseados nos criterios de aceitacao
 
 ### 5. Antes de commitar

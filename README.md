@@ -225,7 +225,7 @@ Na dúvida, classificar para cima. Safety valve: se >5 tasks inline, reclassific
 **Spec — seções obrigatórias:**
 - Contexto (por que)
 - Dependências (quais specs usa, seção relevante)
-- Requisitos Funcionais (RF-001, RF-002... — referenciar IDs no código: `// Implements RF-001`)
+- Requisitos Funcionais (RF-001, RF-002... — IDs identificam requisitos no PR description e no review; não vão no código nem no nome do teste)
 - Escopo (checkboxes verificáveis)
 - Critérios de aceitação (afirmações testáveis)
 - Arquivos afetados

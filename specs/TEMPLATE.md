@@ -23,8 +23,8 @@ Por que essa mudança é necessária? Qual problema resolve ou qual oportunidade
 
 ## Requisitos Funcionais
 
-Lista numerada dos requisitos. IDs permitem rastreabilidade bidirecional entre código e spec.
-Ao implementar, referenciar o ID no código: `// Implements RF-001 from {ID}`
+Lista numerada dos requisitos. IDs identificam cada requisito para o PR description e para o review (Done checklist).
+Ao implementar, citar os RFs cobertos no PR. Nome do teste descreve comportamento; não citar RF no código nem no nome do teste.
 
 **Marcadores delta** (usar quando a spec altera codigo existente — brownfield):
 - `[ADDED]` — funcionalidade nova (criar)
