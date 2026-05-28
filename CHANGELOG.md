@@ -7,6 +7,31 @@ Este projeto segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [2.54.0] — 2026-05-28
+
+### Adicionado
+
+- **Rastreabilidade spec ↔ código via PR/review (Tema 1).** RFs saem dos comentários no código e do nome do teste — passam a viver no PR description + Done checklist. `spec-validator` ganha check 8 que bate cada critério da spec contra teste correspondente antes de mover para `done/`.
+- **Hooks pré-commit migram para PreToolUse (Tema 2).** Novo `.claude/hooks/pre-commit-verify.sh` bloqueia commits *antes* da execução (antes era ineficaz pós-commit). Remove dependência de `jq` por `python3`. 4 estados detectados pelo update (ok / legado / ausente / script faltando).
+- **Tools restritas em 10 agents read-only (Tema 3).** Frontmatter ganha `tools: [Read, Grep, Glob, Bash]` em `code-review`, `security-audit`, `component-audit`, `coverage-check`, `debugger`, `dx-audit`, `infra-audit`, `performance-audit`, `seo-audit`, `stuck-detector`. Garantia mecânica de read-only + economia de schemas no dispatch.
+- **Triagem unificada em 5 categorias (Tema 4a).** `spec-driven` § Triagem vira fonte única: **Trivial / Pequeno / Médio / Grande / Complexo**. Nova categoria `Trivial` (typo, bump, ajuste de string/config) commita direto, sem spec nem backlog.
+- **Cleanup retroativo de placeholders no `/update-framework` (Tema 4b).** Nova sub-fase 3.8: auto-substitui `{src}/{ext}/{frontend}/{backend}/{tests}/{DB}` em agents/skills com paths detectados; detecta e reporta blocos `{Adaptar:}` residuais para o dev preencher manualmente ou converter em comentário HTML.
+
+### Removido
+
+- **Skill `/quick`** — substituída pela categoria `Trivial` na Triagem do `spec-driven`. Era circular (critério de trivial vivia dentro da skill que decidia se era trivial).
+
+### Corrigido
+
+- **Ambiguidades resolvidas (Tema 4c):**
+  - `spec-driven` § Execute: "Carregar APENAS X" mentia (CLAUDE.md + framework-defaults + skills obrigatórias já estão no contexto base).
+  - `definition-of-done` § `verify.sh`: removida falsa garantia de que se `verify.sh` passa não precisa verificar manualmente. Agora orienta abrir `scripts/verify.sh` para confirmar checks vigentes.
+  - `/resume` § "Quando NÃO usar": critério "sem STATE.md ativo" nunca aplicava (framework sempre gera STATE.md em Médio+). Reformulado como "pausa curta sem perda de contexto".
+
+### Migração
+
+- Ver `migrations/v2.53.0-to-v2.54.0.md` — 4 temas independentes com agrupamento de patches por tema. Tema 4b (cleanup retroativo) é automático pelo update; outros temas têm patches structural (auto via merge) e content patches (aprovação patch a patch).
+
 ## [2.53.0] — 2026-05-27
 
 ### Adicionado
