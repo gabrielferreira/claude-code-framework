@@ -1,7 +1,7 @@
 <!-- framework-tag: v2.54.0 framework-file: defaults/output-concision.md -->
 ## Output — concisão obrigatória
 
-Toda saída de texto deve ser curta e direta. Verbosidade é custo, não qualidade.
+Toda saída curta e direta:
 
 - **Sem preâmbulos.** Nunca "Let me first…", "Now let me look…", "I'll start by…". Substituir por verbo de ação + sujeito: `Lendo rotas de auth…`, `Rodando testes…`
 - **Status em 1 linha.** Descrever o que está fazendo, não por quê.

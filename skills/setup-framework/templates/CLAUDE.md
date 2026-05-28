@@ -14,30 +14,15 @@
 1. **Spec-driven obrigatorio.** Antes de implementar → classificar via `.claude/skills/spec-driven/README.md` § Triagem (5 categorias: Trivial / Pequeno / Médio / Grande / Complexo). **Trivial** (typo, bump, ajuste de string/config) commita direto, sem spec nem backlog. **Pequeno+** segue fluxo com spec light/completa. **Grande/Complexo** começa por design doc/PRD. A categoria determina o nível de cerimônia.
 2. **Skills sao pre-requisito, nao pos-requisito.** Ler a skill correspondente ANTES de comecar a codificar (ver mapeamento na secao "Skills" abaixo). Nao codificar primeiro e validar depois.
 3. **Agents para auditoria, nao para implementacao.** Agents devolvem relatorios. Se encontraram problemas → criar item no backlog ou spec. Nunca aplicar fix direto do report sem passar pelo fluxo spec-driven.
-4. **Nao assumir. Nao esconder confusao.** Se o pedido tem multiplas interpretacoes, apresentar — nao escolher silenciosamente. Se algo nao esta claro, parar e perguntar. Se existe abordagem mais simples, dizer. Pushback e esperado quando justificado.
+4. **Surfacear ambiguidade que muda escopo ou contrato externo.** Decisoes internas reversiveis: escolher e seguir. Decisoes que mudam contrato (API, schema, comportamento publico) ou escopo (o que esta dentro/fora): apresentar opcoes em vez de escolher silenciosamente. Pushback quando justificado.
 5. **verify.sh antes de commit.** Sem excecoes. Se falhar, corrigir antes de commitar.
-6. **STATE.md e memoria entre sessoes.** Ao iniciar sessao → ler `.claude/specs/STATE.md`, especialmente "Em andamento" para saber a fase atual e o que falta. Ao encerrar (ou antes de `/clear`) → atualizar STATE.md com fase atual e proximos passos. **STATE.md e pessoal por dev (gitignored) — cada dev mantem o seu, nunca commitar.** O mesmo vale para `.claude/plans/`: planos da fase Plan (RPI) sao pessoais ao dev que esta implementando, tambem gitignored.
+6. **STATE.md e memoria entre sessoes.** **Antes de implementar qualquer item** → ler `.claude/specs/STATE.md` § "Em andamento". Ao concluir/pausar/`/clear` → atualizar STATE.md com fase atual e proximos passos. **STATE.md e `.claude/plans/` sao pessoais por dev (gitignored) — nunca commitar.**
 
 ## Mindset por domínio
 
-Adotar a postura de especialista sênior do domínio em que estiver trabalhando. Nao ser generalista — pensar, questionar e entregar como quem faz aquilo ha anos. Surfacear tradeoffs, nao esconder confusao, pushback quando justificado.
+Adotar postura de especialista sênior do domínio em que estiver trabalhando — surfacear tradeoffs, dar pushback quando justificado. O que o modelo já sabe sobre o stack (race conditions, mocks, indexação, etc.) está implícito; este bloco é para **regras específicas do projeto que NÃO são senso comum do stack**.
 
-**Backend ({stack backend}):**
-{Adaptar: mindset do engenheiro backend senior. Race conditions, transacoes, idempotencia, pool management, error handling, logs estruturados...}
-
-**Frontend ({stack frontend}):**
-{Adaptar: mindset do engenheiro frontend senior. Componentes previsiveis, estado bem gerenciado, validacao client-side para UX, transicoes entre estados, textos claros para o usuario final.}
-
-**UX e design de telas:**
-{Adaptar: mindset de designer de produto. Hierarquia visual, reduzir decisoes, inferir quando possivel, mensagens de erro acionaveis, mobile-first se aplicavel.}
-
-**Banco de dados ({DB}):**
-{Adaptar: mindset de DBA pragmatico. Normalizacao sem over-engineering, indices onde fazem diferenca mensuravel, migrations incrementais, constraints como ultima linha de defesa.}
-
-**Segurança:**
-{Adaptar: mindset de AppSec. Pensar como atacante primeiro. Cada input e vetor, cada response pode vazar info, cada endpoint e superficie de ataque.}
-
-{Adaptar: dominios relevantes ao projeto. Remover os que nao se aplicam. Exemplos opcionais: Mobile, Desktop, Infra/IaC, CLI, Library, IA/ML.}
+{Adaptar por domínio relevante (Backend / Frontend / DB / Segurança / Mobile / Infra / etc.). Para cada um, listar 2-4 regras concretas do projeto. Remover domínios não aplicáveis.}
 
 ## Comandos
 
@@ -69,17 +54,9 @@ PRDs (se habilitados): `.claude/prds/` (ativos) e `.claude/prds/done/` (concluí
 
 ## ⛔ TDD obrigatório
 
-Esta é uma das regras mais importantes do projeto. Testes são escritos **ANTES** da implementação.
+Testes ANTES da implementação. Ciclo red → green → refactor. Exceções e ciclo detalhado em `.claude/skills/testing/README.md`.
 
-**Ciclo:** red (teste falha) → green (implementação mínima) → refactor
-
-- **Nunca** implementar código e depois criar testes. Testes que falham ANTES da implementação garantem que testam comportamento real, não a implementação que acabou de ser escrita.
-- **Exceções:**
-  - **Pequeno (≤3 arquivos, sem nova abstração, sem mudança de schema, sem regra de negócio nova):** teste de regressão ANTES do fix, mas spec light é suficiente.
-  - **Bug urgente em produção (<30min):** implementar fix + criar teste de regressão imediatamente após. Documentar no commit por que o teste veio depois.
-- **Na prática:** ler critérios de aceitação da spec → escrever testes que validam cada critério → rodar e ver falhar → implementar o mínimo para passar → refatorar se necessário.
-
-{Adaptar: TDD estrito é o default do framework. Se o projeto já define política de testes diferente no CLAUDE.md (ex: "testes obrigatórios sem exigência de ordem"), respeitar. Caso contrário, manter TDD obrigatório.}
+{Adaptar: TDD estrito é o default do framework. Se o projeto define política de testes diferente, respeitar.}
 
 ## Regras absolutas de segurança
 
@@ -92,25 +69,14 @@ Esta é uma das regras mais importantes do projeto. Testes são escritos **ANTES
 5. **Controle de acesso é server-side.** Frontend exibe, backend decide.
 {Adaptar: regras especificas do dominio.}
 
+> **Verificação:** rodar agent `security-audit` antes de PR em endpoints de auth, payments, middleware, e quaisquer mudanças que tocam input do usuário.
+
 ## Regras de código
 
-**Simplicidade primeiro.** Mínimo de código que resolve o problema. Nada especulativo.
-
-- Sem features alem do que foi pedido.
-- Sem abstracoes para codigo de uso unico. Tres linhas similares sao melhores que uma abstracao prematura.
-- Sem "flexibilidade" ou "configurabilidade" que ninguem pediu.
-- Sem error handling para cenarios impossiveis.
-- Se escreveu 200 linhas e podia ser 50, reescrever.
-
-**O teste:** "Um engenheiro senior diria que isto esta complicado demais?" Se sim, simplificar.
-
-**Mudancas cirurgicas.** Tocar so no que precisa. Limpar so a propria sujeira.
-
-- Nao "melhorar" codigo adjacente, comentarios ou formatacao.
-- Nao refatorar coisas que nao estao quebradas.
-- Seguir o estilo existente, mesmo que faria diferente.
-- Se notar dead code nao relacionado, mencionar — nao deletar.
-- Cada linha alterada deve rastrear diretamente ao pedido do usuario.
+- **Mínimo que resolve.** Sem features além do pedido; sem abstrações em código de uso único; sem flexibilidade que ninguém pediu.
+- **Mudanças cirúrgicas.** Tocar só no que precisa. Não "melhorar" código adjacente. Seguir estilo existente.
+- **Dead code adjacente:** mencionar, não deletar.
+- **Cada linha alterada rastreia ao pedido.** Sem alterações órfãs.
 
 {Adaptar: regras especificas da stack e do projeto. Exemplos:}
 
@@ -122,9 +88,8 @@ Esta é uma das regras mais importantes do projeto. Testes são escritos **ANTES
 
 ## Skills — ler ANTES de codificar
 
-> A tabela abaixo é **auto-gerada** pelo `scripts/gen-registry.sh` a partir do frontmatter de cada `.claude/skills/*/SKILL.md` (ou `README.md`). NÃO editar entre os marcadores `<!-- skills-table:start -->` e `<!-- skills-table:end -->` — qualquer edição é sobrescrita na próxima execução do setup/update.
->
-> Para sobrescrever a obrigatoriedade ou o trigger de uma skill (sem editar o frontmatter da skill), adicionar uma seção `## Skills — overrides do projeto` com tabela `Skill | Obrigatório? | Trigger custom`. O gerador respeita os overrides.
+<!-- Tabela auto-gerada por scripts/gen-registry.sh. NÃO editar entre os marcadores skills-table:start/end. Para overrides, ver seção "Skills — overrides do projeto". -->
+> Para sobrescrever a obrigatoriedade ou o trigger de uma skill, adicionar seção `## Skills — overrides do projeto` com tabela `Skill | Obrigatório? | Trigger custom`.
 
 <!-- skills-table:start -->
 | # | Trigger | Skill | Obrigatório? |
@@ -149,30 +114,38 @@ Esta é uma das regras mais importantes do projeto. Testes são escritos **ANTES
 | 18 | Vai definir produto/feature nova? | `.claude/skills/prd-creator/SKILL.md` | Recomendado |
 | 19 | Item Grande/Complexo? Domínio novo? | `.claude/skills/research/README.md` | ⛔ Sempre (Grande/Complexo) |
 | 20 | Sessão caiu no meio de uma task (crash/timeout/context limit)? | `.claude/skills/resume/SKILL.md` | ⛔ Sempre |
-| 21 | Vai criar/modificar rota, endpoint ou service? | `.claude/skills/security-review/README.md` | ⛔ Sempre |
-| 22 | Vai mexer em página pública? | `.claude/skills/seo-performance/README.md` | Recomendado |
-| 23 | Vai criar nova spec? | `.claude/skills/spec-creator/SKILL.md` | ⛔ Sempre |
-| 24 | Vai implementar qualquer item não-trivial? | `.claude/skills/spec-driven/README.md` | ⛔ Sempre |
-| 25 | Vai escrever/modificar testes? | `.claude/skills/testing/README.md` | ⛔ Sempre |
-| 26 | Atualizar instalacao do framework no projeto | `.claude/skills/update-framework/SKILL.md` | Recomendado |
-| 27 | Converter projeto de modo light para full | `.claude/skills/upgrade-framework/SKILL.md` | Recomendado |
-| 28 | Vai criar/modificar componente visual? | `.claude/skills/ux-review/README.md` | Recomendado |
+| 21 | Vai criar/modificar rota, endpoint, service ou integracao externa? | `.claude/skills/security-review-backend/README.md` | ⛔ Sempre |
+| 22 | Vai criar/modificar componente, view ou fetch no frontend? | `.claude/skills/security-review-frontend/README.md` | ⛔ Sempre |
+| 23 | Vai mexer em página pública? | `.claude/skills/seo-performance/README.md` | Recomendado |
+| 24 | Vai criar nova spec? | `.claude/skills/spec-creator/SKILL.md` | ⛔ Sempre |
+| 25 | Vai implementar qualquer item não-trivial? | `.claude/skills/spec-driven/README.md` | ⛔ Sempre |
+| 26 | Vai escrever/modificar testes? | `.claude/skills/testing/README.md` | ⛔ Sempre |
+| 27 | Atualizar instalacao do framework no projeto | `.claude/skills/update-framework/SKILL.md` | Recomendado |
+| 28 | Converter projeto de modo light para full | `.claude/skills/upgrade-framework/SKILL.md` | Recomendado |
+| 29 | Vai criar/modificar componente visual? | `.claude/skills/ux-review/README.md` | Recomendado |
 <!-- skills-table:end -->
 
 {Adaptar: para sobrescrever defaults, criar seção `## Skills — overrides do projeto` abaixo com tabela `Skill | Obrigatório? | Trigger custom`.}
 
 ### Ordem de precedência
 
-Quando várias skills se aplicam na mesma tarefa:
-1. **spec-driven** (entender o que fazer) → 2. **research** (investigar, se Grande/Complexo) → 3. **discuss** (resolver gray areas, se houver) → 4. **execution-plan** (decompor em waves, se médio+) → 5. **context-fresh** (despachar, se sub-agents) → 6. **skill de domínio** (como fazer) → 7. **testing** (validar) → 8. **definition-of-done** (fechar) → 9. **pr** (abrir PR)
+Quando várias skills se aplicam, esta é a ordem. **Várias são condicionais** — pular se não aplicam (não rodar tudo por hábito):
+
+- **spec-driven** (sempre — entender o que fazer)
+- **research** (só se Grande/Complexo — investigar antes de planejar)
+- **discuss** (só se gray areas / escopo vago)
+- **execution-plan** (só se Médio+ — decompor em waves)
+- **context-fresh** (só se projeto usa sub-agents)
+- **skill de domínio** (sempre — como fazer)
+- **testing** (sempre — validar)
+- **definition-of-done** (sempre — fechar)
+- **pr** (na entrega — abrir PR)
 
 {Adaptar: ordem conforme o fluxo do projeto.}
 
 ## Agents — executar sob demanda
 
-> A tabela abaixo é **auto-gerada** pelo `scripts/gen-registry.sh` a partir do frontmatter de cada `.claude/agents/*.md`. NÃO editar entre os marcadores `<!-- agents-table:start -->` e `<!-- agents-table:end -->`.
->
-> Para sobrescrever obrigatoriedade ou trigger, adicionar `## Agents — overrides do projeto` com tabela análoga.
+<!-- Tabela auto-gerada por scripts/gen-registry.sh. NÃO editar entre os marcadores agents-table:start/end. Para overrides, ver seção "Agents — overrides do projeto". -->
 
 <!-- agents-table:start -->
 | # | Agent | Quando invocar | Obrigatório? |
@@ -208,7 +181,8 @@ Quando várias skills se aplicam na mesma tarefa:
 {Adaptar: agents/skills a invocar automaticamente conforme o contexto deste projeto. Exemplos:}
 
 - **{Regras de domínio}:** Se a sessão envolve {área de domínio} → invocar agent `.claude/agents/{domain-audit}.md`
-- **{Segurança}:** Se a sessão envolve auth, pagamentos ou dados sensíveis → ler skill `.claude/skills/security-review/README.md`
+- **{Segurança — backend}:** Se a sessão envolve auth, pagamentos ou dados sensíveis no backend → ler skill `.claude/skills/security-review-backend/README.md`
+- **{Segurança — frontend}:** Se a sessão envolve componente com input/upload/render dinâmico → ler skill `.claude/skills/security-review-frontend/README.md`
 
 @.claude/framework-defaults/pre-commit-gates.md
 
@@ -222,30 +196,13 @@ Quando várias skills se aplicam na mesma tarefa:
 
 ```
 {nome-do-projeto}/
-├── {frontend}/
-│   └── ...
-├── {backend}/
-│   ├── routes/
-│   ├── services/
-│   ├── middleware/
-│   └── tests/
-├── {database}/
-│   ├── schema.sql
-│   └── migrations/
-├── scripts/
-│   ├── verify.sh                # Verificação pré-commit
-│   ├── reports.sh               # Orquestrador de reports
-│   ├── backlog-report.cjs       # Report HTML do backlog
-│   └── reports-index.js         # Página consolidada de reports
+├── {frontend}/, {backend}/, {database}/   # paths do projeto
+├── scripts/                              # verify.sh + reports
 ├── docs/
-│   └── ...
-└── .claude/
-    ├── agents/           # Sub-agentes autônomos
-    ├── skills/           # Checklists por domínio
-    └── specs/            # Specs ativas + backlog + done/
-        ├── STATE.md      # Memória persistente entre sessões
-        └── {id}-design.md # Design docs (Grande/Complexo)
+└── .claude/{agents,skills,specs}/         # framework (agents, skills, specs ativas + done/)
 ```
+
+{Adaptar: para detalhes por sub-projeto/serviço, ver `docs/STRUCTURE.md` ou os CLAUDE.md L2 em monorepo.}
 
 ## Testes e coverage
 
@@ -264,15 +221,6 @@ Quando várias skills se aplicam na mesma tarefa:
 **Se precisar ignorar uma linha:** usar `/* c8 ignore next */` (ou equivalente) com comentário justificando o porquê. Nunca ignorar sem justificativa.
 
 Detalhes → `.claude/skills/testing/README.md`
-
-## Padrões
-
-- **Backend:** {stack + patterns}
-- **Frontend:** {stack + patterns}
-- **SQL:** {DB + conventions}
-- **Auth:** {tipo de auth}
-- **Git:** Conventional Commits, micro commits atômicos. Detalhes em `docs/GIT_CONVENTIONS.md`
-- **Segurança:** Regras absolutas acima + agent `security-audit` para auditorias
 
 ## Worktrees e subagents
 

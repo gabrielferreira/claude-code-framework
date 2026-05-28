@@ -33,7 +33,7 @@ O que vai ser feito, por que, e qual spec/item do backlog.
 
 ### 2. Mapa de arquivos
 
-Listar **todos** os arquivos que serão lidos ou modificados, e a qual parte pertencem:
+Listar **todos** os arquivos que serão lidos ou modificados, e a qual parte pertencem. **Como descobrir:** (a) arquivos que a spec menciona em § Arquivos afetados, (b) `grep`/`glob` pelas funções/módulos da spec, (c) testes correspondentes via convenção do projeto.
 
 | Arquivo | Ação | Parte |
 |---------|------|-------|

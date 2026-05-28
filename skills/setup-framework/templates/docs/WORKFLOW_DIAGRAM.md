@@ -1,39 +1,23 @@
 <!-- framework-tag: v2.54.0 framework-file: docs/WORKFLOW_DIAGRAM.md -->
 # Workflow do Claude Code Framework
 
-Diagrama visual de como o framework funciona — do setup inicial ao uso diário e atualizações.
+Como o framework funciona — do setup inicial ao uso diário e atualizações. Resumo conciso; para detalhes, ver as skills e docs específicas referenciadas.
 
 ---
 
-## Visão geral de alto nível
+## Visão geral
 
 ```
-┌─────────────────────────────────────────────────────────────────────────┐
-│                      CLAUDE-CODE-FRAMEWORK (repo)                       │
-│                                                                         │
-│  Sources:  agents/  skills/  docs/  specs/  scripts/                    │
-│  Templates: skills/setup-framework/templates/ (cópia dos sources)       │
-│  Config:   MANIFEST.md  VERSION  CLAUDE.template.md                     │
-└────────────────────┬───────────────────────┬────────────────────────────┘
-                     │                       │
-            /setup-framework          /update-framework
-             (primeira vez)            (atualizações)
-                     │                       │
-                     ▼                       ▼
-┌─────────────────────────────────────────────────────────────────────────┐
-│                        PROJETO DO USUÁRIO                               │
-│                                                                         │
-│  CLAUDE.md          ← regras, skills, agents, comandos                  │
-│  PROJECT_CONTEXT.md ← contexto do projeto                               │
-│  SPECS_INDEX.md     ← índice de specs                                   │
-│  .claude/                                                               │
-│    ├── agents/      ← auditorias (read-only)                            │
-│    ├── skills/      ← workflows de desenvolvimento                      │
-│    ├── specs/       ← specs ativas + backlog + STATE.md                  │
-│    └── prds/        ← PRDs (opt-in)                                     │
-│  docs/              ← documentação do projeto                           │
-│  scripts/           ← verify.sh, reports.sh                             │
-└─────────────────────────────────────────────────────────────────────────┘
+claude-code-framework (repo)
+    │
+    │  /setup-framework  (primeira vez)
+    │  /update-framework (atualizações posteriores)
+    ▼
+PROJETO DO USUÁRIO
+├── CLAUDE.md, PROJECT_CONTEXT.md, SPECS_INDEX.md
+├── .claude/{agents, skills, specs, prds}/
+├── docs/
+└── scripts/
 ```
 
 ---
@@ -42,357 +26,125 @@ Diagrama visual de como o framework funciona — do setup inicial ao uso diário
 
 Wizard interativo que implanta o framework num repositório existente.
 
-```
-┌──────────────────────────────────────────────────────────────────┐
-│                     /setup-framework                              │
-├──────────────────────────────────────────────────────────────────┤
-│                                                                  │
-│  Fase 0 ─ Pré-requisitos                                        │
-│  │  • Localizar templates do framework                           │
-│  │  • Validar que está na raiz do repo (.git/)                   │
-│  │  • Detectar re-run vs primeira vez                            │
-│  │  • Escolher modo: light (~31 arquivos) ou full (~86)          │
-│  │  • Se full: detectar monorepo (## Monorepo no CLAUDE.md L0)   │
-│  ▼                                                               │
-│  Fase 1 ─ Análise do repositório                                 │
-│  │  • Detectar stack (backend, frontend, fullstack)              │
-│  │  • Detectar DB, frontend público, CI                          │
-│  │  • Mapear estrutura de diretórios                             │
-│  ▼                                                               │
-│  Fase 2 ─ Perguntas interativas                                  │
-│  │  • Confirmar stack detectada                                  │
-│  │  • Coletar comandos (dev, test, build)                        │
-│  │  • Definir regras de segurança                                │
-│  │  • Escolher skills condicionais (dba, ux, seo)               │
-│  │  • Configurar Notion (se MCP disponível)                      │
-│  ▼                                                               │
-│  Fase 3 ─ Geração de arquivos                                    │
-│  │  • Copiar agents (structural — preserva customização)          │
-│  │  • Copiar skills com {placeholders} preenchidos               │
-│  │  • Gerar CLAUDE.md a partir do template                       │
-│  │  • Criar specs/, docs/, scripts/                              │
-│  │  • Gerar SETUP_REPORT.md                                      │
-│  ▼                                                               │
-│  Fase 4 ─ Auditoria de completude                                │
-│     • Verificar arquivos, agents, skills, seções                 │
-│     • Oferecer auto-fix para findings                            │
-│                                                                  │
-└──────────────────────────────────────────────────────────────────┘
-```
+1. **Fase 0** — verifica pré-requisitos (templates acessíveis, working dir limpo).
+2. **Fase 1** — analisa o repositório: detecta stack/linguagem, monorepo, ferramentas de teste, CI/CD, DB, comandos. **Não pergunta** o que consegue inferir do filesystem.
+3. **Fase 2** — questionário condicional (só roda se Fase 1.8 confirmou "ajustar"). Pergunta nome, domínio, modelo de specs, fases do roadmap, skills, opt-in de PRD/prompts portáveis.
+4. **Fase 3** — geração de arquivos: CLAUDE.md, SPECS_INDEX, conventions, skills, agents, scripts, docs, hooks pré-commit.
+5. **Fase 4** — sugestões de skills customizadas (esqueleto opcional).
+6. **Fase 5** — relatório final com pendências (placeholders não resolvidos, hooks pendentes, etc.).
+
+Detalhes em `skills/setup-framework/SKILL.md`.
 
 ---
 
 ## 2. Uso diário (fluxo spec-driven)
 
-O ciclo de desenvolvimento com o framework instalado.
+O fluxo padrão para qualquer demanda não-trivial:
 
-```
-                    ┌─────────────────┐
-                    │  Nova feature /  │
-                    │  bug / tarefa    │
-                    └────────┬────────┘
-                             │
-                             ▼
-                    ┌─────────────────┐
-                    │ Ler STATE.md    │  ← memória entre sessões
-                    └────────┬────────┘
-                             │
-                             ▼
-                 ┌───────────────────────┐
-                 │ Existe spec para isso?│
-                 └───────┬───────┬───────┘
-                    Sim  │       │  Não
-                         │       │
-                         │       ▼
-                         │  ┌──────────────────┐
-                         │  │ Tarefa trivial?   │
-                         │  │ (<=3 arquivos,    │
-                         │  │  sem abstração    │
-                         │  │  ou schema)       │
-                         │  └──┬────────┬───────┘
-                         │  Sim│        │Não
-                         │     │        ▼
-                         │     │  ┌──────────────────┐
-                         │     │  │ Gray areas?       │
-                         │     │  │ Domínio novo?     │
-                         │     │  │ Escopo vago?      │
-                         │     │  └──┬──────────┬────┘
-                         │     │  Sim│          │Não
-                         │     │     ▼          │
-                         │     │ ┌────────────┐ │
-                         │     │ │ /discuss   │ │  ← scout + gray areas
-                         │     │ │ (gera spec │ │    + spec ao final
-                         │     │ │  ao final) │ │
-                         │     │ └─────┬──────┘ │
-                         │     │       │        ▼
-                         │     │       │  ┌──────────────┐
-                         │     │       │  │ /spec — Criar │
-                         │     │       │  │  spec antes   │
-                         │     │       │  │  de codar     │
-                         │     │       │  └──────┬───────┘
-                         │     │       │         │
-                         │     │       ├─────────┘
-                         │     │         │
-                         ▼     ▼         ▼
-                    ┌─────────────────────────┐
-                    │  Grande/Complexo?        │
-                    └───────┬─────────┬───────┘
-                       Sim  │         │ Não
-                            ▼         │
-                    ┌──────────────┐   │
-                    │ Research     │   │  ← skill research
-                    │ (investigar  │   │    (6 eixos)
-                    │  codebase)   │   │
-                    └──────┬──────┘   │
-                           │          │
-                           ▼          ▼
-                    ┌─────────────────────────┐
-                    │  Ler skill(s) aplicável │  ← ANTES de codar
-                    │  (testing, code-quality, │
-                    │   security-review, etc.) │
-                    └────────────┬────────────┘
-                                │
-                                ▼
-                    ┌─────────────────────────┐
-                    │      Implementar        │
-                    │  (seguindo spec + skill) │
-                    └────────────┬────────────┘
-                                │
-                                ▼
-                    ┌─────────────────────────┐
-                    │   verify.sh             │  ← obrigatório antes de commit
-                    │   (lint + test + build)  │
-                    └──────┬─────────┬────────┘
-                      Pass │         │ Fail
-                           │         │
-                           │         ▼
-                           │   ┌───────────┐
-                           │   │ Corrigir   │──┐
-                           │   └───────────┘  │
-                           │         ▲        │
-                           │         └────────┘
-                           ▼
-                    ┌─────────────────────────┐
-                    │      git commit         │
-                    │  (conventional commits)  │
-                    └────────────┬────────────┘
-                                │
-                                ▼
-                    ┌─────────────────────────┐
-                    │  /pr — abrir PR         │  ← preenche template com
-                    │  (spec + diff → PR)      │     contexto de spec + diff
-                    └────────────┬────────────┘
-                                │
-                                ▼
-                    ┌─────────────────────────┐
-                    │  Atualizar STATE.md     │  ← decisões, blockers,
-                    │  + backlog se necessário │     próximos passos
-                    └─────────────────────────┘
-```
+1. **Receber demanda** do usuário.
+2. **Triagem** (`spec-driven` § Triagem) — classificar em **Trivial / Pequeno / Médio / Grande / Complexo**.
+   - **Trivial** → commit direto, sem spec.
+   - **Pequeno** → spec light + entrada no backlog.
+   - **Médio+** → spec completa + execution-plan + (se Grande/Complexo) design doc + research.
+3. **Localizar/criar spec** via `SPECS_INDEX.md` (modo repo) ou `notion-search` (modo Notion). Se não existe, `/spec` cria.
+4. **Validação pré-implementação** — abrir arquivos mencionados na spec, confirmar premissas, listar divergências. Spec desatualizada = corrigir spec primeiro.
+5. **TDD** — escrever testes que validam cada critério de aceitação (red).
+6. **Implementar** — código mínimo para passar (green), seguindo as skills de domínio pertinentes.
+7. **Verify** — `bash scripts/verify.sh` + Definition of Done.
+8. **Fechar spec** — checkboxes marcados, status `concluída`, mover para `done/`, atualizar índice.
+9. **PR** — `/pr` abre Pull Request com descrição preenchida.
+
+Para **Médio+ com sub-agents**: dispatch via `context-fresh` (uma task por sub-sessão, briefing completo, sessão principal integra).
+
+Detalhes em `skills/spec-driven/README.md`.
 
 ---
 
 ## 3. Agents (auditoria sob demanda)
 
-Agents são read-only: geram relatórios, nunca aplicam fixes diretamente.
+Agents são sub-sessões autônomas read-only que retornam relatórios. **Nunca aplicam fix direto** — quem decide o que fazer com o achado é a sessão principal.
 
-```
-                     ┌──────────────────────┐
-                     │   Invocar agent      │
-                     │   (sub-agent Claude) │
-                     └──────────┬───────────┘
-                                │
-              ┌─────────────────┼──────────────────┐
-              ▼                 ▼                   ▼
-    ┌──────────────┐  ┌──────────────┐   ┌──────────────────┐
-    │security-audit│  │ code-review  │   │ coverage-check   │
-    │              │  │              │   │                  │
-    │ OWASP top 10 │  │ qualidade,   │   │ gaps de          │
-    │ vulnerab.    │  │ patterns     │   │ cobertura        │
-    └──────┬───────┘  └──────┬───────┘   └────────┬─────────┘
-           │                 │                    │
-           └─────────────────┼────────────────────┘
-                             ▼
-                    ┌─────────────────┐
-                    │   Relatório     │
-                    │   com findings  │
-                    │   🔴🟠🟡⚪      │
-                    └────────┬────────┘
-                             │
-                             ▼
-                    ┌─────────────────┐
-                    │ Criar item no   │
-                    │ backlog ou spec │  ← nunca fix direto
-                    └─────────────────┘
+| Quando | Agent |
+|---|---|
+| 3+ arquivos modificados, refator | `code-review` |
+| Auth/payments/middleware tocados | `security-audit` (sempre) |
+| Antes de mover spec para `done/` | `spec-validator` (sempre) |
+| Falha durante implementação | `debugger` |
+| Queries pesadas, pré-release | `performance-audit` |
+| Páginas públicas, meta tags | `seo-audit` |
+| 2+ componentes visuais modificados | `component-audit` |
+| Mudanças em deploy/CI/Docker | `infra-audit` |
+| Início de sessão, scripts/configs | `dx-audit` |
+| Após testes, antes de commit | `coverage-check` |
+| Gaps de coverage identificados | `test-generator` |
+| Refatoração a partir de findings | `refactor-agent` |
+| Sub-agent em loop de retry | `stuck-detector` |
+| Despachado por context-fresh | `task-runner` |
+| Ao concluir feature, cobertura PRD→specs | `product-review` |
+| Sob demanda, status do backlog | `backlog-report` |
 
-  Agents disponíveis:
-  ┌────────────────────┬──────────────────────────────┐
-  │ security-audit     │ Vulnerabilidades OWASP       │
-  │ code-review        │ Qualidade e padrões          │
-  │ coverage-check     │ Gaps de cobertura de testes  │
-  │ spec-validator     │ Spec completa e consistente? │
-  │ backlog-report     │ Estado do backlog            │
-  │ component-audit    │ Componentes UI (frontend)    │
-  │ seo-audit          │ SEO e performance (frontend) │
-  │ product-review     │ PRD vs implementação         │
-  │ refactor-agent     │ Oportunidades de refactoring │
-  │ test-generator     │ Sugestões de testes          │
-  │ dx-audit           │ DX: scripts, configs, docs   │
-  │ performance-audit  │ Queries, bundles, render      │
-  │ infra-audit        │ Deploy, CI/CD, monitoring     │
-  │ task-runner         │ Executa task individual       │
-  │                    │ (via skill context-fresh)     │
-  │ debugger           │ Diagnóstico estruturado       │
-  │ stuck-detector     │ Detecta loops/bloqueios       │
-  └────────────────────┴──────────────────────────────┘
-```
+Detalhes em `CLAUDE.md` § "Agents" (tabela auto-gerada).
 
 ---
 
 ## 4. Update (`/update-framework`)
 
-Atualiza o framework já instalado quando sai versão nova.
+Atualiza o framework de uma versão para outra, respeitando customizações do projeto.
 
-```
-┌──────────────────────────────────────────────────────────────────┐
-│                    /update-framework                              │
-├──────────────────────────────────────────────────────────────────┤
-│                                                                  │
-│  Fase 0 ─ Localizar e validar                                    │
-│  │  • Encontrar framework source                                 │
-│  │  • Ler versão instalada (framework-tags nos arquivos)         │
-│  │  • Comparar: instalada vs source                              │
-│  │  • Se iguais → "Nada a fazer"                                 │
-│  │  • Detectar perfil do projeto (stack, DB, frontend)           │
-│  ▼                                                               │
-│  Fase 1 ─ Análise de diferenças                                  │
-│  │  • git diff entre tags (Added/Modified/Deleted)               │
-│  │  • Classificar cada arquivo pela estratégia do MANIFEST:      │
-│  │                                                               │
-│  │    ┌───────────┬────────────────────────────────────┐         │
-│  │    │ overwrite │ Substitui direto (plugin, migrat.)  │         │
-│  │    │ structural│ Preserva conteúdo, add/rm seções   │         │
-│  │    │ manual    │ Mostra diff, nunca aplica sozinho   │         │
-│  │    │ skip      │ Nunca toca (backlog, STATE, specs)  │         │
-│  │    └───────────┴────────────────────────────────────┘         │
-│  │                                                               │
-│  │  • Gerar relatório de mudanças agrupado por estratégia        │
-│  ▼                                                               │
-│  Fase 2 ─ Confirmação                                            │
-│  │  1. Aplicar tudo                                              │
-│  │  2. Só automáticos (overwrite + novos)                        │
-│  │  3. Selecionar por arquivo                                    │
-│  │  4. Dry run                                                   │
-│  │  5. Cancelar                                                  │
-│  ▼                                                               │
-│  Fase 3 ─ Aplicação                                              │
-│  │  • overwrite  → cp direto do source                           │
-│  │  • structural → merge por seções H2/H3                        │
-│  │  • manual     → diff + confirmação individual                 │
-│  │  • novos      → filtrar por relevância, perguntar             │
-│  │  • removidos  → confirmar antes de deletar                    │
-│  ▼                                                               │
-│  Fase 4 ─ Extras                                                 │
-│  │  • Monorepo (atualizar sub-projetos)                          │
-│  │  • Notion (sync templates de database)                        │
-│  │  • PRD (opt-in, migração se estrutura antiga)                 │
-│  ▼                                                               │
-│  Fase 5 ─ Relatório + Auditoria                                  │
-│     • Salvar UPDATE_REPORT.md                                    │
-│     • Auditoria de completude (mesmos checks do setup)           │
-│     • Auto-fix para findings corrigíveis                         │
-│                                                                  │
-└──────────────────────────────────────────────────────────────────┘
-```
+1. **Fase 0** — localizar source do framework, validar repositório, detectar versão instalada e modo (full/light/Notion).
+2. **Fase 1** — comparar versão instalada com source, classificar mudanças via MANIFEST (overwrite / structural / manual / skip).
+3. **Fase 2** — mostrar resumo, pedir confirmação. `--dry-run` para aqui.
+4. **Fase 3** — aplicar por estratégia. Sub-fases especiais: 3.8 (cleanup de placeholders legados), 3.9 (portable opt-in).
+5. **Fase 4/4b/4c** — condicionais: monorepo, Notion, PRDs.
+6. **Fase 5** — gerar `UPDATE_REPORT.md` + auditoria de completude (5b).
+
+Cada fase carrega-se sob demanda (`phases/*.md`) — SKILL.md é só orchestrator curto.
+
+Detalhes em `skills/update-framework/SKILL.md`.
 
 ---
 
-## 5. Ciclo completo (do framework ao projeto e de volta)
+## 5. Ciclo completo
 
 ```
-┌─────────────────┐
-│  Desenvolvedor   │
-│  do framework    │
-└────────┬────────┘
-         │
-         │  1. Edita sources (agents/, skills/, docs/)
-         │  2. Sincroniza source → template
-         │  3. Atualiza MANIFEST se necessário
-         │  4. Commit (conventional commits)
-         │  5. Release (bump VERSION, tags, CHANGELOG)
-         │
-         ▼
-┌─────────────────────────────┐
-│  claude-code-framework repo │
-│  v2.10.0                    │
-└────────────┬────────────────┘
-             │
-     ┌───────┴────────┐
-     │                │
-     ▼                ▼
-┌──────────┐   ┌───────────┐
-│  Projeto │   │  Projeto  │
-│  novo    │   │  existente│
-└────┬─────┘   └─────┬─────┘
-     │               │
-  /setup-         /update-
-  framework       framework
-     │               │
-     ▼               ▼
-┌─────────────────────────┐
-│     Projeto com         │
-│     framework ativo     │
-│                         │
-│  Dia a dia:             │
-│  • /spec → criar specs  │
-│  • Skills → guiar dev   │
-│  • Agents → auditar     │
-│  • verify.sh → validar  │
-│  • /pr → abrir PR       │
-│  • STATE.md → memória   │
-│  • /backlog-update      │
-└─────────────────────────┘
+[Framework dev (repo)] ─push tag→ [Marketplace/clone] ─/setup→ [Projeto]
+                                                                    │
+                                                              dia-a-dia
+                                                                    │
+                                                       (Specs, código, PRs)
+                                                                    │
+                                              [Nova versão lançada] ◄┤
+                                                       │
+                                                /update-framework
+                                                       │
+                                                  Projeto atualizado
 ```
+
+Specs e código viram fonte de feedback para o framework dev — auditorias regulares, item-specs, e mudanças (Onda 1/2/3) refletem aprendizados do uso real.
 
 ---
 
-## 6. Estratégias de atualização (MANIFEST)
+## 6. Estratégias de atualização (resumo MANIFEST)
 
-Como cada tipo de arquivo é tratado no update:
+| Estratégia | Comportamento | Aplicada em |
+|---|---|---|
+| **overwrite** | Substitui direto, sem perguntar | Plugin, migrations, scripts internos |
+| **structural** | Compara H2/H3; adiciona novas, remove obsoletas, não toca conteúdo intra-seção | Agents, skills, docs, templates de spec |
+| **manual** | Mostra diff, dev decide | CLAUDE.md, PROJECT_CONTEXT.md, scripts adaptados |
+| **skip** | Nunca toca | Specs, backlog, STATE.md, customizações 100% do projeto |
 
-```
-  Framework Source                          Projeto
-  ─────────────────                         ────────────────────
-
-  agents/security-audit.md  ──structural─▶  .claude/agents/security-audit.md
-  (preserva model: e {Adaptar:})            (seções novas adicionadas)
-
-  skills/testing/README.md  ──structural─▶  .claude/skills/testing/README.md
-  (seções novas/removidas)                  (conteúdo customizado preservado)
-
-  scripts/verify.sh         ──manual─────▶  scripts/verify.sh
-  (mostra diff)                             (usuário decide cada mudança)
-
-  backlog.md                ──skip───────▶  .claude/specs/backlog.md
-  STATE.md                                  (nunca tocado — 100% do projeto)
-```
+Mudanças intra-seção em arquivos `structural` viram **content patches** no `migrations/v{X}-to-v{Y}.md`, aprovados patch-a-patch durante o update.
 
 ---
 
 ## 7. Notion (integração opcional)
 
-```
-┌──────────────┐     MCP Notion      ┌──────────────────┐
-│  Notion DB   │◄───────────────────▶│  Claude Code      │
-│  (specs)     │     (se config.)    │  no projeto       │
-└──────────────┘                     └──────────────────┘
-       │                                      │
-       │  Templates mapeados                  │
-       │  por complexidade                    │
-       │  (P/M/G/GG)                          │
-       ▼                                      ▼
-  ┌─────────┐                          ┌──────────┐
-  │ /spec   │  cria spec local +       │/backlog- │  sincroniza
-  │         │  página no Notion        │update    │  backlog.md
-  └─────────┘                          └──────────┘  com Notion
-```
+Quando o projeto opta por specs no Notion (via MCP):
+
+1. Setup detecta MCP configurado, pergunta pela URL da database.
+2. Gera seção `## Integracao Notion (specs)` no CLAUDE.md (URL, data source ID, templates por complexidade).
+3. `/spec` cria página no Notion via `notion-create-pages`.
+4. `/backlog-update done` atualiza status via `notion-update-page`.
+5. Para ler spec: `notion-fetch` com Page ID do `SPECS_INDEX.md`.
+
+Detalhes em `docs/NOTION_INTEGRATION.md`.

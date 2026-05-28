@@ -107,4 +107,4 @@ Diretório raiz do projeto + contexto do deploy target (cloud provider, containe
 
 - Problemas 🔴 → corrigir antes de deploy
 - Warnings 🟠🟡 → criar itens no backlog
-- Referência: skill `security-review` para detalhes de segurança de aplicação
+- Referência: skill `security-review-backend` para detalhes de segurança de aplicação

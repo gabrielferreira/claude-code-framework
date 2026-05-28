@@ -10,6 +10,6 @@ Aplicar a skill **Definition of Done** (`.claude/skills/definition-of-done/READM
 3. **verify.sh** — `bash scripts/verify.sh` zero ❌
 4. **Spec verificada** — cada critério de aceitação confirmado no código, 1 por 1
 
-**REGRA ABSOLUTA:** os gates acima devem ser **EXECUTADOS** (tool calls reais), não apenas declarados. "Rodei verify.sh" sem ter chamado Bash é violação. Na dúvida, rodar de novo.
+**REGRA ABSOLUTA:** os gates acima devem ser **EXECUTADOS** (tool calls reais), não apenas declarados. "Rodei verify.sh" sem ter chamado Bash é violação.
 
 > Detalhes completos (verificação de spec, status parcial, docs, regras novas) → skill `definition-of-done`.

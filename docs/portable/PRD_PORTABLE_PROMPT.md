@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.54.0 framework-file: docs/PRD_PORTABLE_PROMPT.md -->
+<!-- framework-tag: v2.54.0 framework-file: docs/portable/PRD_PORTABLE_PROMPT.md -->
 # PRD Portable Prompt — Instrucoes para LLMs
 
 > Prompt standalone para criar PRDs com analise de causa raiz profunda.
@@ -20,7 +20,7 @@ Copie **apenas o conteudo entre os delimitadores** abaixo e cole como instrucao 
 | **Claude** | Project Instructions de um Claude Project (Settings > Projects > Instrucoes) |
 | **Gemini** | Instructions de uma Gem (criar nova Gem > campo de instrucoes) |
 
-> **Sincronizacao:** este documento reflete a metodologia de `skills/prd-creator/SKILL.md`. Quando a skill mudar, atualizar este doc tambem (ver regra 10 no CLAUDE.md do framework).
+> **Sincronizacao:** este documento reflete a metodologia de `skills/prd-creator/SKILL.md` e `skills/prd-creator/PROTOCOL.md`. Quando uma destas mudar, atualizar este doc tambem (ver regra 7 no CLAUDE.md do framework).
 
 ---
 

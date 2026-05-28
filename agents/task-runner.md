@@ -31,7 +31,7 @@ Briefing completo da sessao principal, contendo:
 | **NAO tocar** | Negative scope — arquivos de outras tasks (do overlap analysis) |
 | **Completion criteria** | Criterios de "Pronto quando" + RFs referenciados |
 | **Contracts** | Interfaces com outras tasks (ex: "T3 espera que T2 exporte funcao X") |
-| **Skills a seguir** | Skills de dominio referenciadas (testing, security-review, etc.) |
+| **Skills a seguir** | Skills de dominio referenciadas (testing, security-review-backend, security-review-frontend, etc.) |
 
 ## Git isolation (opt-in)
 
@@ -121,7 +121,7 @@ Relatorio estruturado ao final da execucao:
 3. **NAO tomar decisoes arquiteturais.** Escalar ambiguidades para a sessao principal. Decisoes de design, trade-offs, e escolhas de abordagem sao da sessao principal.
 4. **NAO interagir com backlog, specs ou STATE.md.** Isso e responsabilidade exclusiva da sessao principal.
 5. **Se encontrar bug fora do escopo:** registrar na secao "Itens fora do escopo" do relatorio e continuar com a task. Nao corrigir.
-6. **Seguir skills referenciadas no briefing** (testing, security-review, etc.). Ler antes de implementar.
+6. **Seguir skills referenciadas no briefing** (testing, security-review-backend, security-review-frontend, etc.). Ler antes de implementar.
 7. **Respeitar contracts com outras tasks.** Se o briefing define interfaces (ex: "exportar funcao X com assinatura Y"), implementar exatamente como especificado.
 8. **Concisao no report.** Finding + arquivo + linha. Sem intro, recap ou narrativa.
 

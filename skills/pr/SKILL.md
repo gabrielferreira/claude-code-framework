@@ -41,44 +41,14 @@ Exemplos:
 
 ### Passo 0 — Validar pre-condicoes
 
-1. **Branch atual nao e main/develop:**
-   ```bash
-   git branch --show-current
-   ```
-   Se for `main` ou `develop` → abortar: "Voce esta na branch principal. Crie uma branch de feature antes de abrir PR."
-
-2. **Existem commits na branch:**
-   ```bash
-   git log main..HEAD --oneline
-   ```
-   Se vazio → abortar: "Nenhum commit na branch atual em relacao a main."
-
-3. **Working directory limpo:**
-   ```bash
-   git status --porcelain
-   ```
-   Se tem mudancas nao commitadas → avisar: "Ha mudancas nao commitadas. Commitar antes de abrir PR? (sim/nao)"
-
-4. **`gh` CLI disponivel:**
-   ```bash
-   gh --version
-   ```
-   Se nao encontrado → abortar: "GitHub CLI (`gh`) nao encontrado. Instalar: https://cli.github.com/"
-
-5. **Autenticado no gh:**
-   ```bash
-   gh auth status
-   ```
-   Se nao autenticado → abortar: "Nao autenticado no GitHub CLI. Rodar `gh auth login`."
-
-6. **Detectar PR draft existente na branch atual:**
-   ```bash
-   gh pr view --json state,number,title,url 2>/dev/null
-   ```
-   - Se retornar PR com `state: "OPEN"` → PR ja existe. Guardar como `EXISTING_PR`.
-     - Se e draft: informar "PR draft #N ja existe. Vou atualizar o titulo e corpo e marcar como ready."
-     - Se nao e draft: informar "PR #N ja existe. Quer atualizar o corpo? (sim/nao)"
-   - Se nenhum PR → `EXISTING_PR = null`, seguir fluxo normal.
+| # | Check | Comando | Falha → ação |
+|---|---|---|---|
+| 1 | Branch atual ≠ main/develop | `git branch --show-current` | abortar: "Crie uma branch de feature antes de abrir PR" |
+| 2 | Existem commits vs base | `git log main..HEAD --oneline` | abortar: "Nenhum commit na branch atual" |
+| 3 | Working dir limpo | `git status --porcelain` | avisar e perguntar se commita antes |
+| 4 | `gh` CLI disponivel | `gh --version` | abortar: "Instalar gh: https://cli.github.com/" |
+| 5 | Autenticado no gh | `gh auth status` | abortar: "Rodar `gh auth login`" |
+| 6 | PR existente na branch | `gh pr view --json state,number,title,url 2>/dev/null` | se OPEN draft: atualizar+marcar ready; se OPEN ready: perguntar se atualiza body; se nenhum: seguir fluxo normal |
 
 ---
 

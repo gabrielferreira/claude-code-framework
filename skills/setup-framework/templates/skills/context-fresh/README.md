@@ -98,7 +98,8 @@ NÃO copiar o spec inteiro — apenas o que o sub-agent precisa para esta task.}
 ### Skills a seguir
 {Skills de domínio que o sub-agent deve ler ANTES de implementar:}
 - `.claude/skills/testing/README.md`
-- `.claude/skills/security-review/README.md` (se toca em auth/segurança)
+- `.claude/skills/security-review-backend/README.md` (se toca em auth/endpoints/integrações)
+- `.claude/skills/security-review-frontend/README.md` (se toca em componente/input/upload)
 
 ### Git isolation
 git_isolation: {true | false}

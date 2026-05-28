@@ -32,23 +32,7 @@ Para ver o que mudaria sem aplicar:
 
 ## Notas de migracao por versao
 
-### v2.4 para v2.5
-
-- **Novas skills:** `security-review`, `seo-performance` e `golden-tests` adicionadas ao framework. Sao instaladas automaticamente como `structural`.
-- **Novo agent:** `seo-audit` para analise automatizada de SEO e performance. Instalado como `overwrite`.
-- **Acao necessaria:** nenhuma. O `/update-framework` adiciona os novos arquivos automaticamente.
-
-### v2.3 para v2.4
-
-- **Selecao de modelo nos agents:** campo `model:` adicionado ao frontmatter de todos os agents (opus, sonnet, haiku).
-- **Guidelines de dispatch autonomo:** agents agora incluem orientacoes sobre quando devem ser acionados.
-- **Acao necessaria:** nenhuma. Agents sao `overwrite` — substituidos automaticamente.
-
-### v2.2 para v2.3
-
-- **Campo `worktree` nos agents:** todos os agents ganharam `worktree: true/false` no frontmatter.
-- **Secao worktrees no CLAUDE.md:** o template inclui nova secao sobre worktrees e subagents.
-- **Acao necessaria:** revisar o diff do CLAUDE.md (estrategia `manual`) e incorporar a secao de worktrees manualmente.
+Notas detalhadas de cada release vivem em `migrations/v{X}-to-v{Y}.md` no repo do framework. O `/update-framework` aplica patches structural e mostra content patches do migration correspondente ao seu gap de versão.
 
 ## Estrategias de atualizacao
 
@@ -57,7 +41,7 @@ O `/update-framework` trata cada arquivo conforme sua estrategia no MANIFEST:
 | Estratégia | O que acontece | Seus arquivos |
 |---|---|---|
 | **overwrite** | Substituido direto. Sem customizacao. | Plugin, migrations |
-| **structural** | Secoes novas adicionadas, removidas se obsoletas. Conteudo customizado preservado. Content patches intra-secao surfaced via migration. | Agents, skills, docs, templates de spec |
+| **structural** | Compara secoes H2/H3; adiciona novas; remove obsoletas; nao modifica texto dentro de secoes existentes. Mudancas intra-secao sao listadas no `migrations/v{X}-to-v{Y}.md` como content patches — `/update-framework` mostra cada patch ao dev e aplica com aprovacao explicita. | Agents, skills, docs, templates de spec |
 | **manual** | Mostra diff completo. Voce decide o que aplicar. | CLAUDE.md, PROJECT_CONTEXT.md, scripts |
 | **skip** | Nunca tocado. 100% seu. | Specs, backlog, STATE.md |
 

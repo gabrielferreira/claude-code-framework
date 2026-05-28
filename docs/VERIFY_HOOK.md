@@ -45,12 +45,12 @@ Os 3 hooks ficam dentro de uma única entrada `matcher: "Bash"`:
           },
           {
             "type": "command",
-            "command": "if echo \"${CLAUDE_TOOL_INPUT_COMMAND:-}\" | grep -q 'git commit'; then SENSITIVE=$(git diff --cached --name-only 2>/dev/null | grep -E '/(handlers|middleware|services|gateway|webhooks|nfe)/' | head -5); if [ -n \"$SENSITIVE\" ]; then echo '{\"hookSpecificOutput\":{\"additionalContext\":\"Staged files incluem codigo sensivel (handlers/middleware/services/gateway/webhooks/nfe). Verifique .claude/skills/security-review/README.md antes de commitar.\"}}'; fi; fi",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/sensitive-warn.sh",
             "once": true
           },
           {
             "type": "command",
-            "command": "if echo \"${CLAUDE_TOOL_INPUT_COMMAND:-}\" | grep -q 'gh pr create'; then echo '{\"hookSpecificOutput\":{\"additionalContext\":\"DoD obrigatorio antes de abrir PR. Verifique .claude/skills/definition-of-done/README.md e confirme todos os itens aplicaveis antes de prosseguir.\"}}'; fi",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/pr-dod-reminder.sh",
             "once": true
           }
         ]
@@ -62,7 +62,7 @@ Os 3 hooks ficam dentro de uma única entrada `matcher: "Bash"`:
 
 **Se o arquivo já tem conteúdo** (ex: permissões ou outros hooks), fazer merge manual adicionando apenas a chave `hooks.PreToolUse`.
 
-**Adaptar o aviso de arquivos sensíveis:** substituir o padrão `/(handlers|middleware|services|gateway|webhooks|nfe)/` pelos paths críticos do projeto.
+**Adaptar o aviso de arquivos sensíveis:** editar `SENSITIVE_PATHS` em `.claude/hooks/sensitive-warn.sh` para refletir os paths críticos do projeto.
 
 ### `.claude/hooks/pre-commit-verify.sh`
 

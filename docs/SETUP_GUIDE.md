@@ -157,35 +157,8 @@ Se o projeto ja tem `CLAUDE.md`:
 
 ## O que o setup faz automaticamente vs o que pergunta
 
-### Detectado automaticamente (nao pergunta)
-
-| O que | Como detecta |
-|---|---|
-| Stack/linguagem | package.json, requirements.txt, go.mod, Cargo.toml, etc. |
-| Frameworks | Dependencias nos arquivos de pacote |
-| Monorepo vs single | Presenca de workspaces, lerna, turbo, nx, pnpm-workspace |
-| Frontend/backend/fullstack | Estrutura de diretorios (routes/, pages/, components/) |
-| Ferramentas de teste | jest.config, vitest.config, pytest.ini, etc. |
-| CI/CD | .github/workflows/, .gitlab-ci.yml, etc. |
-| DB/ORM | Migrations, schema files, Prisma, Drizzle, SQLAlchemy |
-| Docker | Dockerfile, docker-compose.yml |
-| Comandos de dev/test/build | Scripts do package.json, Makefile, scripts/ |
-| Linting/formatting | .eslintrc, .prettierrc, ruff.toml, etc. |
-
-### Perguntado ao usuario (requer decisao)
-
-| O que | Por que |
-|---|---|
-| Path do framework (se templates nao embutidos) | Precisa saber onde estao os templates |
-| Nome e descricao do projeto | Pode nao coincidir com nome do diretorio |
-| Dominio de negocio | Impacta mindset e regras de seguranca |
-| Modelo de specs | Decisao estrategica (repo, externo, hibrido) |
-| Ferramenta externa (se aplicavel) | Jira, Linear, Notion, etc. |
-| Fases do roadmap | Especifico do planejamento do projeto |
-| Skills a incluir | Preferencia do usuario (todas recomendadas ou selecao) |
-| Coverage minimo | Pode variar por projeto |
-| Modulos com 100% | Especifico do dominio |
-| Docs a incluir | Nem todo projeto precisa de todos os docs |
+- **Detecta automaticamente:** stack/linguagem, frameworks, monorepo vs single, frontend/backend, ferramentas de teste, CI/CD, DB/ORM, Docker, comandos de dev/test/build, linting/formatting (via arquivos de manifest do projeto: `package.json`, `requirements.txt`, `go.mod`, `Cargo.toml`, configs como `jest.config`, `pytest.ini`, etc.).
+- **Pergunta ao dev:** nome/descrição do projeto, domínio de negócio, modelo de specs (repo/Notion/híbrido), fases do roadmap, skills a incluir, coverage mínimo, módulos com 100%, docs a incluir.
 
 ---
 
@@ -256,39 +229,7 @@ Quando a ferramenta e Notion e o MCP do Notion esta conectado, o framework se in
 
 1. O `/setup-framework` faz `notion-fetch` na URL da database e detecta os templates automaticamente
 2. O usuario mapeia cada complexidade (Pequeno/Medio/Grande/Complexo) para um template do Notion
-3. Uma secao `## Integracao Notion (specs)` e gerada no CLAUDE.md com:
-   - URL e data source ID da database
-   - Tabela de templates por complexidade (com IDs)
-   - Regras de integracao
-4. O `/spec` cria paginas diretamente no Notion usando `notion-create-pages` com o template correto
-5. O `/backlog-update` le e atualiza propriedades no Notion via `notion-update-page`
-6. Para ler uma spec, o Claude usa `notion-fetch` com o URL da pagina
-
-> **Requisito:** o MCP connector do Notion deve estar configurado na organizacao (painel admin do Claude.ai > Conectores).
-
-### Hibrido
-
-- Specs tecnicas (refatoracao, infra, testes) no repo
-- Specs de produto (features, UX, negocio) na ferramenta externa
-
-**Quando usar:**
-- Equipe mista: PMs usam Jira, devs preferem specs no codigo
-- Quer granularidade tecnica local + visao de produto externa
-
-**O que e criado:**
-- Estrutura local completa (TEMPLATE.md, backlog.md, done/)
-- `SPECS_INDEX.md` com secao local E secao de referencias externas
-- Separacao clara por dominio
-
-### Context budget
-
-O `CLAUDE.md` gerado inclui uma tabela de context budget por modelo (Opus/Sonnet/Haiku com variantes de context window). O budget recomendado e ~60-70% do context window para evitar degradacao de qualidade. Os valores mudam entre versoes dos modelos — verificar documentacao do modelo em uso.
-
-### Validacao pre-implementacao
-
-O `CLAUDE.md` gerado inclui a regra de validacao pre-implementacao (item 8): antes de escrever codigo, o modelo deve abrir os arquivos mencionados na spec e confirmar que existem e se comportam como a spec assume. Se algo mudou, parar e reportar.
-
----
+3. Uma secao `## Integracao Notion (specs)` e gerada no CLAUDE.md com database URL, data source ID, templates mapeados por complexidade e regras de integracao
 
 ## Como desfazer
 
@@ -336,99 +277,13 @@ Resultado:
   Sugestao: criar skill payments-compliance (Stripe detectado)
 ```
 
-### Projeto Python (FastAPI + SQLAlchemy)
-
-```
-/setup-framework
-
-Analise:
-  Stack: Python 3.12, FastAPI, SQLAlchemy, Alembic
-  Tipo sugerido: single repo / backend
-  Teste: Pytest
-  Comandos: uvicorn main:app, pytest, alembic upgrade head
-
-Confirmacao:
-  "Nao detectei indicadores de monorepo. Isso e um single repo
-   ou tem uma estrutura de monorepo diferente?"
-  → Single repo
-
-Perguntas:
-  Nome: health-api
-  Descricao: API para prontuario eletronico
-  Dominio: Healthtech
-  Modelo specs: Hibrido (produto no Jira, tecnico no repo)
-  Skills: core + dba-review + agents
-
-Resultado:
-  16 arquivos criados
-  verify.sh adaptado para Pytest + SQLAlchemy
-  reports.sh + backlog-report.cjs instalados
-  SPECS_INDEX.md com secao Jira + secao local
-  Regras de seguranca incluem HIPAA/LGPD
-```
-
-### CLI tool (Go + Cobra)
-
-```
-/setup-framework
-
-Analise:
-  Stack: Go 1.22, Cobra CLI
-  Tipo sugerido: single repo / CLI
-  Teste: go test
-  Comandos: go run main.go, go test ./..., go build -o bin/mytool
-
-Confirmacao:
-  "Nao detectei indicadores de monorepo. Single repo?"
-  → Sim
-
-Perguntas:
-  Nome: mytool
-  Descricao: CLI para geracao de relatorios a partir de CSV
-  Dominio: Data processing
-  Skills: core + cli-review (sugerida)
-  Coverage: 80% global, 100% para cmd/ e internal/
-
-Resultado:
-  14 arquivos criados
-  CLAUDE.md com mindset CLI (exit codes, stdout/stderr, flags)
-  verify.sh adaptado para Go (go test, go vet, staticcheck)
-  reports.sh + backlog-report.cjs instalados
-```
-
-### Infra/IaC (Terraform + AWS)
-
-```
-/setup-framework
-
-Analise:
-  Stack: Terraform 1.8, AWS provider
-  Tipo sugerido: single repo / Infra/IaC
-  Teste: nenhum detectado
-  Comandos: terraform plan, terraform apply
-
-Confirmacao:
-  "Nao detectei indicadores de monorepo. Single repo?"
-  → Sim
-
-Perguntas:
-  Nome: platform-infra
-  Descricao: Infraestrutura AWS da plataforma (VPC, ECS, RDS, CloudFront)
-  Dominio: Cloud infrastructure
-  Skills: core + infra-review (sugerida)
-  Testes: "Nao detectei framework de teste. Quer adicionar Terratest?"
-  → Sim, adicionar como pendencia
-
-Resultado:
-  13 arquivos criados
-  CLAUDE.md com mindset Infra (blast radius, state, drift, secrets)
-  verify.sh adaptado para Terraform (fmt, validate, tflint)
-  Pendencia: configurar Terratest para validacao automatizada
-```
 
 ### Monorepo novo (Next.js + Fastify + shared packages)
 
 ```
+
+
+> Outras stacks (Python/FastAPI, Go/Cobra, Terraform, etc.) seguem o mesmo padrão: wizard detecta a stack, faz perguntas específicas, gera o framework adaptado. O fluxo (analise → confirmação → perguntas → geração → relatório) é idêntico.
 /setup-framework
 
 Analise:
@@ -468,62 +323,6 @@ Resultado:
   Sugestao: criar skill payments-compliance
 ```
 
-### Monorepo com sub-projeto migrado de repo solo
-
-```
-/setup-framework
-
-Analise:
-  Tipo sugerido: monorepo (multiplos package.json detectados)
-
-Confirmacao:
-  "Detectei indicadores de monorepo. Sub-diretorios com projeto:
-   apps/api, apps/web, packages/shared. Confirma?"
-  → Sim
-
-  "Mapa do monorepo:
-   apps/api     — Express  — COM framework (.claude/, CLAUDE.md) — tipo: backend
-   apps/web     — Next.js  — sem framework — tipo: frontend
-   packages/shared — TypeScript — sem framework — tipo: lib
-   Correto?"
-  → Sim
-
-Perguntas:
-  "apps/api ja tem framework configurado. Promover para L2 (recomendado) ou manter independente?"
-  → Promover para L2
-  "apps/web e packages/shared nao tem framework. Configurar como L2?"
-  → Sim
-
-Resultado:
-  CLAUDE.md L0 criado na raiz (convencoes globais extraidas do apps/api)
-    Secao "## Monorepo" preenchida com tabela de sub-projetos e convencoes de camada
-  apps/api/CLAUDE.md adaptado para L2 (removidas secoes globais, mantidas regras do modulo)
-  apps/web/CLAUDE.md L2 criado (Next.js detectado)
-  packages/shared/CLAUDE.md L2 criado
-  Specs mantidas em apps/api/.claude/specs/ (distribuidas)
-  verify.sh raiz criado (orquestrador)
-```
-
-### Re-run em monorepo com sub-projeto novo
-
-```
-/setup-framework
-
-Analise:
-  Raiz: framework configurado (L0) ✓
-
-Confirmacao:
-  "Mapa do monorepo:
-   apps/api    — L2 configurado ✓
-   apps/web    — L2 configurado ✓
-   apps/mobile — React Native — sem framework (NOVO)
-   Correto?"
-  → Sim, configurar apps/mobile
-
-Resultado:
-  apps/mobile/CLAUDE.md L2 criado (React Native detectado)
-  Demais arquivos mantidos (complementar, nao sobrescrever)
-```
 
 ---
 
@@ -573,7 +372,7 @@ cp -r /caminho/do/claude-code-framework/skills/update-framework ~/.claude/skills
 2. **Compara com framework source** — usa `git diff` entre a tag instalada e a tag atual
 3. **Classifica cada mudanca** pelo [`MANIFEST.md`](../MANIFEST.md):
    - **overwrite** → substitui direto (plugin.json, migrations)
-   - **structural** → preserva customizacoes, adiciona secoes novas (agents, skills, docs, templates de spec)
+   - **structural** → compara H2/H3 entre source e projeto; adiciona secoes novas; remove secoes marcadas como obsoletas; **nunca modifica texto dentro de secoes existentes**. Mudancas intra-secao viram content patches no `migrations/v{X}-to-v{Y}.md` (aprovacao por patch no update). Aplica a agents, skills, docs, templates de spec.
    - **manual** → mostra diff, pede confirmacao (CLAUDE.md, scripts)
    - **skip** → nunca toca (specs, backlog, STATE)
 4. **Aplica com backup** — salva versao anterior em `.claude/.update-backup/{tag}/`
@@ -635,7 +434,7 @@ Alguem identificou um bug, oportunidade ou feedback.
 Antes de escrever qualquer codigo:
 
 1. **Ler a spec** — se no Notion, o Claude usa `notion-fetch` automaticamente
-2. **Rodar o spec-validator** (agent) — compara a spec com o codigo atual e identifica divergencias
+2. **Rodar o spec-validator** (agent) — compara a spec com o codigo atual e identifica divergencias. Invocacao: peca ao Claude `rode o agent spec-validator em {SPEC-ID}` (ex: `rode o agent spec-validator em FEAT-42`).
 3. **Ler a secao "Nao fazer"** — evita scope creep
 4. **Verificar dependencias** — specs que devem ser concluidas antes
 
@@ -721,7 +520,8 @@ O Claude consulta automaticamente conforme o contexto (configurado no CLAUDE.md)
 | `logging` | Ao adicionar logs ou error handling |
 | `docs-sync` | Ao commitar mudancas que afetam docs |
 | `mock-mode` | Ao lidar com integracoes externas |
-| `security-review` | Ao criar/modificar rota, endpoint ou service |
+| `security-review-backend` | Ao criar/modificar rota, endpoint ou service |
+| `security-review-frontend` | Ao criar/modificar componente, view ou fetch |
 | `seo-performance` | Ao mexer em pagina publica |
 | `golden-tests` | Ao escrever snapshot tests |
 
@@ -729,78 +529,19 @@ O Claude consulta automaticamente conforme o contexto (configurado no CLAUDE.md)
 
 ## FAQ
 
-### Posso rodar em um projeto sem nenhum codigo ainda?
+- **Posso rodar em projeto sem código?** Sim — wizard pergunta mais, detecta menos. Bootstrap funciona.
+- **Wizard modifica meu código?** Não. Só cria docs/configs (`CLAUDE.md`, specs, skills, `verify.sh`, docs/).
+- **Preciso de todos os skills?** Não. Mínimo: `definition-of-done`, `testing`, `code-quality`. Demais sob demanda — re-rode `/setup-framework` pra complementar.
+- **`verify.sh` funciona de primeira?** Não — é template com muitos checks comentados. Descomentar conforme adapta. O relatório final lista isso.
+- **Posso mudar o modelo de specs depois?** Sim. Editar `SPECS_INDEX.md` e `CLAUDE.md` manualmente; o trabalhoso é migrar specs existentes.
+- **Monorepo?** Wizard detecta, confirma, pede sub-diretórios, cria CLAUDE.md L0 (raiz) + L2 (por sub-projeto). A seção `## Monorepo` no L0 é fonte única consultada por outras skills.
+- **"Skills customizadas sugeridas"?** Skills específicas do projeto (ex: `payments-compliance`). Wizard cria esqueleto; equipe preenche.
+- **Como distribuir pro time?** (a) commitar no repo em `.claude/skills/`, (b) plugin compartilhado (`claude plugin add`), (c) marketplace privado.
+- **Preciso ter o framework clonado pra rodar?** Não — skill com `templates/` embutido. Sem `templates/`, wizard pergunta o path do clone.
+- **Como atualizo depois?** `/update-framework` — detecta diff entre versão instalada e atual, aplica respeitando customizações. Ver "Atualizando o framework" acima.
+- **`/update-framework` precisa ser instalado separado?** Sim — copiar pra `.claude/skills/` ou `~/.claude/skills/`. Detalhes em "Atualizando o framework".
+- **Como configuro Notion?** Detalhes completos em `docs/NOTION_INTEGRATION.md`. Resumo: escolher "Specs externas → Notion" no wizard, fornecer URL da database, wizard detecta templates e gera a seção `## Integracao Notion (specs)` no CLAUDE.md.
 
-Sim. O wizard vai detectar menos coisas automaticamente e fazer mais perguntas. Funciona como bootstrap do framework para um projeto novo.
-
-### O wizard modifica meu codigo existente?
-
-Nao. O wizard cria arquivos de documentacao e configuracao (CLAUDE.md, specs, skills, verify.sh, docs). Nao toca no codigo-fonte do projeto.
-
-### Preciso ter todos os skills?
-
-Nao. O minimo recomendado e: definition-of-done, testing, code-quality. Os demais sao adicionados conforme o projeto precisa. Voce pode rodar `/setup-framework` novamente para complementar.
-
-### O verify.sh vai funcionar de primeira?
-
-Provavelmente nao — ele e gerado como template adaptado ao stack, mas muitos checks ficam comentados. A ideia e descomentar e adaptar progressivamente. O relatorio final lista isso como pendencia.
-
-### Posso mudar o modelo de specs depois?
-
-Sim. O SPECS_INDEX.md e o CLAUDE.md podem ser editados manualmente para trocar de modelo. O mais trabalhoso e migrar specs ja criadas (local para externo ou vice-versa).
-
-### Como funciona em monorepo?
-
-O wizard detecta indicadores de monorepo, confirma com o usuario, e pede que indique quais sub-diretorios sao projetos. Apos confirmacao, cria CLAUDE.md L0 na raiz (convencoes globais) e CLAUDE.md L2 em cada sub-projeto (stack, comandos, testes). O L0 inclui a secao `## Monorepo` preenchida com a tabela de sub-projetos, distribuicao de framework e convencoes de camada — esta secao e a fonte de verdade que outras skills consultam para saber o contexto do monorepo. Tambem detecta sub-projetos que ja tinham framework (ex: repo solo migrado) e oferece promover para L2. Ver exemplos acima.
-
-### O que sao "skills customizadas sugeridas"?
-
-Sao skills que nao existem no framework padrao mas fazem sentido para o projeto (ex: `payments-compliance` para projetos com Stripe). O wizard cria um esqueleto basico que deve ser preenchido pela equipe.
-
-### Como distribuir para o time inteiro?
-
-Tres caminhos:
-
-1. **Commitar no repo do projeto:** copiar a skill para `.claude/skills/setup-framework/` e commitar. Todos que clonarem o repo tem acesso.
-2. **Plugin compartilhado:** empacotar como plugin e distribuir via `claude plugin add <url>`. Ver secao "Opcao C — Via plugin" acima.
-3. **Marketplace privado:** para empresas maiores, configurar um marketplace Git interno.
-
-### Preciso ter o framework clonado para rodar?
-
-**Nao, se instalou a skill com o diretorio `templates/`.** O wizard detecta os templates embutidos automaticamente — zero dependencia externa.
-
-Se copiou apenas o SKILL.md (sem `templates/`), ai sim o wizard pergunta o path do clone. Nesse caso, basta rodar `git clone <url> /tmp/claude-code-framework` antes de executar.
-
-### Como atualizo o framework depois de instalado?
-
-Use o `/update-framework`. Ver secao "Atualizando o framework" acima. Ele detecta o que mudou entre a versao instalada e a versao atual do framework source, e aplica as mudancas respeitando suas customizacoes.
-
-### Preciso instalar a skill de update separadamente?
-
-Sim. O `/setup-framework` instala o framework no projeto, mas o `/update-framework` e uma skill separada que precisa ser copiada para `.claude/skills/` ou `~/.claude/skills/`. Ver instrucoes na secao "Atualizando o framework" acima.
-
-### Como configuro a integracao com Notion?
-
-Durante o `/setup-framework`, ao escolher "Specs externas" e selecionar "Notion":
-
-1. O wizard pede a **URL da database de specs** no Notion (ex: `https://www.notion.so/empresa/1cd1112ab3214e28bed8c09a71806d3f`)
-2. Faz `notion-fetch` para detectar o schema e os templates da database automaticamente
-3. Apresenta os templates encontrados e pede para mapear cada complexidade (Pequeno/Medio/Grande/Complexo) para um template
-4. Gera a secao `## Integracao Notion (specs)` no CLAUDE.md com:
-   - URL e data source ID da database
-   - Tabela de templates por complexidade (com template IDs)
-   - Regras de integracao (como criar, ler e atualizar)
-
-**Requisitos:**
-- MCP connector do Notion configurado na organizacao (painel admin do Claude.ai > Conectores)
-- Database de specs com templates criados (Spec Pequena, Media, Grande, Design Doc, etc.)
-- Propriedades na database alinhadas com o framework (Status, Severidade, Fase, Camadas, etc.)
-
-**Configuracao manual (sem /setup-framework):**
-
-Se preferir configurar manualmente, adicione a secao abaixo no CLAUDE.md do projeto:
-
-```markdown
 ## Integracao Notion (specs)
 
 - **Database URL:** https://www.notion.so/empresa/{database-id}

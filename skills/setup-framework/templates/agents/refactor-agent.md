@@ -22,7 +22,7 @@ worktree: true
 ## Quando NAO usar
 
 - Para mudancas triviais (1-2 linhas) — fazer direto
-- Para bugs de seguranca — usar security-review skill
+- Para bugs de seguranca — usar security-review-backend ou security-review-frontend skill (conforme contexto)
 - Para reescrita completa de modulo — criar spec dedicada
 - Para mudancas de estilo/formatacao — usar linter/prettier
 

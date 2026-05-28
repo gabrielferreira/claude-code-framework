@@ -138,14 +138,7 @@ Toda implementação segue uma sequência de fases com critérios explícitos de
 - Criar execution-plan e salvar em `.claude/specs/{id}-plan.md` (skill execution-plan)
 - Atualizar `STATE.md` com decisões tomadas
 - O plan é artefato descartável — deletado na fase done após verificação
-- **Abrir PR draft** com o execution plan como primeiro commit:
-  ```bash
-  git add .claude/specs/{id}-plan.md .claude/specs/{id}.md
-  git commit -m "plan: {id} — execution plan"
-  git push -u origin {branch}
-  gh pr create --draft --title "feat: {id} — {titulo}" --body "## Execution Plan\n\nVer commits para o plano de implementação."
-  ```
-  O PR draft serve como: (1) histórico do plano, (2) container dos commits de implementação, (3) review incremental. O `/pr` no final atualiza o body e tira do draft.
+- **Abrir PR draft** com o execution plan como primeiro commit (via skill `pr` com `--draft`). O draft serve como histórico do plano, container dos commits e review incremental. No fim, `/pr` atualiza o body e marca como ready.
 
 **Execute (`/clear` ou sessão nova — contexto limpo):**
 - Além do contexto base (CLAUDE.md + framework-defaults + skills pré-requisito), abrir: spec + design doc + STATE.md + `{id}-research.md` (se existe) + `{id}-plan.md`
@@ -172,16 +165,7 @@ Antes de avançar o status de uma spec, validar o gate correspondente. Se o gate
 
 ### Context budget
 
-Manter sessões de implementação abaixo de **~60-70% do context window** do modelo em uso.
-
-| Modelo | Context window | Budget seguro (~60-70%) |
-|---|---|---|
-| Opus 4.6 (1M) | 1M tokens | ~600-700k |
-| Opus 4.6 (200k) | 200k tokens | ~120-140k |
-| Sonnet 4.6 | 200k tokens | ~120-140k |
-| Haiku 4.5 | 200k tokens | ~120-140k |
-
-> **Atenção:** Os context windows mudam entre versões. Recalcular como ~60-70% do context window atual do modelo em uso.
+Manter sessões de implementação abaixo de **~60-70% do context window** do modelo em uso (espaço para raciocínio sem compactação). Para Médio+, considerar 1 sessão por fase quando a soma de spec + plan + research + código tocado se aproximar do limite.
 
 - **Pequeno/Médio:** cabe numa sessão só
 - **Grande:** considerar 1 sessão por grupo de tasks
@@ -202,65 +186,7 @@ O heurístico: "Se não está nos critérios de aceitação da minha task, não 
 
 ## Padrão do backlog
 
-> **Modo repo:** backlog em `.claude/specs/backlog.md`. **Modo Notion:** backlog e a propria database do Notion (Status, Fase e demais properties). Nao existe `backlog.md` local.
-
-**Modo repo** — o `backlog.md` tem **4 seções fixas**, nesta ordem:
-
-1. **Pendentes** — tabela com coluna `Fase`. Colunas: `ID | Fase | Item | Sev. | Impacto | Tipo | Camadas | Compl. | Est. | Deps | Origem | Spec`. Ordenado por fase e prioridade.
-2. **Concluídos** — tabela compacta. Colunas: `ID | Item | Concluído em`. Mais recente primeiro.
-3. **Decisões futuras** — parking lot estratégico. Colunas: `ID | Decisão | Gatilho para reavaliar | Recomendação | Ref`.
-4. **Notas** — contexto relevante opcional.
-
-### Fases do roadmap
-
-{Adaptar: fases do projeto. Exemplo:}
-
-| Fase | Código | Período | Foco | Severidade padrão |
-|---|---|---|---|---|
-| **Fase 1** | `F1` | {período} | {foco — quick wins, MVP, etc.} | {emoji} |
-| **Fase 2** | `F2` | {período} | {foco — diferenciação, escala, etc.} | {emoji} |
-| **Fase 3** | `F3` | {período} | {foco — expansão, otimização, etc.} | {emoji} |
-| **Testes** | `T` | Paralelo | Qualidade e infra de testes | {emoji} |
-
-### Classificações do backlog
-
-**Severidade:**
-| Emoji | Nível | Quando usar |
-|---|---|---|
-| 🔴 | Crítico | Bloqueia uso, segurança grave, dado incorreto |
-| 🟠 | Alto | Funcionalidade quebrada ou incompleta, regra de negócio errada |
-| 🟡 | Médio | Melhoria necessária, gap de UX, feature nova priorizada |
-| ⚪ | Baixo | Nice-to-have, refatoração, análise futura |
-
-**Impacto:**
-| Valor | Descrição |
-|---|---|
-| 👤 Usuário | Usuário final percebe diretamente |
-| 🛡️ Segurança | Superfície de ataque, vulnerabilidade, compliance |
-| 💰 Negócio | Receita, conversão, retenção, competitividade |
-| 🔧 Interno | DX, manutenibilidade, testes, docs |
-
-**Tipo:** Feature | Bug | Segurança | Regra de Negócio | Refatoração | Testes | Docs | Análise | Infra
-
-**Camadas:** {Adaptar: tags do projeto. Ex: FE BE DB IA DOC INF MOB}
-
-**Complexidade:** (mesma escala da tabela "Classificar complexidade" acima)
-| Emoji | Nível | Referência |
-|---|---|---|
-| ⚪ | Pequeno | ≤3 arquivos, sem nova abstração, sem mudança de schema, sem regra de negócio nova |
-| 🔵 | Médio | <10 tasks, escopo claro |
-| 🟣 | Grande | Multi-componente, >10 tasks |
-| ⬛ | Complexo | Ambiguidade, domínio novo, >20 tasks |
-
-**Estimativa:** valores definidos em `.claude/conventions/estimation.md` (escala do projeto — independente de Complexidade). Se o arquivo não existir, alertar o usuário antes de estimar.
-
-### Regras do backlog
-
-- Item concluído = remover de Pendentes + adicionar em Concluídos com data. Nunca riscar.
-- Descrição: 1 frase, máximo 2 linhas. Sem detalhes de implementação (isso vai na spec).
-- Backlog NÃO é changelog.
-- `Última atualização` no header sempre reflete a data real.
-- **Decisões futuras ≠ Pendentes.** Item que depende de contexto externo vai para "Decisões futuras".
+Backlog vive em `.claude/specs/backlog.md` (modo repo) ou na database do Notion (modo Notion). **Taxonomia completa** (4 seções fixas, classificações de Severidade/Impacto/Tipo/Camadas/Complexidade, fases do roadmap, regras de manutenção) em `.claude/skills/backlog-update/SKILL.md` — fonte única.
 
 ## Marcadores delta nos RFs
 
@@ -269,25 +195,15 @@ Se a spec tem RFs com marcadores `[ADDED]`/`[MODIFIED]`/`[REMOVED]`, seguir esta
 - `[MODIFIED]` → **localizar o codigo existente primeiro** (Read o arquivo referenciado na spec). Entender o que existe antes de alterar. Nunca reescrever sem ler.
 - `[REMOVED]` → **listar impactos antes de deletar** (Grep por usos do que sera removido). Remover so apos confirmar que nada depende.
 - `[ADDED]` → implementar normalmente (criar novo)
-- Sem marcador → inferir do contexto (comportamento atual, backward compatible)
+- Sem marcador → tratar como `[ADDED]` (criar novo), **exceto** se a spec menciona arquivo/função existente — nesse caso, tratar como `[MODIFIED]`
 
 Specs sem marcadores continuam funcionando — os marcadores sao aditivos.
 
-## Pós-implementação — EXECUTAR TODOS OS PASSOS (tool calls reais)
+## Pós-implementação
 
-> **REGRA:** cada passo abaixo deve ser EXECUTADO (Read, Edit, Bash), nao apenas mencionado. Se a spec nao foi aberta e editada, se o STATE.md nao foi resetado, se o verify.sh nao foi rodado — a conclusao e invalida. "Ja fiz" sem tool call = nao fez.
+Seguir o checklist completo em `.claude/skills/definition-of-done/README.md` § "Validação final". Esse checklist cobre: marcar checkboxes, atualizar metadata, mover para `done/`, atualizar índice, resetar STATE.md, rodar `verify.sh`, deletar artefatos de trabalho, sugerir `/pr`.
 
-1. **Marcar checkboxes na spec** — abrir a spec (Read), marcar cada `- [ ]` como `- [x]` (Edit), atualizar status para `concluida`, atualizar metadata (Responsavel, Concluida em).
-2. **Mover spec para done/** (apenas modo local) — `mv .claude/specs/{id}.md .claude/specs/done/` (Bash). **Mover entrada do `SPECS_INDEX.md` para `SPECS_INDEX_ARCHIVE.md`** (Edit). No **modo Notion**: atualizar a property "Status" para `concluida` via `notion-update-page` — não há arquivo a mover nem índice a atualizar (SW8, v2.52.0).
-3. **Se a spec nao foi 100% coberta:** NAO mover para `done/`. Status `parcial`, criar sub-itens no backlog.
-4. **Se spec descontinuada:** atualizar status. Modo local: mover entrada para `SPECS_INDEX_ARCHIVE.md` (secao Descontinuadas). Modo Notion: Status `descontinuada` na database, sem passo extra.
-5. **Se adicionou regra nova:** adicionar check em `scripts/verify.sh` (secao CHECKS EVOLUTIVOS).
-6. **Resetar STATE.md** — limpar "Em andamento" (nenhum item ativo), "Proximo" com proximo item do backlog (ou vazio), "Notas" limpo de contexto do item concluido. Nenhum trabalho em progresso.
-7. **Rodar verify.sh** — `bash scripts/verify.sh` (Bash). Zero ❌.
-8. **Deletar artefatos de trabalho** — remover `{id}-plan.md` e `{id}-research.md` de `.claude/specs/` (Bash). Commitar a remocao (fica no historico do PR mas nao polui o repo apos merge).
-9. **Sugerir finalizar PR** — perguntar ao dev: "DoD completo. PR draft #{number} esta pronto para review. Quer executar `/pr` para atualizar o body e marcar como ready? [Sim/Nao]". Se sim: executar `/pr`. Se nao: informar que o PR draft continua aberto para o dev finalizar manualmente. Nunca push direto para `main`.
-
-> **Modo local:** se `SPECS_INDEX_ARCHIVE.md` nao existe no projeto, criar com o template do framework antes de mover. **Modo Notion:** sem `SPECS_INDEX_ARCHIVE.md` — Status concluida na database e suficiente.
+DoD é a fonte única de "como fechar uma spec". Esta skill (spec-driven) apenas referencia.
 
 ## Checklist
 

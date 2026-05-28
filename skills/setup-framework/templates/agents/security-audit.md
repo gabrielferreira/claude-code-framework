@@ -140,43 +140,9 @@ grep -rn 'http://\|https://' {frontend}/ --include="*.{ext}" | grep -v node_modu
 
 Relatório estruturado com:
 
-```markdown
-# Security Audit Report — {data}
-
-## Resumo
-
-| Severidade | Quantidade |
-|---|---|
-| 🔴 Crítico | N |
-| 🟠 Alto | N |
-| 🟡 Médio | N |
-| ⚪ Info | N |
-
-## Findings
-
-### [CRIT-001] {título}
-- **Severidade:** 🔴 Crítico
-- **Categoria:** A03 Injection
-- **Arquivo:** `path/to/file.js:42`
-- **Descrição:** {o que encontrou}
-- **Impacto:** {o que um atacante pode fazer}
-- **Recomendação:** {como corrigir}
-
-### [HIGH-001] {título}
-...
-
-## Verificações realizadas
-- [ ] A01: Broken Access Control
-- [ ] A02: Cryptographic Failures
-- [ ] A03: Injection
-- [ ] A04: Insecure Design
-- [ ] A05: Security Misconfiguration
-- [ ] A06: Vulnerable Components
-- [ ] A07: Authentication Failures
-- [ ] A08: Data Integrity
-- [ ] A09: Logging/Monitoring
-- [ ] A10: SSRF
-```
+1. **Resumo** — contagem de findings por severidade (🔴 Crítico, 🟠 Alto, 🟡 Médio, ⚪ Info)
+2. **Findings** — para cada um: ID (`[CRIT-001]`), severidade, categoria OWASP (A01-A10), `arquivo:linha`, descrição, impacto, recomendação
+3. **Verificações realizadas** — checklist OWASP Top 10 (A01-A10) marcando o que foi auditado
 
 ## Regras
 
@@ -190,6 +156,6 @@ Relatório estruturado com:
 
 Com base nos findings deste agent:
 
-- **Vulnerabilidades e falhas de seguranca:** consultar skill `.claude/skills/security-review/README.md` para aplicar checklist de correcao segura
+- **Vulnerabilidades e falhas de seguranca:** consultar skill `.claude/skills/security-review-backend/README.md` para aplicar checklist de correcao segura
 - **Endpoints sem auth ou com controle de acesso quebrado:** consultar skill `.claude/skills/definition-of-done/README.md` para garantir que o fix atende todos os criterios antes de fechar
 - **Criar spec para correcao:** `/spec {ID} {titulo do finding}`

@@ -59,7 +59,8 @@ Skills têm `{placeholders}` substituídos por valores do projeto. Atualização
 | `.claude/skills/definition-of-done/README.md` | `skills/definition-of-done/README.md` | structural | core |
 | `.claude/skills/code-quality/README.md` | `skills/code-quality/README.md` | structural | core |
 | `.claude/skills/logging/README.md` | `skills/logging/README.md` | structural | core |
-| `.claude/skills/security-review/README.md` | `skills/security-review/README.md` | structural | core |
+| `.claude/skills/security-review-backend/README.md` | `skills/security-review-backend/README.md` | structural | core |
+| `.claude/skills/security-review-frontend/README.md` | `skills/security-review-frontend/README.md` | structural | core |
 | `.claude/skills/pr/SKILL.md` | `skills/pr/SKILL.md` | structural | core |
 | `.claude/skills/resume/SKILL.md` | `skills/resume/SKILL.md` | structural | core |
 | `.claude/skills/ux-review/README.md` | `skills/ux-review/README.md` | structural | conditional |
@@ -71,6 +72,7 @@ Skills têm `{placeholders}` substituídos por valores do projeto. Atualização
 | `.claude/skills/api-testing/README.md` | `skills/api-testing/README.md` | structural | full |
 | `.claude/skills/dependency-audit/README.md` | `skills/dependency-audit/README.md` | structural | full |
 | `.claude/skills/prd-creator/SKILL.md` | `skills/prd-creator/SKILL.md` | structural | full |
+| `.claude/skills/prd-creator/PROTOCOL.md` | `skills/prd-creator/PROTOCOL.md` | overwrite | full |
 | `.claude/skills/context-fresh/README.md` | `skills/context-fresh/README.md` | structural | full |
 | `.claude/skills/research/README.md` | `skills/research/README.md` | structural | full |
 | `.claude/skills/execution-plan/README.md` | `skills/execution-plan/README.md` | structural | full |
@@ -99,8 +101,8 @@ Docs têm conteúdo genérico do framework + customizações do projeto.
 | `docs/NOTION_INTEGRATION.md` | `docs/NOTION_INTEGRATION.md` | structural | full |
 | `docs/CONCEPTUAL_MAP.md` | `docs/CONCEPTUAL_MAP.md` | structural | full |
 | `docs/SPEC_EXAMPLE.md` | `docs/SPEC_EXAMPLE.md` | structural | full |
-| `docs/PRD_PORTABLE_PROMPT.md` | `docs/PRD_PORTABLE_PROMPT.md` | structural | full |
-| `docs/BUG_INVESTIGATION_PORTABLE_PROMPT.md` | `docs/BUG_INVESTIGATION_PORTABLE_PROMPT.md` | structural | full |
+| `docs/portable/PRD_PORTABLE_PROMPT.md` | `docs/portable/PRD_PORTABLE_PROMPT.md` | structural | full (opt-in v2.55.0+) |
+| `docs/portable/BUG_INVESTIGATION_PORTABLE_PROMPT.md` | `docs/portable/BUG_INVESTIGATION_PORTABLE_PROMPT.md` | structural | full (opt-in v2.55.0+) |
 | `docs/WORKFLOW_DIAGRAM.md` | `docs/WORKFLOW_DIAGRAM.md` | structural | full |
 | `docs/PROTECT_BACKLOG_HOOK.md` | `docs/PROTECT_BACKLOG_HOOK.md` | structural | full |
 | `docs/VERIFY_HOOK.md` | `docs/VERIFY_HOOK.md` | structural | full |
@@ -193,12 +195,15 @@ Estes scripts existem apenas no repo do framework. NAO são copiados para projet
 | `skills/update-framework/STRUCTURAL_MERGE_DETAILS.md` | Auxiliar: receita de merge structural extraída do SKILL.md (PF7) |
 | `skills/update-framework/NOTION_UPDATE_DETAILS.md` | Auxiliar: conteúdo condicional de Notion extraído do SKILL.md (PF7) |
 | `skills/update-framework/AUDIT_DETAILS.md` | Auxiliar: auditoria de completude extraída do SKILL.md (PF7) |
+| `skills/update-framework/phases/*.md` | 8 fases lazy-loaded pelo SKILL.md (F12-SA, v2.55.0) — split do SKILL.md original (807 linhas) em orchestrator curto (69) + phases sob demanda |
 
 ### Hooks de automação
 
 | Arquivo no projeto | Source no framework | Estratégia | Tier |
 |---|---|---|---|
 | `.claude/hooks/pre-commit-verify.sh` | `skills/setup-framework/templates/.claude/hooks/pre-commit-verify.sh` | overwrite | full |
+| `.claude/hooks/sensitive-warn.sh` | `skills/setup-framework/templates/.claude/hooks/sensitive-warn.sh` | overwrite | full (v2.55.0+) |
+| `.claude/hooks/pr-dod-reminder.sh` | `skills/setup-framework/templates/.claude/hooks/pr-dod-reminder.sh` | overwrite | full (v2.55.0+) |
 
 `.claude/settings.json` não está nesta tabela — é gerado dinamicamente pelo setup/update, não copiado de template estático.
 

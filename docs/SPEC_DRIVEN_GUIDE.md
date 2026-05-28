@@ -21,336 +21,32 @@ specs/            →  specs completas (locais, submodule, ou fonte externa)
 CLAUDE.md         →  instrução para o modelo consultar o índice primeiro
 ```
 
-Os templates prontos para copiar estão organizados por tipo de setup. Use A se as specs ficam no repo (ou submodule), ou B se ficam no Notion:
+Os componentes ficam em arquivos templates no repo do framework — abaixo, um overview dos dois modos:
 
-- **Apêndice A — Setup com specs locais no repo (template do índice + trecho do CLAUDE.md)**
+| Modo | Onde vivem as specs | Quando usar |
+|---|---|---|
+| **Local (repo)** | `.claude/specs/*.md` ou submodule | Time pequeno, specs versionadas com código, sem PMs externos |
+| **Notion (MCP)** | Pages no Notion via MCP | Time com PMs/POs no Notion, dependência de UI rica para diagramas |
 
-    Este apêndice contém os dois artefatos necessários para configurar o padrão SPECS_INDEX quando as specs são arquivos Markdown no próprio repositório (ou via submodule). Copie cada seção para o arquivo correspondente no seu projeto.
+### Componentes (ambos os modos)
 
-    **1. Template do SPECS_INDEX.md**
+| Componente | Modo Local | Modo Notion |
+|---|---|---|
+| `SPECS_INDEX.md` na raiz | Paths para `.claude/specs/*.md` | Page IDs do Notion + título exato |
+| `CLAUDE.md` § "Specs e Requisitos" | Lê paths via filesystem | Usa `notion-fetch` para a Page ID |
+| Templates de spec | `.claude/specs/TEMPLATE.md` | Database template no Notion |
 
-    Copie para a raiz do repositório como `SPECS_INDEX.md`.
+### Setup com `/setup-framework`
 
-    ```markdown
-    # SPECS_INDEX
+O wizard configura qualquer um dos modos automaticamente. Pergunta qual modo no Bloco F2.
 
-    > Índice de especificações do projeto. Consulte este arquivo PRIMEIRO para localizar a spec relevante antes de implementar qualquer feature.
-    >
-    > **Regra:** Não leia specs inteiras sem necessidade. Use este índice para identificar o arquivo correto, depois abra apenas a seção necessária.
+### Setup manual (sem o wizard)
 
-    ---
+1. **`SPECS_INDEX.md`**: copie `SPECS_INDEX.template.md` para a raiz do projeto. Para modo Notion, adapte os headers da tabela para usar `Page ID` em vez de `Spec` (caminho).
+2. **`CLAUDE.md`**: copie o trecho `## Specs e Requisitos` de `CLAUDE.template.md`. Para modo Notion, mantenha também a subseção `### Integração Notion (specs)`.
+3. Mantenha o `SPECS_INDEX.md` atualizado: cada spec nova, atualizar uma linha.
 
-    ## Como usar este índice
-
-    | Campo        | Descrição                                                        |
-    |--------------|------------------------------------------------------------------|
-    | **Domínio**  | Área funcional do sistema                                        |
-    | **ID**       | Identificador único da spec (pode ser o ID do tracker: AUTH-100, BILL-210, etc.) |
-    | **Spec**     | Caminho relativo ao arquivo de especificação                     |
-    | **Status**   | `rascunho` · `aprovada` · `em andamento` · `concluída` · `descontinuada`   |
-    | **Owner**    | Responsável pela spec — opcional (PM ou tech lead)               |
-    | **Resumo**   | 1-2 frases sobre o que a spec cobre (suficiente para decidir se precisa abrir o arquivo) |
-
-    ---
-
-    ## Autenticação & Autorização
-
-    | ID | Spec | Status | Owner | Resumo |
-    |-----|------|--------|-------|--------|
-    | AUTH-100 | `specs/auth/login-flow.md` | aprovada | @ana | Fluxo de login com email/senha e OAuth (Google, GitHub). Inclui refresh token rotation e session management. |
-    | AUTH-120 | `specs/auth/rbac.md` | em andamento | @ana | Modelo de permissões role-based. Define roles (admin, editor, viewer), hierarquia e regras de herança. |
-    | AUTH-140 | `specs/auth/mfa.md` | rascunho | @carlos | MFA via TOTP e SMS. Recovery codes e fluxo de fallback. |
-
-    ## Billing & Pagamentos
-
-    | ID | Spec | Status | Owner | Resumo |
-    |-----|------|--------|-------|--------|
-    | BILL-200 | `specs/billing/subscription-plans.md` | aprovada | @maria | Definição dos planos (free, pro, enterprise). Limites, features por tier, trial period. |
-    | BILL-210 | `specs/billing/checkout-flow.md` | aprovada | @maria | Fluxo de checkout com Stripe. Inclui cupons, prorating em upgrade/downgrade, e tratamento de falha de pagamento. |
-    | BILL-220 | `specs/billing/invoicing.md` | rascunho | @maria | Geração de invoices, nota fiscal, e integração com ERP. |
-
-    <!-- Adicione mais domínios conforme necessário -->
-
-    ---
-
-    ## Dependências entre specs
-
-    | Spec | Depende de | Motivo (1 frase) |
-    |------|-----------|------------------|
-    | Checkout Flow | Subscription Plans | Precisa dos planos e limites por tier para calcular valor |
-    | Checkout Flow | Login Flow | Sessão autenticada obrigatória para iniciar checkout |
-
-    ---
-
-    ## Convenções das specs
-
-    Cada arquivo de spec segue esta estrutura:
-
-    # [Nome da Feature]
-
-    ## Contexto
-    Por que essa feature existe e qual problema resolve.
-
-    ## Dependências
-    Quais specs esta spec depende, o que usa de cada uma, e qual seção consultar.
-
-    ## Escopo
-    O que está dentro desta spec.
-
-    ## Não fazer
-    O que está explicitamente fora do escopo. Listar com referência à spec futura quando aplicável.
-
-    ## Requisitos Funcionais
-    Lista numerada (RF-001, RF-002...) dos requisitos.
-
-    ## Requisitos Não-Funcionais
-    Performance, segurança, escalabilidade.
-
-    ## Data Model
-    Entidades, campos, relações. Pode incluir diagrama Mermaid.
-
-    ## API Contract
-    Endpoints, request/response examples, error codes.
-
-    ## Edge Cases
-    Cenários de borda documentados explicitamente.
-
-    ## Critérios de aceitação
-    Condições verificáveis para considerar a spec implementada. Cada critério deve ser mapeável para um teste.
-
-    ## Breakdown de tasks
-    Obrigatório para features grandes ou complexas. Formato por task:
-    - **O que:** 1 frase
-    - **Onde:** path do arquivo
-    - **Depende de:** task anterior ou —
-    - **Reutiliza:** módulo/padrão existente ou —
-    - **Pronto quando:** critério testável (referenciar RF-XXX)
-    Tasks paralelizáveis marcadas com `[P]` podem rodar em sub-agents simultâneos.
-
-    ## Decisões de Design
-    ADRs (Architecture Decision Records) relevantes, com justificativa.
-
-    ## Referências
-    Links para docs externos, RFCs, ou specs relacionadas neste índice.
-
-    ---
-
-    ## Manutenção deste índice
-
-    - **Ao criar nova spec:** adicione entrada aqui no domínio correto antes de mergear.
-    - **Ao adicionar dependência:** atualize a tabela "Dependências entre specs" E a seção "Dependências" dentro da spec.
-    - **Ao mudar status:** atualize a coluna Status (ex: `rascunho` → `aprovada`).
-    - **Ao deprecar:** mude status para `descontinuada` e adicione nota sobre a spec substituta.
-    - **Ao renomear/mover:** atualize o caminho na coluna Spec.
-    ```
-
-    **2. Trecho para o CLAUDE.md**
-
-    Copie para o `CLAUDE.md` do repositório (ou adicione ao existente).
-
-    ```markdown
-    ## Specs e Requisitos
-
-    Antes de implementar qualquer feature ou corrigir comportamento de negócio:
-
-    1. Consulte `SPECS_INDEX.md` na raiz do projeto para localizar a spec relevante ao domínio.
-    2. Abra APENAS a spec identificada no índice. Não leia todas as specs.
-    3. Dentro da spec, leia a seção "Não fazer" ANTES de começar. Se algo que você planejava fazer está listado ali, NÃO faça.
-    4. Foque na seção relevante (ex: se é um endpoint novo, leia "API Contract" e "Edge Cases").
-    5. Classifique complexidade ANTES de começar (ver tabela de auto-sizing abaixo).
-    6. Se a spec tem status `rascunho`, pergunte antes de implementar — pode estar incompleta.
-    7. Se a spec tem status `descontinuada`, NÃO implemente. Verifique qual spec a substituiu.
-    8. Ao criar spec nova: adicione entrada no SPECS_INDEX.md no domínio correto.
-    9. Dependências entre specs: consulte a seção "Dependências entre specs" no final do SPECS_INDEX.md. Limite: máximo 2 specs dependentes por tarefa.
-    10. Validação pré-implementação: após ler a spec e ANTES de escrever código, abra cada arquivo/função mencionados na spec. Confirme que existem e se comportam como a spec assume. Se algo mudou, PARE e reporte: "A spec assume X, mas o código atual mostra Y".
-
-    ### Auto-sizing — classificar complexidade
-
-    | Tamanho | Critério | O que criar | Fluxo |
-    |---|---|---|---|
-    | **Pequeno** | ≤3 arquivos, sem nova abstração, sem mudança de schema, sem regra de negócio nova | Spec light (contexto + critério mínimo) | Backlog → spec → implementa → testa → commit |
-    | **Médio** | <10 tasks, escopo claro, sem decisão arquitetural | Spec breve (contexto + requisitos + critérios) | Backlog → spec → execution-plan → implementa → commit |
-    | **Grande** | Multi-componente, >10 tasks | Spec completa + breakdown de tasks + design doc (opcional) | Backlog → research (recomendado) → spec → design → execution-plan → implementa → commit |
-    | **Complexo** | Ambiguidade, domínio novo, >20 tasks | Spec + design + tasks com [P] + STATE.md | Fluxo RPI (skill research) → spec → design → execution-plan → implementa → commit |
-
-    > Toda mudança tem spec. A complexidade determina o nível de detalhe, não se a spec existe. Se o projeto usa sub-agents, a implementação de Médio+ é delegada após o execution-plan.
-
-    Na dúvida, classificar para cima (Médio vira Grande). Se ao listar tasks aparecem >5 steps ou dependências complexas, reclassificar como Grande.
-
-    ### Context budget
-
-    Manter sessões de implementação abaixo de ~60-70% do context window do modelo em uso.
-
-    | Modelo | Context window | Budget seguro (~60-70%) |
-    |---|---|---|
-    | Opus 4.6 (1M) | 1M tokens | ~600-700k |
-    | Opus 4.6 (200k) | 200k tokens | ~120-140k |
-    | Sonnet 4.6 | 200k tokens | ~120-140k |
-    | Haiku 4.5 | 200k tokens | ~120-140k |
-
-    > Os context windows mudam entre versões dos modelos e um mesmo modelo pode ter variantes com janelas diferentes. Verificar a documentação do modelo e a variante contratada.
-
-    - Pequeno/Médio: cabe numa sessão só
-    - Grande: considerar 1 sessão por grupo de tasks
-    - Complexo: 1 sessão por fase (research, plan, implement) + sub-sessões por wave de tasks [P]
-
-    ### Caminho das specs
-    - Specs locais: `./specs/` (submodule ou pasta sincronizada)
-    - Estrutura: `specs/{domínio}/{feature}.md`
-
-    ### Validação pré-implementação
-
-    Após ler a spec e antes de escrever qualquer código:
-
-    1. Abra cada arquivo, função ou tabela mencionados na spec.
-    2. Confirme que existem e se comportam como a spec assume.
-    3. Se algo mudou (renomeado, movido, removido, comportamento diferente), PARE e reporte: "A spec assume X, mas o código atual mostra Y".
-    4. Aguarde decisão do SWE antes de prosseguir.
-
-    ### Dependências entre specs
-
-    Após identificar a spec primária no SPECS_INDEX:
-
-    1. Consulte a seção "Dependências entre specs" no final do índice.
-    2. Se a spec primária tem dependências listadas, avalie se são relevantes para a tarefa atual (use o motivo como filtro).
-    3. Se relevante, abra a spec dependente e leia APENAS a seção indicada na coluna "Seção relevante" dentro da spec primária.
-    4. Limite: máximo de 2 specs dependentes por tarefa. Se precisar de mais, pare e pergunte — pode ser sinal de escopo grande demais.
-    5. Se detectar dependência circular, carregue apenas a seção relevante de cada spec, não a spec inteira.
-
-    ### Comentários no código
-
-    Comente quando o "porquê" não está óbvio. Boa prática de engenharia, independe de existir spec.
-
-    **Comente:** regra de negócio não-óbvia, divergência intencional de convenção, workaround que alguém pode "limpar" por engano.
-
-    **Não comente:** quando o nome já explica, quando só repete o código, ou só para criar link com spec/ticket/RF. Esse link vive no PR description e no review — não no código (polui e fica stale quando a spec é renomeada).
-
-    Comente a **regra**, não a spec. Em vez de `// Implements RF-003`: `// CEP do Norte usa rota especial: transportadora padrão não cobre AM/RR/AP`.
-
-    ### Scope guardrail — não sair do escopo
-
-    Antes de cada ação, verificar:
-    - "Isso está na minha task/spec?" → Se não: não fazer.
-    - "Encontrei um bug não relacionado" → Registrar no backlog, não corrigir agora.
-    - "Tive uma ideia de melhoria" → Registrar em STATE.md (seção "Ideias adiadas"), não implementar agora.
-
-    ### Recalibração durante sessões longas
-
-    Em tarefas que envolvem múltiplas subtarefas ou mais de 3 arquivos:
-    - Antes de cada subtarefa, releia a seção relevante da spec.
-    - Antes de cada subtarefa, releia a seção "Não fazer" da spec.
-    - Se não lembrar se uma decisão foi aprovada, pergunte em vez de assumir.
-
-    ### Ao criar código novo
-    - Comente o **porquê** da regra quando não for óbvio (ver "Comentários no código" acima). Não cite spec/RF — esse link vive no PR description.
-    - Respeite os edge cases documentados na spec — cada um deve ter cobertura de teste.
-    ```
-
-- **Apêndice B — Setup com specs no Notion (template do índice + trecho do CLAUDE.md)**
-
-    Este apêndice contém os dois artefatos necessários para configurar o padrão SPECS_INDEX quando as specs vivem no Notion e o Claude Code acessa via MCP. Copie cada seção para o arquivo correspondente no seu projeto.
-
-    **1. Template do SPECS_INDEX.md**
-
-    Copie para a raiz do repositório como `SPECS_INDEX.md`.
-
-    ```markdown
-    # SPECS_INDEX
-
-    > Índice de especificações do projeto. As specs completas estão no Notion.
-    >
-    > **Regra para o Claude Code:**
-    > 1. Leia este índice para identificar a spec relevante.
-    > 2. Use o Notion MCP para buscar APENAS a página identificada.
-    > 3. Nunca faça search aberto no Notion workspace — use o Page ID ou título exato deste índice.
-
-    ---
-
-    ## Como usar este índice
-
-    | Campo           | Descrição                                                        |
-    |-----------------|------------------------------------------------------------------|
-    | **Domínio**     | Área funcional do sistema                                        |
-    | **Título Notion** | Nome exato da página no Notion (usar em buscas)               |
-    | **Page ID**     | ID da página Notion (extraído da URL, após o último `-`)        |
-    | **Status**      | `rascunho` · `aprovada` · `em andamento` · `concluída` · `descontinuada`   |
-    | **Owner**       | Responsável pela spec — opcional (PM ou tech lead)               |
-    | **Resumo**      | 1-2 frases sobre o escopo (suficiente para decidir se precisa buscar no Notion) |
-
-    ---
-
-    ## Autenticação & Autorização
-
-    | Título Notion | Page ID | Status | Owner | Resumo |
-    |---------------|---------|--------|-------|--------|
-    | Spec: Login Flow | `a1b2c3d4e5f6` | aprovada | @ana | Fluxo de login com email/senha e OAuth (Google, GitHub). Refresh token rotation e session management. |
-    | Spec: RBAC Model | `b2c3d4e5f6a7` | em andamento | @ana | Modelo de permissões role-based. Roles (admin, editor, viewer), hierarquia e regras de herança. |
-    | Spec: MFA | `c3d4e5f6a7b8` | rascunho | @carlos | MFA via TOTP e SMS. Recovery codes e fluxo de fallback. |
-
-    ## Billing & Pagamentos
-
-    | Título Notion | Page ID | Status | Owner | Resumo |
-    |---------------|---------|--------|-------|--------|
-    | Spec: Subscription Plans | `d4e5f6a7b8c9` | aprovada | @maria | Planos (free, pro, enterprise). Limites, features por tier, trial period. |
-    | Spec: Checkout Flow | `e5f6a7b8c9d0` | aprovada | @maria | Checkout com Stripe. Cupons, prorating em upgrade/downgrade, falha de pagamento. |
-    | Spec: Invoicing | `f6a7b8c9d0e1` | rascunho | @maria | Geração de invoices, nota fiscal, integração com ERP. |
-
-    <!-- Adicione mais domínios conforme necessário -->
-
-    ---
-
-    ## Dependências entre specs
-
-    | Spec | Depende de | Motivo (1 frase) |
-    |------|-----------|------------------|
-    | Checkout Flow | Subscription Plans | Precisa dos planos e limites por tier para calcular valor |
-    | Checkout Flow | Login Flow | Sessão autenticada obrigatória para iniciar checkout |
-
-    ---
-
-    ## Manutenção deste índice
-
-    - **Ao criar nova spec no Notion:** adicione entrada aqui com título exato e Page ID antes de mergear.
-    - **Para extrair o Page ID:** abra a página no Notion → copie a URL → o ID é a parte após o último `-` (ex: `https://notion.so/workspace/Spec-Login-Flow-a1b2c3d4e5f6` → `a1b2c3d4e5f6`).
-    - **Ao adicionar dependência:** atualize a tabela "Dependências entre specs" E a seção "Dependências" dentro da spec no Notion.
-    - **Ao mudar status:** atualize a coluna Status aqui E o property de status no Notion.
-    - **Ao deprecar:** mude status para `descontinuada` e adicione nota sobre qual spec substitui.
-    - **Ao mover/renomear no Notion:** atualize o título aqui. O Page ID não muda com rename.
-    ```
-
-    **2. Trecho para o CLAUDE.md**
-
-    Copie para o `CLAUDE.md` do repositório (ou adicione ao existente). Mesma base do Apêndice A, com as seguintes diferenças:
-
-    ```markdown
-    ## Specs e Requisitos
-
-    As especificações de produto estão no Notion. Este repositório contém apenas o índice (`SPECS_INDEX.md`).
-
-    ### Fluxo obrigatório antes de implementar
-
-    1. Leia `SPECS_INDEX.md` na raiz do projeto.
-    2. Localize a spec pelo domínio e resumo. Se nenhuma spec cobre o que vai implementar, PARE e pergunte.
-    3. Verifique o status:
-       - `aprovada` ou `em andamento` → prossiga para o passo 4.
-       - `rascunho` → PARE. Avise que a spec ainda não foi aprovada e pergunte se deve prosseguir.
-       - `descontinuada` → NÃO implemente. Pergunte qual spec substituiu.
-    4. Busque a spec no Notion usando o Page ID do índice. Use a tool `notion:retrieve_page` ou `notion:search` com o título exato.
-    5. Leia a seção "Não fazer" ANTES de começar. Se algo que você planejava fazer está listado ali, NÃO faça.
-    6. Leia apenas as seções relevantes para a tarefa (ex: "API Contract" para um endpoint, "Edge Cases" para testes).
-    7. Classifique a complexidade (ver tabela de auto-sizing) ANTES de começar.
-
-    ### Regras de acesso ao Notion
-
-    - **Nunca** faça search aberto no workspace do Notion sem um termo específico do índice.
-    - **Nunca** liste ou navegue por databases inteiras — busque apenas a página identificada.
-    - Se a chamada ao Notion falhar (timeout, permissão, fora do ar), avise e continue com o que já sabe. Não invente requisitos.
-    - O conteúdo do Notion é a fonte de verdade. Se houver conflito entre código existente e spec, siga a spec e sinalize o conflito.
-
-    (As demais seções — auto-sizing, context budget, validação pré-implementação, dependências, rastreabilidade, scope guardrail, recalibração — são idênticas ao Apêndice A.)
-    ```
-
----
+> **Templates como source of truth**: mudanças no padrão vivem em `SPECS_INDEX.template.md` e `CLAUDE.template.md`. Este guia explica os princípios; aqueles arquivos têm o material para copiar.
 
 ## Como funciona na prática
 
@@ -383,15 +79,9 @@ Cada entrada contém os campos mínimos para o modelo decidir se precisa abrir a
 | Owner | Quem é responsável pela spec. Opcional — útil em times onde specs têm responsáveis diferentes. |
 | Resumo | 1-2 frases descrevendo o escopo. Este é o campo mais importante. |
 
-## Por que o resumo é o campo mais importante
+## Como escrever bons resumos
 
-O resumo de 1-2 frases é o que transforma o índice de uma tabela burocrática em uma ferramenta funcional para o modelo. Considere dois cenários:
-
-**Sem resumo:** o modelo recebe a tarefa "implementar retry de webhook". Ele lê o índice, vê `specs/api/webhooks.md`, e abre o arquivo. Mas também vê `specs/api/v2-endpoints.md` e `specs/notifications/push-notifications.md` — sem resumo, não consegue descartar esses arquivos sem abri-los. Resultado: 3 arquivos abertos, 2 desnecessários.
-
-**Com resumo:** o modelo lê "Webhooks: eventos, payload format, retry policy, assinatura HMAC" e imediatamente identifica que essa é a spec certa. Os resumos das outras specs deixam claro que não são relevantes. Resultado: 1 arquivo aberto, 0 desperdício.
-
-A regra para escrever bons resumos: inclua os termos técnicos que um desenvolvedor usaria ao descrever a tarefa. Se alguém diria "retry de webhook", o resumo da spec de webhooks precisa conter "retry". Se alguém diria "permissões de admin", o resumo da spec de RBAC precisa conter "admin" e "permissões".
+O resumo de 1-2 frases é o que permite ao modelo descartar specs irrelevantes **sem abri-las**. Regra: inclua os termos técnicos que um desenvolvedor usaria ao descrever a tarefa (se diria "retry de webhook", o resumo precisa conter "retry").
 
 ## O papel do CLAUDE.md
 
@@ -408,7 +98,7 @@ A instrução deve cobrir estes pontos:
 7. **Validar a spec contra o código atual.** Antes de implementar, confirmar que os arquivos e funções mencionados na spec ainda existem e se comportam como esperado.
 8. **Respeitar o scope guardrail.** Não implementar nada fora do escopo da task/spec. Ideias e bugs não relacionados vão para o backlog ou STATE.md.
 
-Os templates completos estão nos Apêndices A e B.
+Os templates completos vivem em `SPECS_INDEX.template.md` e `CLAUDE.template.md` no repo do framework.
 
 ## Auto-sizing — classificar complexidade antes de implementar
 
@@ -477,18 +167,18 @@ O fluxo completo para itens Grande/Complexo com artefatos que persistem entre se
 2. Claude lê spec-driven → classifica como Grande/Complexo
 3. Fase research: skill research → salva .claude/specs/{id}-research.md
 4. Fase plan: skill execution-plan → salva .claude/specs/{id}-plan.md
-5. PR draft aberto com o execution plan como primeiro commit (historico do plano no PR)
+5. PR draft aberto (via skill `pr` com flag --draft) com o execution plan como primeiro commit — historico do plano no PR
 6. STATE.md atualizado: fase plan → exit criteria satisfeito
    ── pausa natural: artefatos existem como arquivos ──
    O usuário pode:
    a) Revisar o PR draft e continuar na mesma sessão
    b) Fechar, revisar o PR draft depois, abrir sessão nova
    c) Pedir para outro agente validar o plano
-6. Fase execute: sessão nova ou /clear
+7. Fase execute: sessão nova ou /clear
    → carrega {id}-plan.md + spec + {id}-research.md + STATE.md
    → implementa seguindo waves do plan
-7. Fase verify: definition-of-done compara implementação contra o plan
-8. Fase done: spec → done/ (ou status concluída no Notion)
+8. Fase verify: definition-of-done compara implementação contra o plan
+9. Fase done: spec → done/ (ou status concluída no Notion)
    → deleta {id}-research.md e {id}-plan.md (já verificados)
 ```
 
@@ -542,25 +232,11 @@ O auto-compaction do Claude Code (~95% do window) evita crash, mas não evita de
 
 A combinação de **sessões focadas** (1 assunto por sessão), **fluxo RPI** (research → plan → implement separados), e **STATE.md** (memória entre sessões) é mais eficaz do que simplesmente ter um context window maior.
 
-### Referências e leitura recomendada
+### Referências (3 core)
 
-| Tema | Referência |
-|---|---|
-| Degradação no meio do contexto | [Lost in the Middle: How Language Models Use Long Contexts (Stanford, 2023)](https://arxiv.org/abs/2307.03172) |
-| Degradação por tamanho de input | [Context Rot: Why LLMs Degrade as Context Grows (Morph)](https://www.morphllm.com/context-rot) |
-| Tamanho de contexto prejudica mesmo com recuperação perfeita | [Context Length Alone Hurts LLM Performance (2025)](https://arxiv.org/html/2510.05381v1) |
-| Degradação por troca de tarefa na mesma sessão | [LLM Task Interference: Impact of Task-Switch in Conversational History (EMNLP 2024)](https://arxiv.org/html/2402.18216v2) |
-| RPI — origem e metodologia | [Ralph Loops: RPI Methodology (HumanLayer/LinearB)](https://linearb.io/blog/dex-horthy-humanlayer-rpi-methodology-ralph-loop) |
-| RPI — tutorial e implementação | [Research → Plan → Implement Pattern (Goose/Block)](https://block.github.io/goose/docs/tutorials/rpi/) |
-| RPI — documentação e estratégia | [Introducing the RPI Strategy (Patrick Robinson)](https://patrickarobinson.com/blog/introducing-rpi-strategy/) |
-| RPI — evolução do padrão em 2026 | [The Necessary Evolution of RPI (BetterQuestions)](https://betterquestions.ai/the-necessary-evolution-of-research-plan-implement-as-an-agentic-practice-in-2026/) |
-| Práticas de gestão de contexto para coding agents | [Best Practices for Context Management (DigitalOcean)](https://docs.digitalocean.com/products/gradient-ai-platform/concepts/context-management/) |
-| Práticas de uso do Claude Code | [Best Practices for Claude Code (Anthropic)](https://code.claude.com/docs/en/best-practices) |
-| Context window 1M — o que muda | [Claude Code 1M Context Window Guide (2026)](https://claudefa.st/blog/guide/mechanics/1m-context-ga) |
-| Buffer interno e compactação | [Claude Code Context Buffer Management](https://claudefa.st/blog/guide/mechanics/context-buffer-management) |
-| Sub-agents e isolamento de contexto | [Subagents & Context Isolation (ClaudeWorld)](https://claude-world.com/tutorials/s04-subagents-and-context-isolation/) |
-| Sub-agents — custo de tokens (4-7x) | [Claude Code Sub Agents: Burn Out Your Tokens (DEV Community)](https://dev.to/onlineeric/claude-code-sub-agents-burn-out-your-tokens-4cd8) |
-| Sub-agents — documentação oficial | [Create custom subagents (Anthropic)](https://code.claude.com/docs/en/sub-agents) |
+- **Degradação no meio do contexto:** [Lost in the Middle (Stanford, 2023)](https://arxiv.org/abs/2307.03172)
+- **Degradação por tamanho:** [Context Rot (Morph)](https://www.morphllm.com/context-rot)
+- **RPI metodologia:** [Best Practices for Claude Code (Anthropic)](https://code.claude.com/docs/en/best-practices)
 
 Na prática:
 - **Pequeno/Médio:** cabe numa sessão só
@@ -1058,7 +734,7 @@ O índice é agnóstico à localização das specs. Ele funciona com qualquer ba
 
 **Specs em outro repo via submodule.** O índice aponta para paths dentro do submodule. Funciona bem desde que o time mantenha o submodule atualizado. Risco principal: specs desatualizadas se o `git submodule update` não é feito regularmente.
 
-**Specs em ferramenta externa (Notion, Confluence, Linear).** O índice contém External IDs (Page IDs, issue keys, URLs) em vez de paths. O modelo usa MCP para acessar. Vantagens: PMs editam na ferramenta que já usam. Desvantagens: dependência de rede, formato de retorno pode ser ruidoso, sem versionamento integrado ao Git. O SPECS_INDEX usa colunas específicas para esse caso: `Título na ferramenta | External ID` (ver Apêndice B).
+**Specs em ferramenta externa (Notion, Confluence, Linear).** O índice contém External IDs (Page IDs, issue keys, URLs) em vez de paths. O modelo usa MCP para acessar. Vantagens: PMs editam na ferramenta que já usam. Desvantagens: dependência de rede, formato de retorno pode ser ruidoso, sem versionamento integrado ao Git. O SPECS_INDEX usa colunas específicas para esse caso: `Título na ferramenta | External ID` (ver SPECS_INDEX modo Notion em `SPECS_INDEX.template.md`).
 
 **Sync automático (híbrido).** Um script exporta specs da ferramenta externa para Markdown no repo. O índice aponta para os arquivos locais exportados. O modelo lê local, o PM edita na ferramenta original. Melhor dos dois mundos, ao custo de manter o pipeline de sync.
 
@@ -1083,17 +759,6 @@ A partir da v2.1.0, o framework suporta integração nativa com Notion via MCP. 
 
 A configuração é armazenada na seção `## Integracao Notion (specs)` do CLAUDE.md, que inclui o data source ID da database e a tabela de mapeamento de templates por complexidade. Ver `docs/SETUP_GUIDE.md` para detalhes da configuração.
 
-## Impacto no consumo de tokens
-
-Para um time usando Claude Code via API pay-as-you-go, o impacto é mensurável.
-
-Cenário sem índice: o modelo lê 5 specs de ~500 linhas cada para encontrar a relevante. São ~2.500 linhas de input desnecessário por sessão. Com prompt caching, parte disso é amortizada — mas a primeira leitura é custo total.
-
-Cenário com índice: o modelo lê ~80 linhas do índice + ~500 linhas da spec relevante. Redução de ~75% no consumo de tokens de input para a fase de discovery.
-
-Multiplicado por 30 desenvolvedores fazendo várias sessões por dia, a economia acumula.
-
-O context budget por modelo adiciona outra camada de economia: ao dividir tarefas grandes em sessões menores (~60-70% do context window), cada sessão é mais eficiente e precisa.
 
 ## Convenções recomendadas para as specs
 
@@ -1197,29 +862,3 @@ Se o projeto tem menos de 10 specs e todas cabem confortavelmente no contexto do
 
 O ponto de inflexão geralmente está em torno de 15-20 specs, ou quando o conteúdo total ultrapassa ~5.000 linhas. A partir daí, a fase de discovery começa a competir com o espaço de contexto que o modelo precisa para gerar código.
 
-## Resumo dos componentes
-
-| Componente | O que é | Onde vive |
-| --- | --- | --- |
-| `SPECS_INDEX.md` | Catálogo leve com metadados, resumos e owner. O modelo lê inteiro a cada sessão. | Raiz do repo |
-| `specs/` (ou fonte externa) | Specs completas. O modelo abre sob demanda, apenas a relevante. | Repo, submodule, ou Notion |
-| `specs/done/` | Specs concluídas. Arquivo histórico, fora do fluxo ativo. | Dentro de specs/ |
-| `CLAUDE.md` (trecho de specs) | Instrução explícita para o modelo seguir o fluxo: índice → classificar → spec → implementação. | Raiz do repo |
-| Mapa de dependências | Tabela no final do SPECS_INDEX mostrando relações entre specs. | Dentro do SPECS_INDEX |
-| Seção de dependências por spec | Dentro de cada spec, lista o que usa de outras specs e qual seção. | Dentro de cada spec |
-| Seção "Não fazer" | Boundaries explícitos de escopo negativo. Previne over-implementation pelo modelo. | Dentro de cada spec |
-| Critérios de aceitação | Condições verificáveis que alimentam o ciclo TDD e a verificação pós-implementação. | Dentro de cada spec |
-| Breakdown de tasks | Tasks com ordem de execução, dependências e marcador [P] para paralelismo. | Dentro de cada spec (Grande/Complexo) |
-| Resumo por entrada | 1-2 frases com termos técnicos. Permite ao modelo descartar specs irrelevantes sem abri-las. | Dentro do SPECS_INDEX |
-| Status por entrada | Previne implementação de specs em `rascunho` ou `descontinuada`. | Dentro do SPECS_INDEX |
-| Owner por entrada | Responsável pela spec (opcional). Útil para times com múltiplos PMs/leads. | Dentro do SPECS_INDEX |
-| IDs de requisitos (RF-XXX) | Identificador estável para citar no PR description e no review (Done checklist). | Dentro de cada spec + PR description |
-| Auto-sizing | Tabela de 4 tamanhos (Pequeno/Médio/Grande/Complexo) que define nível de cerimônia. | CLAUDE.md |
-| Context budget | Limite de ~60-70% do context window por sessão, por modelo. Previne degradação de qualidade. | CLAUDE.md |
-| STATE.md | Memória persistente entre sessões (decisões, blockers, lições, ideias adiadas). | specs/STATE.md |
-| Design doc | Decisões arquiteturais separadas da spec. Obrigatório para Complexo, recomendado para Grande. | specs/{id}-design.md |
-| Scope guardrail | 3 regras para não sair do escopo (não corrigir bugs alheios, não implementar ideias). | CLAUDE.md |
-| Fluxo RPI | Research → Plan → Implement em sessões separadas (Grande/Complexo). | CLAUDE.md |
-| `/spec` | Skill que cria spec + entrada no índice automaticamente, classificando complexidade. | Slash command |
-| `/setup-framework` | Skill que analisa projeto e gera toda a estrutura de arquivos do framework automaticamente. | Slash command |
-| `scripts/verify.sh` | CI check que valida integridade estrutural: índice ↔ filesystem + testes + segurança. | Raiz do repo / pipeline CI |

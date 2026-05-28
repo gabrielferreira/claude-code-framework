@@ -10,7 +10,7 @@
 spec-driven → research (se Grande/Complexo) → execution-plan (com waves) → context-fresh (se sub-agents) → {skill de dominio} → testing → definition-of-done → docs-sync → pr
 ```
 
-O fluxo comeca com `spec-driven` (que spec implementar). Para itens Grande/Complexo, passa por `research` (investigar codebase antes de planejar). Depois `execution-plan` (decompor em partes e derivar waves de execucao) e `context-fresh` (despachar waves para sub-agents, se o projeto usa). Segue pelas skills de dominio relevantes ao contexto (ex: `dba-review` se toca banco, `security-review` se toca auth), e finaliza com `testing`, `definition-of-done`, `docs-sync` e `pr` (abre PR com contexto da spec).
+O fluxo comeca com `spec-driven` (que spec implementar). Para itens Grande/Complexo, passa por `research` (investigar codebase antes de planejar). Depois `execution-plan` (decompor em partes e derivar waves de execucao) e `context-fresh` (despachar waves para sub-agents, se o projeto usa). Segue pelas skills de dominio relevantes ao contexto (ex: `dba-review` se toca banco, `security-review-backend` se toca endpoint/auth, `security-review-frontend` se toca componente/input), e finaliza com `testing`, `definition-of-done`, `docs-sync` e `pr` (abre PR com contexto da spec).
 
 ## Dependencias especificas
 
@@ -19,11 +19,12 @@ O fluxo comeca com `spec-driven` (que spec implementar). Para itens Grande/Compl
 | research | spec-driven (item classificado antes de pesquisar) | execution-plan (achados alimentam o plan) |
 | testing | spec-driven (specs definem o que testar) | golden-tests, code-quality |
 | code-quality | — | dba-review (se toca DB), testing |
-| security-review | — | definition-of-done (security e pre-requisito) |
+| security-review-backend | — | definition-of-done (security e pre-requisito) |
+| security-review-frontend | — | definition-of-done (security e pre-requisito) |
 | dba-review | — | code-quality |
 | mock-mode | testing (mocks sao para testes) | api-testing |
-| api-testing | testing | mock-mode, security-review |
-| dependency-audit | — | security-review |
+| api-testing | testing | mock-mode, security-review-backend |
+| dependency-audit | — | security-review-backend |
 | ux-review | — | seo-performance, component-audit (agent) |
 | seo-performance | — | ux-review |
 | docs-sync | definition-of-done | — |

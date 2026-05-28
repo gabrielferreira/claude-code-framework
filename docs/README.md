@@ -30,8 +30,8 @@
 | [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md) | Problemas comuns e soluções | Dev |
 | [`VERIFY_HOOK.md`](VERIFY_HOOK.md) | Como configurar hook pre-commit com verify.sh | Dev |
 | [`PROTECT_BACKLOG_HOOK.md`](PROTECT_BACKLOG_HOOK.md) | Hook para proteger backlog.md de edicoes acidentais | Dev |
-| [`PRD_PORTABLE_PROMPT.md`](PRD_PORTABLE_PROMPT.md) | Prompt standalone para criar PRDs com qualquer LLM | Dev/PM |
-| [`BUG_INVESTIGATION_PORTABLE_PROMPT.md`](BUG_INVESTIGATION_PORTABLE_PROMPT.md) | Prompt standalone para investigar bugs com qualquer LLM | Dev |
+| [`portable/PRD_PORTABLE_PROMPT.md`](portable/PRD_PORTABLE_PROMPT.md) | Prompt standalone para criar PRDs com qualquer LLM (opt-in no setup) | Dev/PM |
+| [`portable/BUG_INVESTIGATION_PORTABLE_PROMPT.md`](portable/BUG_INVESTIGATION_PORTABLE_PROMPT.md) | Prompt standalone para investigar bugs com qualquer LLM (opt-in no setup) | Dev |
 
 ### Docs adicionais sugeridos (criar conforme necessidade)
 
@@ -64,8 +64,8 @@
 | Convenções de git | [`GIT_CONVENTIONS.md`](GIT_CONVENTIONS.md) |
 | Setup do framework | [`SETUP_GUIDE.md`](SETUP_GUIDE.md) |
 | Integracao Notion | [`NOTION_INTEGRATION.md`](NOTION_INTEGRATION.md) |
-| Investigacao de bugs | [`BUG_INVESTIGATION_PORTABLE_PROMPT.md`](BUG_INVESTIGATION_PORTABLE_PROMPT.md) |
-| PRD (prompt portavel) | [`PRD_PORTABLE_PROMPT.md`](PRD_PORTABLE_PROMPT.md) |
+| Investigacao de bugs (prompt portavel) | [`portable/BUG_INVESTIGATION_PORTABLE_PROMPT.md`](portable/BUG_INVESTIGATION_PORTABLE_PROMPT.md) |
+| PRD (prompt portavel) | [`portable/PRD_PORTABLE_PROMPT.md`](portable/PRD_PORTABLE_PROMPT.md) |
 | Exemplo de spec | [`SPEC_EXAMPLE.md`](SPEC_EXAMPLE.md) |
 | Mapa de skills | [`SKILLS_MAP.md`](SKILLS_MAP.md) |
 | Diagramas de workflow | [`WORKFLOW_DIAGRAM.md`](WORKFLOW_DIAGRAM.md) |

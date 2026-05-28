@@ -1,6 +1,12 @@
 <!-- framework-tag: v2.54.0 framework-file: defaults/proactive-verification.md -->
-## Verificação proativa (início de sessão)
+## Verificação proativa (antes de implementar)
 
-**Antes de implementar qualquer item:** ler a spec, verificar que o código atual bate com as premissas da spec, listar divergências. Spec desatualizada = corrigir a spec primeiro, não o código.
+Antes da primeira linha de código:
+1. Ler a spec do item (em `.claude/specs/` ou via Notion MCP).
+2. Abrir os arquivos que a spec menciona; comparar contratos/schemas declarados vs código atual.
+3. Listar divergências encontradas.
+4. **Se houver divergência:** atualizar a spec primeiro; não silenciar.
 
-> Para invocações automáticas específicas do projeto (skills/agents por domínio, segurança, etc.), adicionar entradas customizadas no CLAUDE.md após esta linha de `@import`.
+Para automatizar essa verificação em Médio+, invocar o agent `spec-validator` (ver `## Agents` no CLAUDE.md).
+
+> Invocações automáticas adicionais (skills/agents por domínio): adicionar entradas customizadas no CLAUDE.md após esta linha de `@import`.

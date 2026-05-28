@@ -1,7 +1,7 @@
 <!-- framework-tag: v2.54.0 framework-file: defaults/orchestration.md -->
 ## Execução por agents — orquestração
 
-A sessão principal atua como **tech lead**: planeja, delega, integra. Sub-agents são desenvolvedores que executam partes específicas.
+A sessão principal planeja, delega e integra. Sub-agents executam partes específicas.
 
 ### Checkpoint obrigatório
 
@@ -14,14 +14,9 @@ Antes de começar a implementar, verificar: **quantos itens do backlog estão no
 
 ### Decomposicao e planejamento dentro de um item (obrigatorio para medio+)
 
-**Execucao orientada por criterios verificaveis.** Transformar tarefas em objetivos verificaveis antes de implementar:
-- "Adicionar validacao" → "Escrever testes para inputs invalidos, depois fazer passarem"
-- "Corrigir o bug" → "Escrever teste que reproduz, depois fazer passar"
-- "Refatorar X" → "Garantir que testes passam antes e depois"
+**Execucao orientada por criterios verificaveis.** Transformar tarefas em objetivos testaveis antes de implementar — ja coberto pela politica TDD (testes ANTES). Criterios fortes permitem loop autonomo; criterios vagos exigem clarificacao constante.
 
-Criterios fortes permitem loop autonomo. Criterios vagos ("fazer funcionar") exigem clarificacao constante.
-
-Antes de executar qualquer item Medio+ (3+ arquivos ou 1h+), **criar execution-plan e salvar em `.claude/specs/{id}-plan.md`** usando a skill **execution-plan** (`.claude/skills/execution-plan/README.md`). Se o arquivo `{id}-plan.md` nao existe no disco, **NAO iniciar implementacao.** Plano na conversa ou mental nao conta — o artefato precisa ser verificavel.
+Antes de executar qualquer item Medio+ (3+ arquivos ou 1h+), **criar execution-plan em `.claude/specs/{id}-plan.md`** via skill `execution-plan`. Se o arquivo nao existe no disco, **NAO iniciar implementacao**.
 
 Fluxo da sessao principal:
 0. Verificar STATE.md "Execucao ativa" — se ja tem item em andamento, retomar da fase atual em vez de comecar do zero
@@ -42,8 +37,8 @@ Excecoes:
 
 ### Regras de delegação
 
-- **Nunca delegar decisão.** Sub-agents executam e reportam ambiguidades — quem decide é a sessão principal. Ambiguidade surfaceada > ambiguidade resolvida silenciosamente.
-- **Nunca delegar integração.** A sessão principal garante que as partes se encaixam.
-- **Briefing completo.** Ao delegar: arquivos exatos, linhas, o que mudar, o que NÃO mudar. Sub-agent sem contexto suficiente vai assumir — e assumptions erradas custam retrabalho.
-- **Plano escrito ANTES de sub-agents.** Plano mental não conta — usar execution-plan skill para itens médios+.
+- **Nunca delegar decisão.** Sub-agents reportam ambiguidades; sessão principal decide.
+- **Nunca delegar integração.** Sessão principal garante que as partes se encaixam.
+- **Briefing completo:** arquivos exatos, linhas, o que mudar, o que NÃO mudar.
+- **Plano escrito ANTES de sub-agents** (`execution-plan` skill — Medio+).
 - **Backlog e specs:** só a sessão principal usa `/backlog-update` e `/spec`.

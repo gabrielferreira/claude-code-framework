@@ -25,7 +25,7 @@ user_invocable: false
 
 - Para analise de codigo proprio — usar skill code-quality
 - Para performance de runtime — usar agent `performance-audit`
-- Para vulnerabilidades no codigo (nao em deps) — usar skill security-review
+- Para vulnerabilidades no codigo (nao em deps) — usar skill security-review-backend ou security-review-frontend (conforme contexto)
 
 ## Checklist
 
