@@ -99,8 +99,8 @@ Docs têm conteúdo genérico do framework + customizações do projeto.
 | `docs/NOTION_INTEGRATION.md` | `docs/NOTION_INTEGRATION.md` | structural | full |
 | `docs/CONCEPTUAL_MAP.md` | `docs/CONCEPTUAL_MAP.md` | structural | full |
 | `docs/SPEC_EXAMPLE.md` | `docs/SPEC_EXAMPLE.md` | structural | full |
-| `docs/PRD_PORTABLE_PROMPT.md` | `docs/PRD_PORTABLE_PROMPT.md` | structural | full |
-| `docs/BUG_INVESTIGATION_PORTABLE_PROMPT.md` | `docs/BUG_INVESTIGATION_PORTABLE_PROMPT.md` | structural | full |
+| `docs/portable/PRD_PORTABLE_PROMPT.md` | `docs/portable/PRD_PORTABLE_PROMPT.md` | structural | full (opt-in v2.55.0+) |
+| `docs/portable/BUG_INVESTIGATION_PORTABLE_PROMPT.md` | `docs/portable/BUG_INVESTIGATION_PORTABLE_PROMPT.md` | structural | full (opt-in v2.55.0+) |
 | `docs/WORKFLOW_DIAGRAM.md` | `docs/WORKFLOW_DIAGRAM.md` | structural | full |
 | `docs/PROTECT_BACKLOG_HOOK.md` | `docs/PROTECT_BACKLOG_HOOK.md` | structural | full |
 | `docs/VERIFY_HOOK.md` | `docs/VERIFY_HOOK.md` | structural | full |

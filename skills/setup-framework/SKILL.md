@@ -516,6 +516,15 @@ Perguntar: "O time usa analise de causa raiz / PRD antes de criar specs tecnicas
 
 > O PRD_TEMPLATE.md e `structural` — se o time ja tem um formato proprio de causa raiz, pode customizar as secoes. O `/update-framework` preserva customizacoes.
 
+### Bloco 2c — Prompts portaveis (opt-in)
+
+Perguntar: "Esse projeto vai usar prompts portaveis para criar PRDs ou investigar bugs em **outras LLMs** (ChatGPT/Claude.ai/Gemini Gems)?"
+
+- **Sim** → marcar flag `install_portable_prompts=true` (sera usada na Fase 3.8 para copiar `docs/portable/*.md`)
+- **Nao (default)** → flag `install_portable_prompts=false`. Projeto economiza ~700 linhas de docs que nunca seriam lidos no contexto do Claude Code.
+
+> Esses prompts sao copy-paste para System Prompts/Custom Instructions em outras LLMs. Nao sao lidos pelo Claude no projeto. Util para times hibridos (PMs sem Claude Code, suporte N2 usando ChatGPT). Se nao for o caso, pular.
+
 ### Bloco F3 — Skills condicionais + convencoes (1 AskUserQuestion, ate 3 questions)
 
 ```json
@@ -1019,8 +1028,12 @@ Copiar `${FRAMEWORK_PATH}/scripts/verify.sh` e adaptar:
 ### 3.8 docs/
 
 **Se single repo:**
-- Copiar de `${FRAMEWORK_PATH}/docs/` para `docs/` do projeto
+- Copiar de `${FRAMEWORK_PATH}/docs/` para `docs/` do projeto, **excluindo `docs/portable/`** (opt-in — ver passo abaixo)
 - NAO preencher conteudo detalhado — deixar como template para evolucao
+
+**Prompts portaveis (opt-in, Bloco 2c):**
+- Se `install_portable_prompts=true`: copiar `${FRAMEWORK_PATH}/docs/portable/` para `docs/portable/` do projeto (cria o diretorio)
+- Se `install_portable_prompts=false`: nao copiar. Registrar no SETUP_REPORT que os portaveis ficaram de fora (instalaveis depois via `/upgrade-framework` ou copia manual)
 
 **Se monorepo:** docs podem ser globais (raiz) ou por sub-projeto.
 

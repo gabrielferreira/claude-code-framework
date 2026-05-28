@@ -31,8 +31,6 @@
 | [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md) | Problemas comuns e soluções | Dev |
 | [`VERIFY_HOOK.md`](VERIFY_HOOK.md) | Como configurar hook pre-commit com verify.sh | Dev |
 | [`PROTECT_BACKLOG_HOOK.md`](PROTECT_BACKLOG_HOOK.md) | Hook para proteger backlog.md de edicoes acidentais | Dev |
-| [`PRD_PORTABLE_PROMPT.md`](PRD_PORTABLE_PROMPT.md) | Prompt standalone para criar PRDs com qualquer LLM | Dev/PM |
-| [`BUG_INVESTIGATION_PORTABLE_PROMPT.md`](BUG_INVESTIGATION_PORTABLE_PROMPT.md) | Prompt standalone para investigar bugs com qualquer LLM | Dev |
 
 ### Docs adicionais sugeridos (criar conforme necessidade)
 

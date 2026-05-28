@@ -497,6 +497,31 @@ Acoes sugeridas:
 - Converter em comentario HTML <!-- {Adaptar: ...} --> para o modelo ignorar
 ```
 
+### 3.9 Prompts portaveis — migracao + cleanup (v2.55.0+)
+
+A partir de v2.55.0, os prompts portaveis (`PRD_PORTABLE_PROMPT.md` e `BUG_INVESTIGATION_PORTABLE_PROMPT.md`) saem da distribuicao default e ficam como **opt-in** em `docs/portable/`. Esta sub-fase trata os 3 cenarios possiveis:
+
+**Cenario A — Projeto NAO tem os arquivos (caminho antigo nem novo):** projeto ja era clean. Nao fazer nada.
+
+**Cenario B — Projeto tem os arquivos no caminho antigo (`docs/PRD_PORTABLE_PROMPT.md` ou `docs/BUG_INVESTIGATION_PORTABLE_PROMPT.md`):** sao ~700 linhas que podem ser lixo ou ferramenta util. Perguntar ao dev:
+
+```
+Detectei prompts portaveis instalados (~700 linhas):
+- docs/PRD_PORTABLE_PROMPT.md (415 linhas)
+- docs/BUG_INVESTIGATION_PORTABLE_PROMPT.md (286 linhas)
+
+Esses sao prompts para copiar+colar em OUTRAS LLMs (ChatGPT Custom GPTs, Claude.ai Projects, Gemini Gems) — nao sao lidos pelo Claude Code no projeto.
+
+Voce usa para isso? [Y/n]
+- Y: migrar para o novo caminho `docs/portable/` (mantem instalados)
+- n: remover (libera ~700 linhas, sempre podem ser reinstalados via /upgrade-framework)
+```
+
+- **Y** → criar `docs/portable/`, mover os 2 arquivos, atualizar framework-tag interno (`framework-file: docs/portable/...`). Aplicar structural merge normal.
+- **n** → remover os 2 arquivos. Reportar no UPDATE_REPORT: `🗑️ Removidos 2 prompts portaveis a pedido do dev`.
+
+**Cenario C — Projeto ja tem em `docs/portable/`:** ja migrou. Aplicar structural merge normal nos 2 arquivos.
+
 ---
 
 ## Fase 4 — Monorepo (se aplicável)

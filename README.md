@@ -437,8 +437,8 @@ Documentação mais detalhada que não cabe no CLAUDE.md.
 | `NOTION_INTEGRATION.md` | Como usar specs no Notion via MCP | Projetos com Notion |
 | `VERIFY_HOOK.md` | Como configurar verify.sh como pre-commit hook | Projetos com CI |
 | `PROTECT_BACKLOG_HOOK.md` | Hook para proteger backlog de edição acidental | Projetos com backlog |
-| `BUG_INVESTIGATION_PORTABLE_PROMPT.md` | Prompt standalone para investigação de bugs | Uso com qualquer LLM |
-| `PRD_PORTABLE_PROMPT.md` | Prompt standalone para criação de PRDs | Uso com qualquer LLM |
+| `portable/BUG_INVESTIGATION_PORTABLE_PROMPT.md` | Prompt standalone para investigação de bugs (uso com outras LLMs) | Opt-in no setup |
+| `portable/PRD_PORTABLE_PROMPT.md` | Prompt standalone para criação de PRDs (uso com outras LLMs) | Opt-in no setup |
 
 **Sobre `ARCHITECTURE.md`:** é um doc **para humanos** — onboarding de devs, visão macro de como as peças se encaixam. O Claude lê código direto e não precisa deste doc para codar. Para decisões arquiteturais pontuais, o `STATE.md` (seção AD-NNN) já cobre. O ARCHITECTURE.md vale quando o projeto é grande o suficiente para precisar de diagramas de fluxo entre serviços, integrações externas, ou visão macro que nenhum arquivo mostra sozinho. Para projetos pequenos/médios, é dispensável.
 
@@ -828,11 +828,12 @@ claude-code-framework/
 │   ├── GIT_CONVENTIONS.md                 # Conventional commits, branches, PRs, tags
 │   ├── ACCESS_CONTROL.md                  # Auth, sessões, tokens, roles, RBAC
 │   ├── ARCHITECTURE.md                    # Decisões arquiteturais, integrações, env vars
-│   ├── BUG_INVESTIGATION_PORTABLE_PROMPT.md  # Prompt standalone para bugs
 │   ├── CONCEPTUAL_MAP.md                  # Mapa conceitual do framework
 │   ├── MIGRATION_GUIDE.md                 # Guia de migração entre versões
 │   ├── NOTION_INTEGRATION.md              # Integração com Notion via MCP
-│   ├── PRD_PORTABLE_PROMPT.md             # Prompt standalone para PRDs
+│   ├── portable/                          # Prompts standalone (opt-in no setup)
+│   │   ├── BUG_INVESTIGATION_PORTABLE_PROMPT.md
+│   │   └── PRD_PORTABLE_PROMPT.md
 │   ├── PROTECT_BACKLOG_HOOK.md            # Hook para proteger backlog
 │   ├── QUICK_START.md                     # Guia rápido de início
 │   ├── SECURITY_AUDIT.md                  # Checklist OWASP Top 10 + API + LLM

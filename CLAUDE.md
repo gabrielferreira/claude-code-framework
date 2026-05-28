@@ -247,7 +247,7 @@ Ao rodar auditoria de "problemas nao mapeados" no framework (especialmente com a
    Regra pratica: se o agent tem checklist com thresholds numericos → sonnet. Se precisa correlacionar findings ou julgar severidade → opus. Se so le e formata → haiku.
    Incluir `model-rationale:` no frontmatter com 1 frase justificando a escolha (ex: `model-rationale: checklist com thresholds numericos, sem julgamento subjetivo`). Isso garante rastreabilidade e facilita revisao.
 6. **Skills devem ter exemplos concretos.** Toda skill deve conter pelo menos 1 exemplo concreto por bloco de codigo, alem dos placeholders `{Adaptar:...}`. Placeholders sozinhos nao sao suficientes — o exemplo concreto serve de referencia para quem customiza no projeto.
-7. **Docs portaveis sincronizados com skills.** Quando editar `skills/prd-creator/SKILL.md` ou `prds/PRD_TEMPLATE.md`, verificar se `docs/PRD_PORTABLE_PROMPT.md` precisa da mesma mudanca. O doc portavel e a versao standalone do workflow da skill — metodologia, classificacao de complexidade, template de saida e regras devem refletir o que a skill faz. Aplicar a mesma logica para futuros docs portaveis de outras skills.
+7. **Docs portaveis sincronizados com skills.** Quando editar `skills/prd-creator/SKILL.md` ou `prds/PRD_TEMPLATE.md`, verificar se `docs/portable/PRD_PORTABLE_PROMPT.md` precisa da mesma mudanca. Mesmo padrao para `docs/portable/BUG_INVESTIGATION_PORTABLE_PROMPT.md` ↔ `skills/bug-investigation/SKILL.md`. Os portaveis sao **opt-in a partir de v2.55.0** (instalados so se o dev confirmar no setup), mas ficam no repo do framework como source of truth para quem opta.
 
 ## Diretrizes de implementacao
 
