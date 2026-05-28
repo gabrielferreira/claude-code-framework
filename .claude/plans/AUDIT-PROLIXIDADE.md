@@ -78,7 +78,7 @@
 - [x] **F8-D [G]** `SETUP_GUIDE.md` 5 dos 7 cenários de wizard são redundantes → manter Node + Monorepo, remover demais (-150 linhas).
 - [x] **F9-D [M]** `SETUP_GUIDE.md` FAQ inflado (14 entradas) → respostas em 1-2 linhas com link.
 - [x] **F10-D [M]** Notion duplicado em 4 docs → consolidar em `NOTION_INTEGRATION.md`, outros docs referenciam.
-- [ ] **F12-SA [G]** `update-framework/SKILL.md` (746 linhas, slash command) → dividir em SKILL.md curto + `phases/*.md` lazy. **Deferido para PR próprio** — refactor grande, requer design cuidadoso da chained Read.
+- [x] **F12-SA [G]** `update-framework/SKILL.md` (746 linhas, slash command) → dividir em SKILL.md curto + `phases/*.md` lazy. **Deferido para PR próprio** — refactor grande, requer design cuidadoso da chained Read.
 - [x] **F10-SA [M]** `spec-driven` "Padrão do backlog" (40 linhas de tabelas) → mover para `backlog-update`; spec-driven referencia.
 
 ---

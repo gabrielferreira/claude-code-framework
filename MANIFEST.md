@@ -194,6 +194,7 @@ Estes scripts existem apenas no repo do framework. NAO são copiados para projet
 | `skills/update-framework/STRUCTURAL_MERGE_DETAILS.md` | Auxiliar: receita de merge structural extraída do SKILL.md (PF7) |
 | `skills/update-framework/NOTION_UPDATE_DETAILS.md` | Auxiliar: conteúdo condicional de Notion extraído do SKILL.md (PF7) |
 | `skills/update-framework/AUDIT_DETAILS.md` | Auxiliar: auditoria de completude extraída do SKILL.md (PF7) |
+| `skills/update-framework/phases/*.md` | 8 fases lazy-loaded pelo SKILL.md (F12-SA, v2.55.0) — split do SKILL.md original (807 linhas) em orchestrator curto (69) + phases sob demanda |
 
 ### Hooks de automação
 
