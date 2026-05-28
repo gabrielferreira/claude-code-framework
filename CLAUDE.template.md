@@ -14,7 +14,7 @@
 1. **Spec-driven obrigatorio.** Antes de implementar → classificar via `.claude/skills/spec-driven/README.md` § Triagem (5 categorias: Trivial / Pequeno / Médio / Grande / Complexo). **Trivial** (typo, bump, ajuste de string/config) commita direto, sem spec nem backlog. **Pequeno+** segue fluxo com spec light/completa. **Grande/Complexo** começa por design doc/PRD. A categoria determina o nível de cerimônia.
 2. **Skills sao pre-requisito, nao pos-requisito.** Ler a skill correspondente ANTES de comecar a codificar (ver mapeamento na secao "Skills" abaixo). Nao codificar primeiro e validar depois.
 3. **Agents para auditoria, nao para implementacao.** Agents devolvem relatorios. Se encontraram problemas → criar item no backlog ou spec. Nunca aplicar fix direto do report sem passar pelo fluxo spec-driven.
-4. **Nao assumir. Nao esconder confusao.** Se o pedido tem multiplas interpretacoes, apresentar — nao escolher silenciosamente. Se algo nao esta claro, parar e perguntar. Se existe abordagem mais simples, dizer. Pushback e esperado quando justificado.
+4. **Surfacear ambiguidade que muda escopo ou contrato externo.** Decisoes internas reversiveis: escolher e seguir. Decisoes que mudam contrato (API, schema, comportamento publico) ou escopo (o que esta dentro/fora): apresentar opcoes em vez de escolher silenciosamente. Pushback quando justificado.
 5. **verify.sh antes de commit.** Sem excecoes. Se falhar, corrigir antes de commitar.
 6. **STATE.md e memoria entre sessoes.** Ao iniciar sessao → ler `.claude/specs/STATE.md`, especialmente "Em andamento" para saber a fase atual e o que falta. Ao encerrar (ou antes de `/clear`) → atualizar STATE.md com fase atual e proximos passos. **STATE.md e pessoal por dev (gitignored) — cada dev mantem o seu, nunca commitar.** O mesmo vale para `.claude/plans/`: planos da fase Plan (RPI) sao pessoais ao dev que esta implementando, tambem gitignored.
 
@@ -69,17 +69,9 @@ PRDs (se habilitados): `.claude/prds/` (ativos) e `.claude/prds/done/` (concluí
 
 ## ⛔ TDD obrigatório
 
-Esta é uma das regras mais importantes do projeto. Testes são escritos **ANTES** da implementação.
+Testes ANTES da implementação. Ciclo red → green → refactor. Exceções e ciclo detalhado em `.claude/skills/testing/README.md`.
 
-**Ciclo:** red (teste falha) → green (implementação mínima) → refactor
-
-- **Nunca** implementar código e depois criar testes. Testes que falham ANTES da implementação garantem que testam comportamento real, não a implementação que acabou de ser escrita.
-- **Exceções:**
-  - **Pequeno (≤3 arquivos, sem nova abstração, sem mudança de schema, sem regra de negócio nova):** teste de regressão ANTES do fix, mas spec light é suficiente.
-  - **Bug urgente em produção (<30min):** implementar fix + criar teste de regressão imediatamente após. Documentar no commit por que o teste veio depois.
-- **Na prática:** ler critérios de aceitação da spec → escrever testes que validam cada critério → rodar e ver falhar → implementar o mínimo para passar → refatorar se necessário.
-
-{Adaptar: TDD estrito é o default do framework. Se o projeto já define política de testes diferente no CLAUDE.md (ex: "testes obrigatórios sem exigência de ordem"), respeitar. Caso contrário, manter TDD obrigatório.}
+{Adaptar: TDD estrito é o default do framework. Se o projeto define política de testes diferente, respeitar.}
 
 ## Regras absolutas de segurança
 
@@ -163,8 +155,17 @@ Esta é uma das regras mais importantes do projeto. Testes são escritos **ANTES
 
 ### Ordem de precedência
 
-Quando várias skills se aplicam na mesma tarefa:
-1. **spec-driven** (entender o que fazer) → 2. **research** (investigar, se Grande/Complexo) → 3. **discuss** (resolver gray areas, se houver) → 4. **execution-plan** (decompor em waves, se médio+) → 5. **context-fresh** (despachar, se sub-agents) → 6. **skill de domínio** (como fazer) → 7. **testing** (validar) → 8. **definition-of-done** (fechar) → 9. **pr** (abrir PR)
+Quando várias skills se aplicam, esta é a ordem. **Várias são condicionais** — pular se não aplicam (não rodar tudo por hábito):
+
+- **spec-driven** (sempre — entender o que fazer)
+- **research** (só se Grande/Complexo — investigar antes de planejar)
+- **discuss** (só se gray areas / escopo vago)
+- **execution-plan** (só se Médio+ — decompor em waves)
+- **context-fresh** (só se projeto usa sub-agents)
+- **skill de domínio** (sempre — como fazer)
+- **testing** (sempre — validar)
+- **definition-of-done** (sempre — fechar)
+- **pr** (na entrega — abrir PR)
 
 {Adaptar: ordem conforme o fluxo do projeto.}
 

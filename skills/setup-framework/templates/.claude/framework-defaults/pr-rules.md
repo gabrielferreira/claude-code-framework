@@ -1,18 +1,11 @@
 <!-- framework-tag: v2.54.0 framework-file: defaults/pr-rules.md -->
 ## Entrega via Pull Request (obrigatorio)
 
-Sessoes de trabalho NUNCA fazem push direto para `main` (ou branch principal). Toda entrega e via Pull Request.
+**NUNCA push direto para `main` (ou `develop`).** Nem `git push`, nem `--force`, sem exceções. Toda entrega via PR.
 
-### Fluxo
+Fluxo:
+1. Trabalhar em branch própria (`feat/xyz`, `fix/abc`, etc.)
+2. Ao concluir: abrir PR seguindo `docs/GIT_CONVENTIONS.md`
+3. Aguardar review/CI (não fazer merge do próprio PR, salvo permissão explícita do time)
 
-1. Trabalhar na branch da feature/fix (ex: `feat/xyz`, `fix/abc`)
-2. Ao concluir: abrir PR seguindo o formato de `docs/GIT_CONVENTIONS.md`
-3. Aguardar review/CI (nao fazer merge do proprio PR, a menos que o time permita explicitamente)
-
-### Regras absolutas
-
-- **NUNCA `git push` direto para `main`.** Sempre via PR.
-- **NUNCA `git push --force` para `main`.** Sem excecoes.
-- Se o projeto usa branch `develop`, mesma regra: nunca push direto, sempre PR.
-
-> Formato do PR específico do projeto fica fora deste default — adaptar no CLAUDE.md ou via `.github/pull_request_template.md`. Convenções gerais em `docs/GIT_CONVENTIONS.md`.
+> Formato do PR específico do projeto: adaptar no CLAUDE.md ou via `.github/pull_request_template.md`.
