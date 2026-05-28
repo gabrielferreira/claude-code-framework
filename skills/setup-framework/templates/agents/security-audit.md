@@ -7,7 +7,7 @@ model-rationale: Seguranca tem consequencia real de erro — requer correlaciona
 worktree: false
 tools: [Read, Grep, Glob, Bash]
 ---
-<!-- framework-tag: v2.53.0 framework-file: agents/security-audit.md -->
+<!-- framework-tag: v2.54.0 framework-file: agents/security-audit.md -->
 # Agent: Security Audit
 
 > Sub-agente autônomo que varre o repositório em busca de vulnerabilidades de segurança.

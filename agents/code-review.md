@@ -7,7 +7,7 @@ model-rationale: Checklist estruturado com thresholds numericos para duplicacao,
 worktree: false
 tools: [Read, Grep, Glob, Bash]
 ---
-<!-- framework-tag: v2.53.0 framework-file: agents/code-review.md -->
+<!-- framework-tag: v2.54.0 framework-file: agents/code-review.md -->
 # Agent: Code Review
 
 > Sub-agente autônomo que analisa qualidade do código e identifica problemas.
