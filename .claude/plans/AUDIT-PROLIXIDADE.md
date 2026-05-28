@@ -90,9 +90,9 @@
 ### Onda 3 — itens originalmente listados
 
 - [x] **O3-1 [M]** Cortar "Por quê" antes da regra nos 5/6 framework-defaults (`orchestration`, `model-selection`, `output-concision`, `proactive-verification`, `pr-rules`) → ir direto à regra.
-- [ ] **O3-2 [M]** `WORKFLOW_DIAGRAM.md` (398 linhas ASCII art) → converter para listas numeradas; manter só diagrama de visão geral.
+- [x] **O3-2 [M]** `WORKFLOW_DIAGRAM.md` (398 linhas ASCII art) → converter para listas numeradas; manter só diagrama de visão geral.
 - [ ] **O3-3 [G]** Templates `ACCESS_CONTROL`, `ARCHITECTURE`, `SECURITY_AUDIT` pré-preenchidos com stack específica → reduzir ao esqueleto agnóstico; exemplos detalhados em `EXAMPLES/` opt-in.
-- [ ] **O3-4 [P]** Consolidar `SKILLS_MAP.md` (dependências) + `SKILLS_GUIDE.md` (catálogo) com cross-reference clara → eliminar overlap.
+- [x] **O3-4 [P]** Consolidar `SKILLS_MAP.md` (dependências) + `SKILLS_GUIDE.md` (catálogo) com cross-reference clara → eliminar overlap.
 - [x] **O3-5 [P]** Eliminar duplicação `spec-driven` § Pós-implementação vs `definition-of-done` § Validação final → DoD vira fonte única, spec-driven aponta.
 
 ### Onda 3 — adicionais da auditoria
@@ -103,16 +103,16 @@
 - [x] **F17-CT [P]** Regra STATE.md "Ao iniciar sessão → ler" sem critério de "sessão real" → "Antes de implementar qualquer item → ler STATE.md".
 - [x] **F19-FD [P]** `orchestration.md` "Regras de delegação" com justificativas redundantes → cortar.
 - [x] **F20-CT [P]** "Regras absolutas de segurança" mistura genérico + específico, sem mencionar como verificar → adicionar pointer único para agent `security-audit`.
-- [ ] **F2-D [M]** `SPEC_DRIVEN_GUIDE` seções "Por que..." excessivas (cenários, parágrafos justificando regras) → colapsar em 1 frase + link.
+- [x] **F2-D [M]** `SPEC_DRIVEN_GUIDE` seções "Por que..." excessivas (cenários, parágrafos justificando regras) → colapsar em 1 frase + link.
 - [x] **F7-D [P]** `SPEC_DRIVEN_GUIDE` "Impacto no consumo de tokens" (cenário inteiro de venda) → cortar; doc é referência, não pitch.
 - [x] **F11-D [P]** `MIGRATION_GUIDE.md` notas 2.4-2.5 stale → esvaziar; manter só pointer para `migrations/`.
 - [ ] **F12-D [M]** `TROUBLESHOOTING.md` baixo sinal (7 entradas óbvias) → fundir em FAQ do SETUP_GUIDE.
-- [ ] **F15-D [M]** `SKILLS_GUIDE.md` estrutura repetitiva 27x → tabela `Skill | Resumo | Trigger | Output`.
-- [ ] **F19-D [P]** `SPEC_DRIVEN_GUIDE` 15 referências bibliográficas → manter 3 core (Lost in the Middle, Context Rot, Task Interference).
+- [x] **F15-D [M]** `SKILLS_GUIDE.md` estrutura repetitiva 27x → tabela `Skill | Resumo | Trigger | Output`.
+- [x] **F19-D [P]** `SPEC_DRIVEN_GUIDE` 15 referências bibliográficas → manter 3 core (Lost in the Middle, Context Rot, Task Interference).
 - [x] **F20-D [P]** `SPEC_DRIVEN_GUIDE` "Resumo dos componentes" tabela final duplica seções anteriores → cortar ou substituir por TOC.
 - [ ] **F21-D [M]** `VERIFY_HOOK.md` linha 48 JSON inline ilegível (380+ chars) → mover hook para `.claude/hooks/sensitive-warn.sh`.
-- [ ] **F22-D [P]** `SETUP_GUIDE.md` tabelas detectado/perguntado (20 linhas) → colapsar em 2 bullets.
-- [ ] **F24-D [P]** `CONCEPTUAL_MAP.md` tabela "Referência cruzada" duplica SKILLS_MAP → cortar; manter pointer.
+- [x] **F22-D [P]** `SETUP_GUIDE.md` tabelas detectado/perguntado (20 linhas) → colapsar em 2 bullets.
+- [x] **F24-D [P]** `CONCEPTUAL_MAP.md` tabela "Referência cruzada" duplica SKILLS_MAP → cortar; manter pointer.
 - [ ] **F25-D [G]** `PRD_PORTABLE_PROMPT` + `BUG_INVESTIGATION_PORTABLE_PROMPT` ainda dentro de `docs/portable/` → considerar mover para repo separado (já são opt-in pós Onda 2).
 - [x] **F2-SA [P]** `spec-driven` context windows hardcoded (tabela stale) → reformular sem números concretos.
 - [x] **F4-SA [P]** Duplicação `spec-driven` § Pós-implementação vs DoD (já em O3-5).
@@ -121,8 +121,8 @@
 - [ ] **F16-SA [M]** `security-review` Backend + Frontend juntos (arrastam contexto frontend para tasks backend) → split em sub-skills ou setor por gatilho.
 - [ ] **F19-SA [M]** "Quando NÃO usar" inflado em várias skills → eliminar bullets óbvios.
 - [x] **F20-SA [P]** `execution-plan` "Mapa de arquivos" sem dizer como descobrir → adicionar instrução.
-- [ ] **F21-SA [P]** `spec-driven` PR draft com comandos `gh` inline → mover para skill `pr`; spec-driven só referencia.
-- [ ] **F22-SA [P]** `agents/security-audit` output template completo com placeholders (risco de copy-paste literal) → versão enxuta (regras de estrutura).
+- [x] **F21-SA [P]** `spec-driven` PR draft com comandos `gh` inline → mover para skill `pr`; spec-driven só referencia.
+- [x] **F22-SA [P]** `agents/security-audit` output template completo com placeholders (risco de copy-paste literal) → versão enxuta (regras de estrutura).
 - [ ] **F27-SA [M]** `pr/SKILL.md` Passo 0 verboso (50+ linhas de validações) → tabela `Check | Comando | Falha → ação`.
 
 ---

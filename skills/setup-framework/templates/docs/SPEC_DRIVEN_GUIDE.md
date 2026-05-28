@@ -79,15 +79,9 @@ Cada entrada contém os campos mínimos para o modelo decidir se precisa abrir a
 | Owner | Quem é responsável pela spec. Opcional — útil em times onde specs têm responsáveis diferentes. |
 | Resumo | 1-2 frases descrevendo o escopo. Este é o campo mais importante. |
 
-## Por que o resumo é o campo mais importante
+## Como escrever bons resumos
 
-O resumo de 1-2 frases é o que transforma o índice de uma tabela burocrática em uma ferramenta funcional para o modelo. Considere dois cenários:
-
-**Sem resumo:** o modelo recebe a tarefa "implementar retry de webhook". Ele lê o índice, vê `specs/api/webhooks.md`, e abre o arquivo. Mas também vê `specs/api/v2-endpoints.md` e `specs/notifications/push-notifications.md` — sem resumo, não consegue descartar esses arquivos sem abri-los. Resultado: 3 arquivos abertos, 2 desnecessários.
-
-**Com resumo:** o modelo lê "Webhooks: eventos, payload format, retry policy, assinatura HMAC" e imediatamente identifica que essa é a spec certa. Os resumos das outras specs deixam claro que não são relevantes. Resultado: 1 arquivo aberto, 0 desperdício.
-
-A regra para escrever bons resumos: inclua os termos técnicos que um desenvolvedor usaria ao descrever a tarefa. Se alguém diria "retry de webhook", o resumo da spec de webhooks precisa conter "retry". Se alguém diria "permissões de admin", o resumo da spec de RBAC precisa conter "admin" e "permissões".
+O resumo de 1-2 frases é o que permite ao modelo descartar specs irrelevantes **sem abri-las**. Regra: inclua os termos técnicos que um desenvolvedor usaria ao descrever a tarefa (se diria "retry de webhook", o resumo precisa conter "retry").
 
 ## O papel do CLAUDE.md
 
