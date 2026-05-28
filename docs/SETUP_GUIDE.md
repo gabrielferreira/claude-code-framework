@@ -256,40 +256,7 @@ Quando a ferramenta e Notion e o MCP do Notion esta conectado, o framework se in
 
 1. O `/setup-framework` faz `notion-fetch` na URL da database e detecta os templates automaticamente
 2. O usuario mapeia cada complexidade (Pequeno/Medio/Grande/Complexo) para um template do Notion
-3. Uma secao `## Integracao Notion (specs)` e gerada no CLAUDE.md com:
-   - URL e data source ID da database
-   - Tabela de templates por complexidade (com IDs)
-   - Regras de integracao
-4. O `/spec` cria paginas diretamente no Notion usando `notion-create-pages` com o template correto
-5. O `/backlog-update` le e atualiza propriedades no Notion via `notion-update-page`
-6. Para ler uma spec, o Claude usa `notion-fetch` com o URL da pagina
-
-> **Requisito:** o MCP connector do Notion deve estar configurado na organizacao (painel admin do Claude.ai > Conectores).
-
-### Hibrido
-
-- Specs tecnicas (refatoracao, infra, testes) no repo
-- Specs de produto (features, UX, negocio) na ferramenta externa
-
-**Quando usar:**
-- Equipe mista: PMs usam Jira, devs preferem specs no codigo
-- Quer granularidade tecnica local + visao de produto externa
-
-**O que e criado:**
-- Estrutura local completa (TEMPLATE.md, backlog.md, done/)
-- `SPECS_INDEX.md` com secao local E secao de referencias externas
-- Separacao clara por dominio
-
-### Context budget
-
-O `CLAUDE.md` gerado inclui uma tabela de context budget por modelo (Opus/Sonnet/Haiku com variantes de context window). O budget recomendado e ~60-70% do context window para evitar degradacao de qualidade. Os valores mudam entre versoes dos modelos — verificar documentacao do modelo em uso.
-
-### Validacao pre-implementacao
-
-O `CLAUDE.md` gerado inclui a regra de validacao pre-implementacao (item 8): antes de escrever codigo, o modelo deve abrir os arquivos mencionados na spec e confirmar que existem e se comportam como a spec assume. Se algo mudou, parar e reportar.
-
----
-
+3. Uma secao `
 ## Como desfazer
 
 Ao final do setup, o wizard lista todos os arquivos criados e oferece:
@@ -729,78 +696,19 @@ O Claude consulta automaticamente conforme o contexto (configurado no CLAUDE.md)
 
 ## FAQ
 
-### Posso rodar em um projeto sem nenhum codigo ainda?
+- **Posso rodar em projeto sem código?** Sim — wizard pergunta mais, detecta menos. Bootstrap funciona.
+- **Wizard modifica meu código?** Não. Só cria docs/configs (`CLAUDE.md`, specs, skills, `verify.sh`, docs/).
+- **Preciso de todos os skills?** Não. Mínimo: `definition-of-done`, `testing`, `code-quality`. Demais sob demanda — re-rode `/setup-framework` pra complementar.
+- **`verify.sh` funciona de primeira?** Não — é template com muitos checks comentados. Descomentar conforme adapta. O relatório final lista isso.
+- **Posso mudar o modelo de specs depois?** Sim. Editar `SPECS_INDEX.md` e `CLAUDE.md` manualmente; o trabalhoso é migrar specs existentes.
+- **Monorepo?** Wizard detecta, confirma, pede sub-diretórios, cria CLAUDE.md L0 (raiz) + L2 (por sub-projeto). A seção `## Monorepo` no L0 é fonte única consultada por outras skills.
+- **"Skills customizadas sugeridas"?** Skills específicas do projeto (ex: `payments-compliance`). Wizard cria esqueleto; equipe preenche.
+- **Como distribuir pro time?** (a) commitar no repo em `.claude/skills/`, (b) plugin compartilhado (`claude plugin add`), (c) marketplace privado.
+- **Preciso ter o framework clonado pra rodar?** Não — skill com `templates/` embutido. Sem `templates/`, wizard pergunta o path do clone.
+- **Como atualizo depois?** `/update-framework` — detecta diff entre versão instalada e atual, aplica respeitando customizações. Ver "Atualizando o framework" acima.
+- **`/update-framework` precisa ser instalado separado?** Sim — copiar pra `.claude/skills/` ou `~/.claude/skills/`. Detalhes em "Atualizando o framework".
+- **Como configuro Notion?** Detalhes completos em `docs/NOTION_INTEGRATION.md`. Resumo: escolher "Specs externas → Notion" no wizard, fornecer URL da database, wizard detecta templates e gera a seção `## Integracao Notion (specs)` no CLAUDE.md.
 
-Sim. O wizard vai detectar menos coisas automaticamente e fazer mais perguntas. Funciona como bootstrap do framework para um projeto novo.
-
-### O wizard modifica meu codigo existente?
-
-Nao. O wizard cria arquivos de documentacao e configuracao (CLAUDE.md, specs, skills, verify.sh, docs). Nao toca no codigo-fonte do projeto.
-
-### Preciso ter todos os skills?
-
-Nao. O minimo recomendado e: definition-of-done, testing, code-quality. Os demais sao adicionados conforme o projeto precisa. Voce pode rodar `/setup-framework` novamente para complementar.
-
-### O verify.sh vai funcionar de primeira?
-
-Provavelmente nao — ele e gerado como template adaptado ao stack, mas muitos checks ficam comentados. A ideia e descomentar e adaptar progressivamente. O relatorio final lista isso como pendencia.
-
-### Posso mudar o modelo de specs depois?
-
-Sim. O SPECS_INDEX.md e o CLAUDE.md podem ser editados manualmente para trocar de modelo. O mais trabalhoso e migrar specs ja criadas (local para externo ou vice-versa).
-
-### Como funciona em monorepo?
-
-O wizard detecta indicadores de monorepo, confirma com o usuario, e pede que indique quais sub-diretorios sao projetos. Apos confirmacao, cria CLAUDE.md L0 na raiz (convencoes globais) e CLAUDE.md L2 em cada sub-projeto (stack, comandos, testes). O L0 inclui a secao `## Monorepo` preenchida com a tabela de sub-projetos, distribuicao de framework e convencoes de camada — esta secao e a fonte de verdade que outras skills consultam para saber o contexto do monorepo. Tambem detecta sub-projetos que ja tinham framework (ex: repo solo migrado) e oferece promover para L2. Ver exemplos acima.
-
-### O que sao "skills customizadas sugeridas"?
-
-Sao skills que nao existem no framework padrao mas fazem sentido para o projeto (ex: `payments-compliance` para projetos com Stripe). O wizard cria um esqueleto basico que deve ser preenchido pela equipe.
-
-### Como distribuir para o time inteiro?
-
-Tres caminhos:
-
-1. **Commitar no repo do projeto:** copiar a skill para `.claude/skills/setup-framework/` e commitar. Todos que clonarem o repo tem acesso.
-2. **Plugin compartilhado:** empacotar como plugin e distribuir via `claude plugin add <url>`. Ver secao "Opcao C — Via plugin" acima.
-3. **Marketplace privado:** para empresas maiores, configurar um marketplace Git interno.
-
-### Preciso ter o framework clonado para rodar?
-
-**Nao, se instalou a skill com o diretorio `templates/`.** O wizard detecta os templates embutidos automaticamente — zero dependencia externa.
-
-Se copiou apenas o SKILL.md (sem `templates/`), ai sim o wizard pergunta o path do clone. Nesse caso, basta rodar `git clone <url> /tmp/claude-code-framework` antes de executar.
-
-### Como atualizo o framework depois de instalado?
-
-Use o `/update-framework`. Ver secao "Atualizando o framework" acima. Ele detecta o que mudou entre a versao instalada e a versao atual do framework source, e aplica as mudancas respeitando suas customizacoes.
-
-### Preciso instalar a skill de update separadamente?
-
-Sim. O `/setup-framework` instala o framework no projeto, mas o `/update-framework` e uma skill separada que precisa ser copiada para `.claude/skills/` ou `~/.claude/skills/`. Ver instrucoes na secao "Atualizando o framework" acima.
-
-### Como configuro a integracao com Notion?
-
-Durante o `/setup-framework`, ao escolher "Specs externas" e selecionar "Notion":
-
-1. O wizard pede a **URL da database de specs** no Notion (ex: `https://www.notion.so/empresa/1cd1112ab3214e28bed8c09a71806d3f`)
-2. Faz `notion-fetch` para detectar o schema e os templates da database automaticamente
-3. Apresenta os templates encontrados e pede para mapear cada complexidade (Pequeno/Medio/Grande/Complexo) para um template
-4. Gera a secao `## Integracao Notion (specs)` no CLAUDE.md com:
-   - URL e data source ID da database
-   - Tabela de templates por complexidade (com template IDs)
-   - Regras de integracao (como criar, ler e atualizar)
-
-**Requisitos:**
-- MCP connector do Notion configurado na organizacao (painel admin do Claude.ai > Conectores)
-- Database de specs com templates criados (Spec Pequena, Media, Grande, Design Doc, etc.)
-- Propriedades na database alinhadas com o framework (Status, Severidade, Fase, Camadas, etc.)
-
-**Configuracao manual (sem /setup-framework):**
-
-Se preferir configurar manualmente, adicione a secao abaixo no CLAUDE.md do projeto:
-
-```markdown
 ## Integracao Notion (specs)
 
 - **Database URL:** https://www.notion.so/empresa/{database-id}

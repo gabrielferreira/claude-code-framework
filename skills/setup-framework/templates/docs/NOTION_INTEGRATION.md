@@ -55,6 +55,46 @@ Em modo Notion, o `/backlog-update`:
 2. Atualiza propriedades (status, prioridade) conforme comandos
 3. Sincroniza o SPECS_INDEX.md local com o estado do Notion
 
+## Schema da database (propriedades recomendadas)
+
+Não é obrigatório, mas o framework funciona melhor quando as propriedades da database se alinham com as classificações do backlog. Propriedades ausentes são ignoradas; propriedades com nomes diferentes são mapeadas pelo nome mais próximo.
+
+- **Status:** rascunho, aprovada, em andamento, concluida, parcial, descontinuada
+- **Severidade:** Critico, Alto, Medio, Baixo
+- **Fase:** F1, F2, F3, T
+- **Complexidade:** ⚪ Pequeno, 🔵 Médio, 🟣 Grande, ⬛ Complexo
+- **Tipo:** Feature, Bug, Seguranca, Regra de Negocio, Refatoracao, Testes, Docs, Analise, Infra
+- **Camadas:** FE, BE, DB, IA, DOC, INF (multi-select)
+- **Impacto:** Usuario, Seguranca, Negocio, Interno
+- **Estimativa:** opções alinhadas com `.claude/conventions/estimation.md` do projeto (Fibonacci, T-shirt, horas, etc.)
+
+## Seção `## Integracao Notion (specs)` gerada no CLAUDE.md
+
+O `/setup-framework` gera essa seção no `CLAUDE.md` do projeto quando o modo Notion é confirmado. Formato:
+
+```markdown
+## Integracao Notion (specs)
+
+- **Database URL:** https://www.notion.so/empresa/{database-id}
+- **Data source ID:** collection://{collection-id}
+- **Templates por complexidade:**
+  | Complexidade | Template | Template ID | Design Doc |
+  |---|---|---|---|
+  | ⚪ Pequeno | [TEMPLATE] Spec Pequena | {template-id} | — |
+  | 🔵 Médio | [TEMPLATE] Spec Média | {template-id} | — |
+  | 🟣 Grande | [TEMPLATE] Spec Grande/Complexa | {template-id} | {design-doc-template-id} (opcional) |
+  | ⬛ Complexo | [TEMPLATE] Spec Grande/Complexa | {template-id} | {design-doc-template-id} (obrigatório) |
+
+### Regras de integracao
+- `/spec` cria pagina no Notion usando `notion-create-pages` com o template correto
+- `/backlog-update done` atualiza Status no Notion via `notion-update-page`
+- Para ler uma spec: usar `notion-fetch` com o URL da pagina
+- Nunca criar specs locais em `.claude/specs/` — Notion e a fonte de verdade
+- SPECS_INDEX.md serve como indice local com links para o Notion
+```
+
+Para obter os IDs manualmente: faça `notion-fetch` na URL da database — os template IDs aparecem na seção `<templates>` do retorno.
+
 ## Campos adicionais (custom fields)
 
 Databases do Notion frequentemente têm campos além do conjunto padrão do framework. O setup detecta esses campos automaticamente e pergunta como preenchê-los ao criar specs.
