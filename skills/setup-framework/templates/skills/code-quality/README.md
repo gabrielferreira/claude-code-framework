@@ -100,39 +100,6 @@ for f in $(git diff --name-only --cached | grep '\.js$\|\.jsx$\|\.ts$\|\.tsx$');
 done
 ```
 
-**Python:**
-```bash
-python -m py_compile {arquivo.py}
-flake8 --select=E9,F63,F7,F82 {diretório}/
-```
-
-**TypeScript:**
-```bash
-npx tsc --noEmit
-```
-
-**Go:**
-```bash
-go vet ./...
-```
-
-**Rust:**
-```bash
-cargo check
-cargo clippy -- -D warnings
-```
-
-**Dart:**
-```bash
-dart analyze --fatal-infos
-dart format --set-exit-if-changed .
-```
-
-**C# (.NET):**
-```bash
-dotnet build --no-restore 2>&1 | grep "error CS"
-```
-
 Se qualquer arquivo falhar, **NÃO commitar**.
 
 ### Build de produção
