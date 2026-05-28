@@ -201,6 +201,8 @@ Estes scripts existem apenas no repo do framework. NAO são copiados para projet
 | Arquivo no projeto | Source no framework | Estratégia | Tier |
 |---|---|---|---|
 | `.claude/hooks/pre-commit-verify.sh` | `skills/setup-framework/templates/.claude/hooks/pre-commit-verify.sh` | overwrite | full |
+| `.claude/hooks/sensitive-warn.sh` | `skills/setup-framework/templates/.claude/hooks/sensitive-warn.sh` | overwrite | full (v2.55.0+) |
+| `.claude/hooks/pr-dod-reminder.sh` | `skills/setup-framework/templates/.claude/hooks/pr-dod-reminder.sh` | overwrite | full (v2.55.0+) |
 
 `.claude/settings.json` não está nesta tabela — é gerado dinamicamente pelo setup/update, não copiado de template estático.
 

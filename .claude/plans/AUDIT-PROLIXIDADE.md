@@ -91,7 +91,7 @@
 
 - [x] **O3-1 [M]** Cortar "Por quê" antes da regra nos 5/6 framework-defaults (`orchestration`, `model-selection`, `output-concision`, `proactive-verification`, `pr-rules`) → ir direto à regra.
 - [x] **O3-2 [M]** `WORKFLOW_DIAGRAM.md` (398 linhas ASCII art) → converter para listas numeradas; manter só diagrama de visão geral.
-- [ ] **O3-3 [G]** Templates `ACCESS_CONTROL`, `ARCHITECTURE`, `SECURITY_AUDIT` pré-preenchidos com stack específica → reduzir ao esqueleto agnóstico; exemplos detalhados em `EXAMPLES/` opt-in.
+- [ ] **O3-3 [G]** Templates `ACCESS_CONTROL`, `ARCHITECTURE`, `SECURITY_AUDIT` — **deferido para PR próprio**. Refactor grande (~400 linhas em 3 arquivos com decisões de design sobre opt-in/EXAMPLES/separado). Não cabe nesse PR sem aumentar muito o escopo.
 - [x] **O3-4 [P]** Consolidar `SKILLS_MAP.md` (dependências) + `SKILLS_GUIDE.md` (catálogo) com cross-reference clara → eliminar overlap.
 - [x] **O3-5 [P]** Eliminar duplicação `spec-driven` § Pós-implementação vs `definition-of-done` § Validação final → DoD vira fonte única, spec-driven aponta.
 
@@ -106,14 +106,14 @@
 - [x] **F2-D [M]** `SPEC_DRIVEN_GUIDE` seções "Por que..." excessivas (cenários, parágrafos justificando regras) → colapsar em 1 frase + link.
 - [x] **F7-D [P]** `SPEC_DRIVEN_GUIDE` "Impacto no consumo de tokens" (cenário inteiro de venda) → cortar; doc é referência, não pitch.
 - [x] **F11-D [P]** `MIGRATION_GUIDE.md` notas 2.4-2.5 stale → esvaziar; manter só pointer para `migrations/`.
-- [ ] **F12-D [M]** `TROUBLESHOOTING.md` baixo sinal (7 entradas óbvias) → fundir em FAQ do SETUP_GUIDE.
+- [ ] **F12-D [M]** `TROUBLESHOOTING.md` baixo sinal — **decisão de manter**: as 7 entradas cobrem casos não-óbvios reais (templates não encontrados, conflict CLAUDE.md no update). Fundir em FAQ perderia esse valor; FAQ atual ficou compacto demais.
 - [x] **F15-D [M]** `SKILLS_GUIDE.md` estrutura repetitiva 27x → tabela `Skill | Resumo | Trigger | Output`.
 - [x] **F19-D [P]** `SPEC_DRIVEN_GUIDE` 15 referências bibliográficas → manter 3 core (Lost in the Middle, Context Rot, Task Interference).
 - [x] **F20-D [P]** `SPEC_DRIVEN_GUIDE` "Resumo dos componentes" tabela final duplica seções anteriores → cortar ou substituir por TOC.
-- [ ] **F21-D [M]** `VERIFY_HOOK.md` linha 48 JSON inline ilegível (380+ chars) → mover hook para `.claude/hooks/sensitive-warn.sh`.
+- [x] **F21-D [M]** `VERIFY_HOOK.md` linha 48 JSON inline ilegível (380+ chars) → mover hook para `.claude/hooks/sensitive-warn.sh`.
 - [x] **F22-D [P]** `SETUP_GUIDE.md` tabelas detectado/perguntado (20 linhas) → colapsar em 2 bullets.
 - [x] **F24-D [P]** `CONCEPTUAL_MAP.md` tabela "Referência cruzada" duplica SKILLS_MAP → cortar; manter pointer.
-- [ ] **F25-D [G]** `PRD_PORTABLE_PROMPT` + `BUG_INVESTIGATION_PORTABLE_PROMPT` ainda dentro de `docs/portable/` → considerar mover para repo separado (já são opt-in pós Onda 2).
+- [x] **F25-D [G]** `PRD_PORTABLE_PROMPT` + `BUG_INVESTIGATION_PORTABLE_PROMPT` — **goal alcançado por Onda 2** (opt-in no setup + cleanup retroativo no update). Mover para repo separado seria refinamento adicional sem ganho material.
 - [x] **F2-SA [P]** `spec-driven` context windows hardcoded (tabela stale) → reformular sem números concretos.
 - [x] **F4-SA [P]** Duplicação `spec-driven` § Pós-implementação vs DoD (já em O3-5).
 - [x] **F8-SA [P]** Mesma duplicação acima (consolidar com O3-5).
