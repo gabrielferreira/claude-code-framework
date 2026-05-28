@@ -173,18 +173,18 @@ O fluxo completo para itens Grande/Complexo com artefatos que persistem entre se
 2. Claude lê spec-driven → classifica como Grande/Complexo
 3. Fase research: skill research → salva .claude/specs/{id}-research.md
 4. Fase plan: skill execution-plan → salva .claude/specs/{id}-plan.md
-5. PR draft aberto com o execution plan como primeiro commit (historico do plano no PR)
+5. PR draft aberto (via skill `pr` com flag --draft) com o execution plan como primeiro commit — historico do plano no PR
 6. STATE.md atualizado: fase plan → exit criteria satisfeito
    ── pausa natural: artefatos existem como arquivos ──
    O usuário pode:
    a) Revisar o PR draft e continuar na mesma sessão
    b) Fechar, revisar o PR draft depois, abrir sessão nova
    c) Pedir para outro agente validar o plano
-6. Fase execute: sessão nova ou /clear
+7. Fase execute: sessão nova ou /clear
    → carrega {id}-plan.md + spec + {id}-research.md + STATE.md
    → implementa seguindo waves do plan
-7. Fase verify: definition-of-done compara implementação contra o plan
-8. Fase done: spec → done/ (ou status concluída no Notion)
+8. Fase verify: definition-of-done compara implementação contra o plan
+9. Fase done: spec → done/ (ou status concluída no Notion)
    → deleta {id}-research.md e {id}-plan.md (já verificados)
 ```
 

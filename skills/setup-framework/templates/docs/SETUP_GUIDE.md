@@ -573,7 +573,7 @@ cp -r /caminho/do/claude-code-framework/skills/update-framework ~/.claude/skills
 2. **Compara com framework source** — usa `git diff` entre a tag instalada e a tag atual
 3. **Classifica cada mudanca** pelo [`MANIFEST.md`](../MANIFEST.md):
    - **overwrite** → substitui direto (plugin.json, migrations)
-   - **structural** → preserva customizacoes, adiciona secoes novas (agents, skills, docs, templates de spec)
+   - **structural** → compara H2/H3 entre source e projeto; adiciona secoes novas; remove secoes marcadas como obsoletas; **nunca modifica texto dentro de secoes existentes**. Mudancas intra-secao viram content patches no `migrations/v{X}-to-v{Y}.md` (aprovacao por patch no update). Aplica a agents, skills, docs, templates de spec.
    - **manual** → mostra diff, pede confirmacao (CLAUDE.md, scripts)
    - **skip** → nunca toca (specs, backlog, STATE)
 4. **Aplica com backup** — salva versao anterior em `.claude/.update-backup/{tag}/`
@@ -635,7 +635,7 @@ Alguem identificou um bug, oportunidade ou feedback.
 Antes de escrever qualquer codigo:
 
 1. **Ler a spec** — se no Notion, o Claude usa `notion-fetch` automaticamente
-2. **Rodar o spec-validator** (agent) — compara a spec com o codigo atual e identifica divergencias
+2. **Rodar o spec-validator** (agent) — compara a spec com o codigo atual e identifica divergencias. Invocacao: peca ao Claude `rode o agent spec-validator em {SPEC-ID}` (ex: `rode o agent spec-validator em FEAT-42`).
 3. **Ler a secao "Nao fazer"** — evita scope creep
 4. **Verificar dependencias** — specs que devem ser concluidas antes
 

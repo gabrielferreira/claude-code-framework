@@ -57,7 +57,7 @@ O `/update-framework` trata cada arquivo conforme sua estrategia no MANIFEST:
 | Estratégia | O que acontece | Seus arquivos |
 |---|---|---|
 | **overwrite** | Substituido direto. Sem customizacao. | Plugin, migrations |
-| **structural** | Secoes novas adicionadas, removidas se obsoletas. Conteudo customizado preservado. Content patches intra-secao surfaced via migration. | Agents, skills, docs, templates de spec |
+| **structural** | Compara secoes H2/H3; adiciona novas; remove obsoletas; nao modifica texto dentro de secoes existentes. Mudancas intra-secao sao listadas no `migrations/v{X}-to-v{Y}.md` como content patches — `/update-framework` mostra cada patch ao dev e aplica com aprovacao explicita. | Agents, skills, docs, templates de spec |
 | **manual** | Mostra diff completo. Voce decide o que aplicar. | CLAUDE.md, PROJECT_CONTEXT.md, scripts |
 | **skip** | Nunca tocado. 100% seu. | Specs, backlog, STATE.md |
 
