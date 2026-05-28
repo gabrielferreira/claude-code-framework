@@ -16,7 +16,7 @@
 3. **Agents para auditoria, nao para implementacao.** Agents devolvem relatorios. Se encontraram problemas → criar item no backlog ou spec. Nunca aplicar fix direto do report sem passar pelo fluxo spec-driven.
 4. **Surfacear ambiguidade que muda escopo ou contrato externo.** Decisoes internas reversiveis: escolher e seguir. Decisoes que mudam contrato (API, schema, comportamento publico) ou escopo (o que esta dentro/fora): apresentar opcoes em vez de escolher silenciosamente. Pushback quando justificado.
 5. **verify.sh antes de commit.** Sem excecoes. Se falhar, corrigir antes de commitar.
-6. **STATE.md e memoria entre sessoes.** Ao iniciar sessao → ler `.claude/specs/STATE.md`, especialmente "Em andamento" para saber a fase atual e o que falta. Ao encerrar (ou antes de `/clear`) → atualizar STATE.md com fase atual e proximos passos. **STATE.md e pessoal por dev (gitignored) — cada dev mantem o seu, nunca commitar.** O mesmo vale para `.claude/plans/`: planos da fase Plan (RPI) sao pessoais ao dev que esta implementando, tambem gitignored.
+6. **STATE.md e memoria entre sessoes.** **Antes de implementar qualquer item** → ler `.claude/specs/STATE.md` § "Em andamento". Ao concluir/pausar/`/clear` → atualizar STATE.md com fase atual e proximos passos. **STATE.md e `.claude/plans/` sao pessoais por dev (gitignored) — nunca commitar.**
 
 ## Mindset por domínio
 
@@ -69,6 +69,8 @@ Testes ANTES da implementação. Ciclo red → green → refactor. Exceções e 
 5. **Controle de acesso é server-side.** Frontend exibe, backend decide.
 {Adaptar: regras especificas do dominio.}
 
+> **Verificação:** rodar agent `security-audit` antes de PR em endpoints de auth, payments, middleware, e quaisquer mudanças que tocam input do usuário.
+
 ## Regras de código
 
 - **Mínimo que resolve.** Sem features além do pedido; sem abstrações em código de uso único; sem flexibilidade que ninguém pediu.
@@ -86,9 +88,8 @@ Testes ANTES da implementação. Ciclo red → green → refactor. Exceções e 
 
 ## Skills — ler ANTES de codificar
 
-> A tabela abaixo é **auto-gerada** pelo `scripts/gen-registry.sh` a partir do frontmatter de cada `.claude/skills/*/SKILL.md` (ou `README.md`). NÃO editar entre os marcadores `<!-- skills-table:start -->` e `<!-- skills-table:end -->` — qualquer edição é sobrescrita na próxima execução do setup/update.
->
-> Para sobrescrever a obrigatoriedade ou o trigger de uma skill (sem editar o frontmatter da skill), adicionar uma seção `## Skills — overrides do projeto` com tabela `Skill | Obrigatório? | Trigger custom`. O gerador respeita os overrides.
+<!-- Tabela auto-gerada por scripts/gen-registry.sh. NÃO editar entre os marcadores skills-table:start/end. Para overrides, ver seção "Skills — overrides do projeto". -->
+> Para sobrescrever a obrigatoriedade ou o trigger de uma skill, adicionar seção `## Skills — overrides do projeto` com tabela `Skill | Obrigatório? | Trigger custom`.
 
 <!-- skills-table:start -->
 | # | Trigger | Skill | Obrigatório? |
@@ -143,9 +144,7 @@ Quando várias skills se aplicam, esta é a ordem. **Várias são condicionais**
 
 ## Agents — executar sob demanda
 
-> A tabela abaixo é **auto-gerada** pelo `scripts/gen-registry.sh` a partir do frontmatter de cada `.claude/agents/*.md`. NÃO editar entre os marcadores `<!-- agents-table:start -->` e `<!-- agents-table:end -->`.
->
-> Para sobrescrever obrigatoriedade ou trigger, adicionar `## Agents — overrides do projeto` com tabela análoga.
+<!-- Tabela auto-gerada por scripts/gen-registry.sh. NÃO editar entre os marcadores agents-table:start/end. Para overrides, ver seção "Agents — overrides do projeto". -->
 
 <!-- agents-table:start -->
 | # | Agent | Quando invocar | Obrigatório? |

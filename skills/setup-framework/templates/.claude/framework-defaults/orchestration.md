@@ -37,8 +37,8 @@ Excecoes:
 
 ### Regras de delegação
 
-- **Nunca delegar decisão.** Sub-agents executam e reportam ambiguidades — quem decide é a sessão principal. Ambiguidade surfaceada > ambiguidade resolvida silenciosamente.
-- **Nunca delegar integração.** A sessão principal garante que as partes se encaixam.
-- **Briefing completo.** Ao delegar: arquivos exatos, linhas, o que mudar, o que NÃO mudar. Sub-agent sem contexto suficiente vai assumir — e assumptions erradas custam retrabalho.
-- **Plano escrito ANTES de sub-agents.** Plano mental não conta — usar execution-plan skill para itens médios+.
+- **Nunca delegar decisão.** Sub-agents reportam ambiguidades; sessão principal decide.
+- **Nunca delegar integração.** Sessão principal garante que as partes se encaixam.
+- **Briefing completo:** arquivos exatos, linhas, o que mudar, o que NÃO mudar.
+- **Plano escrito ANTES de sub-agents** (`execution-plan` skill — médio+).
 - **Backlog e specs:** só a sessão principal usa `/backlog-update` e `/spec`.
