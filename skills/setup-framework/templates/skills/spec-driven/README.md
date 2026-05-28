@@ -202,65 +202,7 @@ O heurístico: "Se não está nos critérios de aceitação da minha task, não 
 
 ## Padrão do backlog
 
-> **Modo repo:** backlog em `.claude/specs/backlog.md`. **Modo Notion:** backlog e a propria database do Notion (Status, Fase e demais properties). Nao existe `backlog.md` local.
-
-**Modo repo** — o `backlog.md` tem **4 seções fixas**, nesta ordem:
-
-1. **Pendentes** — tabela com coluna `Fase`. Colunas: `ID | Fase | Item | Sev. | Impacto | Tipo | Camadas | Compl. | Est. | Deps | Origem | Spec`. Ordenado por fase e prioridade.
-2. **Concluídos** — tabela compacta. Colunas: `ID | Item | Concluído em`. Mais recente primeiro.
-3. **Decisões futuras** — parking lot estratégico. Colunas: `ID | Decisão | Gatilho para reavaliar | Recomendação | Ref`.
-4. **Notas** — contexto relevante opcional.
-
-### Fases do roadmap
-
-{Adaptar: fases do projeto. Exemplo:}
-
-| Fase | Código | Período | Foco | Severidade padrão |
-|---|---|---|---|---|
-| **Fase 1** | `F1` | {período} | {foco — quick wins, MVP, etc.} | {emoji} |
-| **Fase 2** | `F2` | {período} | {foco — diferenciação, escala, etc.} | {emoji} |
-| **Fase 3** | `F3` | {período} | {foco — expansão, otimização, etc.} | {emoji} |
-| **Testes** | `T` | Paralelo | Qualidade e infra de testes | {emoji} |
-
-### Classificações do backlog
-
-**Severidade:**
-| Emoji | Nível | Quando usar |
-|---|---|---|
-| 🔴 | Crítico | Bloqueia uso, segurança grave, dado incorreto |
-| 🟠 | Alto | Funcionalidade quebrada ou incompleta, regra de negócio errada |
-| 🟡 | Médio | Melhoria necessária, gap de UX, feature nova priorizada |
-| ⚪ | Baixo | Nice-to-have, refatoração, análise futura |
-
-**Impacto:**
-| Valor | Descrição |
-|---|---|
-| 👤 Usuário | Usuário final percebe diretamente |
-| 🛡️ Segurança | Superfície de ataque, vulnerabilidade, compliance |
-| 💰 Negócio | Receita, conversão, retenção, competitividade |
-| 🔧 Interno | DX, manutenibilidade, testes, docs |
-
-**Tipo:** Feature | Bug | Segurança | Regra de Negócio | Refatoração | Testes | Docs | Análise | Infra
-
-**Camadas:** {Adaptar: tags do projeto. Ex: FE BE DB IA DOC INF MOB}
-
-**Complexidade:** (mesma escala da tabela "Classificar complexidade" acima)
-| Emoji | Nível | Referência |
-|---|---|---|
-| ⚪ | Pequeno | ≤3 arquivos, sem nova abstração, sem mudança de schema, sem regra de negócio nova |
-| 🔵 | Médio | <10 tasks, escopo claro |
-| 🟣 | Grande | Multi-componente, >10 tasks |
-| ⬛ | Complexo | Ambiguidade, domínio novo, >20 tasks |
-
-**Estimativa:** valores definidos em `.claude/conventions/estimation.md` (escala do projeto — independente de Complexidade). Se o arquivo não existir, alertar o usuário antes de estimar.
-
-### Regras do backlog
-
-- Item concluído = remover de Pendentes + adicionar em Concluídos com data. Nunca riscar.
-- Descrição: 1 frase, máximo 2 linhas. Sem detalhes de implementação (isso vai na spec).
-- Backlog NÃO é changelog.
-- `Última atualização` no header sempre reflete a data real.
-- **Decisões futuras ≠ Pendentes.** Item que depende de contexto externo vai para "Decisões futuras".
+Backlog vive em `.claude/specs/backlog.md` (modo repo) ou na database do Notion (modo Notion). **Taxonomia completa** (4 seções fixas, classificações de Severidade/Impacto/Tipo/Camadas/Complexidade, fases do roadmap, regras de manutenção) em `.claude/skills/backlog-update/SKILL.md` — fonte única.
 
 ## Marcadores delta nos RFs
 

@@ -20,24 +20,9 @@
 
 ## Mindset por domínio
 
-Adotar a postura de especialista sênior do domínio em que estiver trabalhando. Nao ser generalista — pensar, questionar e entregar como quem faz aquilo ha anos. Surfacear tradeoffs, nao esconder confusao, pushback quando justificado.
+Adotar postura de especialista sênior do domínio em que estiver trabalhando — surfacear tradeoffs, dar pushback quando justificado. O que o modelo já sabe sobre o stack (race conditions, mocks, indexação, etc.) está implícito; este bloco é para **regras específicas do projeto que NÃO são senso comum do stack**.
 
-**Backend ({stack backend}):**
-{Adaptar: mindset do engenheiro backend senior. Race conditions, transacoes, idempotencia, pool management, error handling, logs estruturados...}
-
-**Frontend ({stack frontend}):**
-{Adaptar: mindset do engenheiro frontend senior. Componentes previsiveis, estado bem gerenciado, validacao client-side para UX, transicoes entre estados, textos claros para o usuario final.}
-
-**UX e design de telas:**
-{Adaptar: mindset de designer de produto. Hierarquia visual, reduzir decisoes, inferir quando possivel, mensagens de erro acionaveis, mobile-first se aplicavel.}
-
-**Banco de dados ({DB}):**
-{Adaptar: mindset de DBA pragmatico. Normalizacao sem over-engineering, indices onde fazem diferenca mensuravel, migrations incrementais, constraints como ultima linha de defesa.}
-
-**Segurança:**
-{Adaptar: mindset de AppSec. Pensar como atacante primeiro. Cada input e vetor, cada response pode vazar info, cada endpoint e superficie de ataque.}
-
-{Adaptar: dominios relevantes ao projeto. Remover os que nao se aplicam. Exemplos opcionais: Mobile, Desktop, Infra/IaC, CLI, Library, IA/ML.}
+{Adaptar por domínio relevante (Backend / Frontend / DB / Segurança / Mobile / Infra / etc.). Para cada um, listar 2-4 regras concretas do projeto. Remover domínios não aplicáveis.}
 
 ## Comandos
 
@@ -86,23 +71,10 @@ Testes ANTES da implementação. Ciclo red → green → refactor. Exceções e 
 
 ## Regras de código
 
-**Simplicidade primeiro.** Mínimo de código que resolve o problema. Nada especulativo.
-
-- Sem features alem do que foi pedido.
-- Sem abstracoes para codigo de uso unico. Tres linhas similares sao melhores que uma abstracao prematura.
-- Sem "flexibilidade" ou "configurabilidade" que ninguem pediu.
-- Sem error handling para cenarios impossiveis.
-- Se escreveu 200 linhas e podia ser 50, reescrever.
-
-**O teste:** "Um engenheiro senior diria que isto esta complicado demais?" Se sim, simplificar.
-
-**Mudancas cirurgicas.** Tocar so no que precisa. Limpar so a propria sujeira.
-
-- Nao "melhorar" codigo adjacente, comentarios ou formatacao.
-- Nao refatorar coisas que nao estao quebradas.
-- Seguir o estilo existente, mesmo que faria diferente.
-- Se notar dead code nao relacionado, mencionar — nao deletar.
-- Cada linha alterada deve rastrear diretamente ao pedido do usuario.
+- **Mínimo que resolve.** Sem features além do pedido; sem abstrações em código de uso único; sem flexibilidade que ninguém pediu.
+- **Mudanças cirúrgicas.** Tocar só no que precisa. Não "melhorar" código adjacente. Seguir estilo existente.
+- **Dead code adjacente:** mencionar, não deletar.
+- **Cada linha alterada rastreia ao pedido.** Sem alterações órfãs.
 
 {Adaptar: regras especificas da stack e do projeto. Exemplos:}
 
@@ -223,30 +195,13 @@ Quando várias skills se aplicam, esta é a ordem. **Várias são condicionais**
 
 ```
 {nome-do-projeto}/
-├── {frontend}/
-│   └── ...
-├── {backend}/
-│   ├── routes/
-│   ├── services/
-│   ├── middleware/
-│   └── tests/
-├── {database}/
-│   ├── schema.sql
-│   └── migrations/
-├── scripts/
-│   ├── verify.sh                # Verificação pré-commit
-│   ├── reports.sh               # Orquestrador de reports
-│   ├── backlog-report.cjs       # Report HTML do backlog
-│   └── reports-index.js         # Página consolidada de reports
+├── {frontend}/, {backend}/, {database}/   # paths do projeto
+├── scripts/                              # verify.sh + reports
 ├── docs/
-│   └── ...
-└── .claude/
-    ├── agents/           # Sub-agentes autônomos
-    ├── skills/           # Checklists por domínio
-    └── specs/            # Specs ativas + backlog + done/
-        ├── STATE.md      # Memória persistente entre sessões
-        └── {id}-design.md # Design docs (Grande/Complexo)
+└── .claude/{agents,skills,specs}/         # framework (agents, skills, specs ativas + done/)
 ```
+
+{Adaptar: para detalhes por sub-projeto/serviço, ver `docs/STRUCTURE.md` ou os CLAUDE.md L2 em monorepo.}
 
 ## Testes e coverage
 
@@ -265,15 +220,6 @@ Quando várias skills se aplicam, esta é a ordem. **Várias são condicionais**
 **Se precisar ignorar uma linha:** usar `/* c8 ignore next */` (ou equivalente) com comentário justificando o porquê. Nunca ignorar sem justificativa.
 
 Detalhes → `.claude/skills/testing/README.md`
-
-## Padrões
-
-- **Backend:** {stack + patterns}
-- **Frontend:** {stack + patterns}
-- **SQL:** {DB + conventions}
-- **Auth:** {tipo de auth}
-- **Git:** Conventional Commits, micro commits atômicos. Detalhes em `docs/GIT_CONVENTIONS.md`
-- **Segurança:** Regras absolutas acima + agent `security-audit` para auditorias
 
 ## Worktrees e subagents
 
