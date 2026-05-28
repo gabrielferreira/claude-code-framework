@@ -103,7 +103,7 @@ Verificar causas comuns de falha por ambiente:
 
 Categorizar o erro em um dos padrões para direcionar a resolução:
 
-| Padrão | Sinais | Resolução típica |
+| Padrão | Sinais | Próximo passo recomendado (para o dev/orquestrador) |
 |--------|--------|-------------------|
 | **Regressão** | Funcionava antes, commit recente quebrou | Reverter ou corrigir o commit causador |
 | **Código novo incompleto** | Feature em progresso, falta implementação | Completar a implementação (verificar spec) |
@@ -119,7 +119,7 @@ Ao rankear hipóteses, aplicar estes critérios em ordem de peso:
 
 1. **Evidência direta:** hipótese suportada por linha de código, log ou commit específico > hipótese por inferência
 2. **Proximidade com o erro:** causa no arquivo/função do stack trace > causa em dependência indireta
-3. **Frequência em padrões comuns de falha** (heurística geral, não dado real): causa frequente (ex: env var ausente) > causa rara (ex: race condition)
+3. **Casamento com padrão conhecido:** se o tipo de erro casa com algum padrão da tabela em "Padrão de falha", priorizar essa hipótese
 
 Nível de confiança de cada hipótese:
 - **Alta:** evidência direta + proximidade com o erro

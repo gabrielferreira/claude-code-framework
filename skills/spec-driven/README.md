@@ -269,7 +269,7 @@ Se a spec tem RFs com marcadores `[ADDED]`/`[MODIFIED]`/`[REMOVED]`, seguir esta
 - `[MODIFIED]` → **localizar o codigo existente primeiro** (Read o arquivo referenciado na spec). Entender o que existe antes de alterar. Nunca reescrever sem ler.
 - `[REMOVED]` → **listar impactos antes de deletar** (Grep por usos do que sera removido). Remover so apos confirmar que nada depende.
 - `[ADDED]` → implementar normalmente (criar novo)
-- Sem marcador → inferir do contexto (comportamento atual, backward compatible)
+- Sem marcador → tratar como `[ADDED]` (criar novo), **exceto** se a spec menciona arquivo/função existente — nesse caso, tratar como `[MODIFIED]`
 
 Specs sem marcadores continuam funcionando — os marcadores sao aditivos.
 

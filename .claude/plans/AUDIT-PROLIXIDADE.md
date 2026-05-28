@@ -42,27 +42,27 @@
 
 ### Onda 1.5 — CLAUDE.template + framework-defaults
 
-- [ ] **F3-CT [P]** Regra 4 "Não assumir" conflita com Auto Mode → reformular: "surfacear ambiguidades que mudam escopo ou contrato externo; decisões internas reversíveis: escolher e seguir."
-- [ ] **F4-CT [M]** TDD duplicado entre CLAUDE.md regra e skill `testing` → enxugar regra do CLAUDE.md para 1 linha pointing à skill.
-- [ ] **F7-CT [P]** Ordem de precedência sugere rodar 9 skills sempre → adicionar condicionais inline (research só se Grande, discuss só se gray area, etc.).
-- [ ] **F8-FD [P]** `orchestration.md` 3 exemplos para mesma ideia "testes antes" → cortar para 1.
-- [ ] **F9-FD [P]** `orchestration.md` "plano mental não conta" repetido 2x → manter 1 ocorrência.
-- [ ] **F11-FD [M]** `proactive-verification.md` (4 linhas) "validar antes" sem como → ou fechar gap com instruções, ou remover (já implícito em spec-driven).
-- [ ] **F13-FD [P]** `pr-rules.md` regra "NUNCA push direto" repetida 2x → manter 1.
+- [x] **F3-CT [P]** Regra 4 "Não assumir" conflita com Auto Mode → reformular: "surfacear ambiguidades que mudam escopo ou contrato externo; decisões internas reversíveis: escolher e seguir."
+- [x] **F4-CT [M]** TDD duplicado entre CLAUDE.md regra e skill `testing` → enxugar regra do CLAUDE.md para 1 linha pointing à skill.
+- [x] **F7-CT [P]** Ordem de precedência sugere rodar 9 skills sempre → adicionar condicionais inline (research só se Grande, discuss só se gray area, etc.).
+- [x] **F8-FD [P]** `orchestration.md` 3 exemplos para mesma ideia "testes antes" → cortar para 1.
+- [x] **F9-FD [P]** `orchestration.md` "plano mental não conta" repetido 2x → manter 1 ocorrência.
+- [x] **F11-FD [M]** `proactive-verification.md` (4 linhas) "validar antes" sem como → ou fechar gap com instruções, ou remover (já implícito em spec-driven).
+- [x] **F13-FD [P]** `pr-rules.md` regra "NUNCA push direto" repetida 2x → manter 1.
 
 ### Onda 1.5 — Docs distribuídos
 
-- [ ] **F6-D [P]** `SETUP_GUIDE.md` "Rodar o spec-validator" sem dizer como → adicionar exemplo de invocação ("peça ao Claude `rode o agent spec-validator em FEAT-42`").
-- [ ] **F17-D [M]** `SETUP_GUIDE.md` strategy `structural` mal explicada → reescrever: "Compara H2/H3, adiciona/remove seções, nunca modifica texto dentro de seções (intra-seção vira content patch no migration)."
-- [ ] **F18-D [P]** `SPEC_DRIVEN_GUIDE.md` lifecycle persistido com etapas duplicadas e PR draft sem dono → numerar corretamente, explicitar quem cria draft.
-- [ ] **F23-D [P]** `MIGRATION_GUIDE.md` "content patches intra-secao surfaced via migration" vago → reformular concreto.
+- [x] **F6-D [P]** `SETUP_GUIDE.md` "Rodar o spec-validator" sem dizer como → adicionar exemplo de invocação ("peça ao Claude `rode o agent spec-validator em FEAT-42`").
+- [x] **F17-D [M]** `SETUP_GUIDE.md` strategy `structural` mal explicada → reescrever: "Compara H2/H3, adiciona/remove seções, nunca modifica texto dentro de seções (intra-seção vira content patch no migration)."
+- [x] **F18-D [P]** `SPEC_DRIVEN_GUIDE.md` lifecycle persistido com etapas duplicadas e PR draft sem dono → numerar corretamente, explicitar quem cria draft.
+- [x] **F23-D [P]** `MIGRATION_GUIDE.md` "content patches intra-secao surfaced via migration" vago → reformular concreto.
 
 ### Onda 1.5 — Skills + agents
 
-- [ ] **F7-SA [P]** `spec-driven` "Safety valve: tasks inline >5 steps" sem definir "tasks inline" → reformular com critério verificável.
-- [ ] **F26-SA [P]** `spec-driven` "sem marcador delta → inferir do contexto" sem critério → "tratar como `[ADDED]` exceto se a spec menciona arquivo existente."
-- [ ] **F28-SA [P]** `agents/debugger.md` "Resolução típica" sugere ação que agent (read-only) não executa → renomear para "Indicação para dev/orquestrador" ou "Próximo passo recomendado".
-- [ ] **F30-SA [P]** `agents/debugger.md` critério contraditório ("heurística geral, não dado real") → eliminar ou substituir.
+- [x] **F7-SA [P]** `spec-driven` "Safety valve: tasks inline >5 steps" sem definir "tasks inline" → reformular com critério verificável.
+- [x] **F26-SA [P]** `spec-driven` "sem marcador delta → inferir do contexto" sem critério → "tratar como `[ADDED]` exceto se a spec menciona arquivo existente."
+- [x] **F28-SA [P]** `agents/debugger.md` "Resolução típica" sugere ação que agent (read-only) não executa → renomear para "Indicação para dev/orquestrador" ou "Próximo passo recomendado".
+- [x] **F30-SA [P]** `agents/debugger.md` critério contraditório ("heurística geral, não dado real") → eliminar ou substituir.
 
 ---
 
