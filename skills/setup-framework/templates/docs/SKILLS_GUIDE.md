@@ -17,7 +17,8 @@
 | `definition-of-done` | Vai finalizar entrega | Spec fechada, STATE resetado, verify.sh limpo |
 | `docs-sync` | Vai commitar | Docs atualizados refletindo o codigo |
 | `backlog-update` (`/backlog-update`) | Vai atualizar backlog | Item adicionado/movido/concluido |
-| `security-review` | Vai criar/modificar rota, endpoint ou service | Checklist OWASP aplicado |
+| `security-review-backend` | Vai criar/modificar rota, endpoint ou service | Checklist OWASP backend aplicado |
+| `security-review-frontend` | Vai criar/modificar componente, view ou fetch | Checklist input/render/timeout aplicado |
 | `dba-review` | Vai mexer em tabelas, migrations ou queries | Schema/index/transaction validados |
 | `resume` (`/resume`) | Sessao caiu (crash/timeout/context limit) | STATE.md lido, contexto restaurado |
 

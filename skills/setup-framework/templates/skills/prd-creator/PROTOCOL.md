@@ -75,6 +75,17 @@ Pergunte: "Vamos aprofundar a Causa 1: '{causa}'. Por que isso acontece?"
 - Exemplo: se "falta de documentacao" aparece como resposta no nivel 3 da Causa 1 E no nivel 2 da Causa 3, sinalizar: "'{resposta}' aparece em multiplas cadeias — pode ser uma causa raiz de alto impacto."
 
 **Registrar cada cadeia no formato:**
+
+Exemplo concreto:
+```
+### Causa 1 — Tempo de resposta alto no suporte
+1. Por que? → Equipe sobrecarregada com tickets repetitivos
+2. Por que? → Clientes nao encontram respostas na documentacao
+3. Por que? → Documentacao desatualizada e difícil de navegar
+**Causa raiz identificada:** Sistema de documentacao inadequado gerando sobrecarga na equipe
+```
+
+Template para adaptar:
 ```
 ### Causa N — {titulo}
 1. Por que? → {resposta}
@@ -121,6 +132,18 @@ Pergunte: "Como resolvemos a causa raiz '{causa raiz}'?"
 - Cada acao detalhada pode virar uma spec
 
 **Registrar cada acao no formato:**
+
+Exemplo concreto (continuando o caso do suporte):
+```
+### Acao 1 — Implementar busca inteligente na documentacao
+**Causa raiz atacada:** Sistema de documentacao inadequado
+**Cadeia de derivacao:**
+1. Como? → Adicionar sistema de busca com IA
+2. Como especificamente? → Integrar embeddings para busca semantica
+3. O que concretamente? → Criar endpoint de busca + indexar docs + UI no portal
+```
+
+Template para adaptar:
 ```
 ### Acao N — {titulo}
 **Causa raiz atacada:** {ref}
@@ -158,7 +181,9 @@ Avisar: "Algumas acoes parecem detalhes de implementacao (ex: '{acao}'). O PRD d
 
 **Gerar automaticamente** um diagrama Mermaid que visualiza as 4 camadas do PRD, seguindo o modelo de padronizacao. O diagrama e gerado pelo assistente (nao e uma pergunta ao usuario), usando os dados coletados nos passos anteriores.
 
-O diagrama segue este template estrutural — substituir os placeholders pelos dados reais do PRD:
+O diagrama segue este template estrutural — substituir os placeholders pelos dados reais do PRD.
+
+Exemplo concreto (caso do suporte): nodes preenchidos como `P: "Clientes aguardam >24h - resolver duvida rapido"`, `C1: "92% tickets repetitivos"`, `W1: "Sistema docs sem busca semantica"`, `S1: "Busca IA no portal"`. Mesma estrutura do template abaixo, com texto real em cada no.
 
 ~~~mermaid
 flowchart TD
@@ -247,6 +272,18 @@ Verificar se algum MCP de ferramenta visual esta configurado no ambiente:
 5. Informar URL do board criado ao usuario
 
 **Exemplo com Miro (se MCP disponivel):**
+
+Exemplo concreto (caso do suporte):
+```
+1. miro_create_frame → frame "PRD — SUP-1: Tempo de resposta alto" no board
+2. miro_create_shape → retangulo vermelho "Problema: Clientes aguardam >24h"
+3. miro_create_sticky_note → sticky laranja "92% tickets repetitivos"
+4. miro_create_sticky_note → sticky amarelo "Sistema docs sem busca semantica"
+5. miro_create_sticky_note → sticky verde "Busca IA no portal"
+6. miro_create_connector → setas: Problema → Causas → Porques → Solucoes
+```
+
+Template para adaptar:
 ```
 1. miro_create_frame → frame "PRD — {ID}" no board
 2. miro_create_shape → retangulo vermelho "Problema: {titulo}"

@@ -32,9 +32,9 @@ user_invocable: false
 
 {Adaptar: regras inviolaveis do projeto. Exemplos comuns:}
 
-1. **Dados sensíveis NUNCA em texto claro.** {Adaptar: quais dados.}
+1. **Dados sensíveis NUNCA em texto claro.** Ex: senhas, tokens, PII (CPF, email, cartão), credenciais. {Adaptar: quais dados específicos do projeto.}
 2. **Prepared statements em toda query SQL.** Zero concatenação de input em SQL.
-3. **Todo input sanitizado antes de processar.** {Função do projeto.}
+3. **Todo input sanitizado antes de processar.** Ex: `sanitize(input)`, `validator.escape(input)`. {Adaptar: função do projeto.}
 4. **Secrets em variáveis de ambiente.** Nunca hardcodar API keys, JWT secrets, webhook secrets.
 
 ## Checklist por tipo de mudança

@@ -20,7 +20,7 @@ Copie **apenas o conteudo entre os delimitadores** abaixo e cole como instrucao 
 | **Claude** | Project Instructions de um Claude Project (Settings > Projects > Instrucoes) |
 | **Gemini** | Instructions de uma Gem (criar nova Gem > campo de instrucoes) |
 
-> **Sincronizacao:** este documento reflete a metodologia de `skills/prd-creator/SKILL.md`. Quando a skill mudar, atualizar este doc tambem (ver regra 10 no CLAUDE.md do framework).
+> **Sincronizacao:** este documento reflete a metodologia de `skills/prd-creator/SKILL.md` e `skills/prd-creator/PROTOCOL.md`. Quando uma destas mudar, atualizar este doc tambem (ver regra 7 no CLAUDE.md do framework).
 
 ---
 

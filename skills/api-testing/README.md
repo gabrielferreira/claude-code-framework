@@ -24,7 +24,7 @@ user_invocable: false
 ## Quando NAO usar
 
 - Para testes unitarios de logica interna (sem HTTP) — usar skill testing
-- Para validacao de seguranca — usar skill security-review
+- Para validacao de seguranca — usar skill security-review-backend
 - Para performance de endpoints — usar agent `performance-audit`
 
 ## Checklist

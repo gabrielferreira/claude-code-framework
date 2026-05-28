@@ -229,7 +229,8 @@ Quando a ferramenta e Notion e o MCP do Notion esta conectado, o framework se in
 
 1. O `/setup-framework` faz `notion-fetch` na URL da database e detecta os templates automaticamente
 2. O usuario mapeia cada complexidade (Pequeno/Medio/Grande/Complexo) para um template do Notion
-3. Uma secao `
+3. Uma secao `## Integracao Notion (specs)` e gerada no CLAUDE.md com database URL, data source ID, templates mapeados por complexidade e regras de integracao
+
 ## Como desfazer
 
 Ao final do setup, o wizard lista todos os arquivos criados e oferece:
@@ -519,7 +520,8 @@ O Claude consulta automaticamente conforme o contexto (configurado no CLAUDE.md)
 | `logging` | Ao adicionar logs ou error handling |
 | `docs-sync` | Ao commitar mudancas que afetam docs |
 | `mock-mode` | Ao lidar com integracoes externas |
-| `security-review` | Ao criar/modificar rota, endpoint ou service |
+| `security-review-backend` | Ao criar/modificar rota, endpoint ou service |
+| `security-review-frontend` | Ao criar/modificar componente, view ou fetch |
 | `seo-performance` | Ao mexer em pagina publica |
 | `golden-tests` | Ao escrever snapshot tests |
 

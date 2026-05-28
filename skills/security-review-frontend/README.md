@@ -29,7 +29,7 @@ user_invocable: false
 
 1. **Frontend é decorativo.** Toda validação real é server-side. Validação client-side é UX, não segurança.
 2. **Zero secrets no bundle.** Nenhuma API key, JWT secret ou webhook secret no código frontend.
-3. **Todo input sanitizado antes de renderizar.** {Função de escape do projeto.}
+3. **Todo input sanitizado antes de renderizar.** Ex: `escapeHtml(input)` ou auto-escape do framework (React: `{userInput}`, Vue: `{{ userInput }}`). {Adaptar: função de escape do projeto.}
 
 ## Checklist
 

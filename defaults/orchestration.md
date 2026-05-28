@@ -40,5 +40,5 @@ Excecoes:
 - **Nunca delegar decisão.** Sub-agents reportam ambiguidades; sessão principal decide.
 - **Nunca delegar integração.** Sessão principal garante que as partes se encaixam.
 - **Briefing completo:** arquivos exatos, linhas, o que mudar, o que NÃO mudar.
-- **Plano escrito ANTES de sub-agents** (`execution-plan` skill — médio+).
+- **Plano escrito ANTES de sub-agents** (`execution-plan` skill — Medio+).
 - **Backlog e specs:** só a sessão principal usa `/backlog-update` e `/spec`.
