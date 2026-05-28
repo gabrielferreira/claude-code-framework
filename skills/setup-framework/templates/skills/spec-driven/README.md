@@ -172,16 +172,7 @@ Antes de avançar o status de uma spec, validar o gate correspondente. Se o gate
 
 ### Context budget
 
-Manter sessões de implementação abaixo de **~60-70% do context window** do modelo em uso.
-
-| Modelo | Context window | Budget seguro (~60-70%) |
-|---|---|---|
-| Opus 4.6 (1M) | 1M tokens | ~600-700k |
-| Opus 4.6 (200k) | 200k tokens | ~120-140k |
-| Sonnet 4.6 | 200k tokens | ~120-140k |
-| Haiku 4.5 | 200k tokens | ~120-140k |
-
-> **Atenção:** Os context windows mudam entre versões. Recalcular como ~60-70% do context window atual do modelo em uso.
+Manter sessões de implementação abaixo de **~60-70% do context window** do modelo em uso (espaço para raciocínio sem compactação). Para Médio+, considerar 1 sessão por fase quando a soma de spec + plan + research + código tocado se aproximar do limite.
 
 - **Pequeno/Médio:** cabe numa sessão só
 - **Grande:** considerar 1 sessão por grupo de tasks

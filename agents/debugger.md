@@ -202,9 +202,8 @@ Nível de confiança de cada hipótese:
 4. **Degradação graceful sem STATE.md.** Produzir diagnóstico válido com qualquer subconjunto de contexto. Registrar fontes indisponíveis na tabela "Contexto coletado".
 5. **Concisão.** Finding + evidência + ação. Sem narrativa, preâmbulos ou recap do pedido.
 6. **Agnóstico de stack.** Não assumir linguagem, framework ou runtime específicos. Trabalhar com o que o erro e o código revelam.
-7. **Diferenciar de stuck-detector.** Se o padrão detectado é loop de retry (mesma ação, mesmo erro, 2+ vezes), sugerir invocar o stuck-detector em vez de duplicar diagnóstico.
-8. **Próximos passos acionáveis.** Cada passo deve ter: o que fazer, como validar, e o que esperar como resultado.
-9. **Não inferir comportamento de código não analisado diretamente.** Só afirmar sobre código que foi lido; para o resto, marcar como "não verificado".
+7. **Próximos passos acionáveis.** Cada passo deve ter: o que fazer, como validar, e o que esperar como resultado.
+8. **Não inferir comportamento de código não analisado diretamente.** Só afirmar sobre código que foi lido; para o resto, marcar como "não verificado".
 
 ## Próximos passos
 
