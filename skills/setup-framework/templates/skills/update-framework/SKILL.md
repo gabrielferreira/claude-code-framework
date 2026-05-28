@@ -254,7 +254,7 @@ Estes arquivos foram adicionados ao framework e não existem no projeto:
 
 ### 🗑️ Arquivos removidos do framework
 Estes arquivos não existem mais no framework:
-- .claude/skills/security-review/README.md → substituído por agents/security-audit.md
+- .claude/skills/security-review/README.md → substituído por security-review-backend/ + security-review-frontend/ (split por contexto)
 - .claude/skills/syntax-check/README.md → absorvido por code-quality
 
 ### ⏭️ Ignorados (skip)
@@ -714,7 +714,7 @@ Salvar em `.claude/UPDATE_REPORT.md` (append, não overwrite):
 ### Removidos
 | Arquivo | Motivo |
 |---|---|
-| .claude/skills/security-review/ | Substituído por agents/security-audit |
+| .claude/skills/security-review/ | Split em security-review-backend + security-review-frontend |
 
 ### Ignorados
 - backlog.md, STATE.md, PROJECT_CONTEXT.md (conteúdo do projeto)

@@ -190,6 +190,6 @@ Relatório estruturado com:
 
 Com base nos findings deste agent:
 
-- **Vulnerabilidades e falhas de seguranca:** consultar skill `.claude/skills/security-review/README.md` para aplicar checklist de correcao segura
+- **Vulnerabilidades e falhas de seguranca:** consultar skill `.claude/skills/security-review-backend/README.md` para aplicar checklist de correcao segura
 - **Endpoints sem auth ou com controle de acesso quebrado:** consultar skill `.claude/skills/definition-of-done/README.md` para garantir que o fix atende todos os criterios antes de fechar
 - **Criar spec para correcao:** `/spec {ID} {titulo do finding}`

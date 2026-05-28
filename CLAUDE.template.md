@@ -149,14 +149,15 @@ Esta é uma das regras mais importantes do projeto. Testes são escritos **ANTES
 | 18 | Vai definir produto/feature nova? | `.claude/skills/prd-creator/SKILL.md` | Recomendado |
 | 19 | Item Grande/Complexo? Domínio novo? | `.claude/skills/research/README.md` | ⛔ Sempre (Grande/Complexo) |
 | 20 | Sessão caiu no meio de uma task (crash/timeout/context limit)? | `.claude/skills/resume/SKILL.md` | ⛔ Sempre |
-| 21 | Vai criar/modificar rota, endpoint ou service? | `.claude/skills/security-review/README.md` | ⛔ Sempre |
-| 22 | Vai mexer em página pública? | `.claude/skills/seo-performance/README.md` | Recomendado |
-| 23 | Vai criar nova spec? | `.claude/skills/spec-creator/SKILL.md` | ⛔ Sempre |
-| 24 | Vai implementar qualquer item não-trivial? | `.claude/skills/spec-driven/README.md` | ⛔ Sempre |
-| 25 | Vai escrever/modificar testes? | `.claude/skills/testing/README.md` | ⛔ Sempre |
-| 26 | Atualizar instalacao do framework no projeto | `.claude/skills/update-framework/SKILL.md` | Recomendado |
-| 27 | Converter projeto de modo light para full | `.claude/skills/upgrade-framework/SKILL.md` | Recomendado |
-| 28 | Vai criar/modificar componente visual? | `.claude/skills/ux-review/README.md` | Recomendado |
+| 21 | Vai criar/modificar rota, endpoint, service ou integracao externa? | `.claude/skills/security-review-backend/README.md` | ⛔ Sempre |
+| 22 | Vai criar/modificar componente, view ou fetch no frontend? | `.claude/skills/security-review-frontend/README.md` | ⛔ Sempre |
+| 23 | Vai mexer em página pública? | `.claude/skills/seo-performance/README.md` | Recomendado |
+| 24 | Vai criar nova spec? | `.claude/skills/spec-creator/SKILL.md` | ⛔ Sempre |
+| 25 | Vai implementar qualquer item não-trivial? | `.claude/skills/spec-driven/README.md` | ⛔ Sempre |
+| 26 | Vai escrever/modificar testes? | `.claude/skills/testing/README.md` | ⛔ Sempre |
+| 27 | Atualizar instalacao do framework no projeto | `.claude/skills/update-framework/SKILL.md` | Recomendado |
+| 28 | Converter projeto de modo light para full | `.claude/skills/upgrade-framework/SKILL.md` | Recomendado |
+| 29 | Vai criar/modificar componente visual? | `.claude/skills/ux-review/README.md` | Recomendado |
 <!-- skills-table:end -->
 
 {Adaptar: para sobrescrever defaults, criar seção `## Skills — overrides do projeto` abaixo com tabela `Skill | Obrigatório? | Trigger custom`.}
@@ -208,7 +209,8 @@ Quando várias skills se aplicam na mesma tarefa:
 {Adaptar: agents/skills a invocar automaticamente conforme o contexto deste projeto. Exemplos:}
 
 - **{Regras de domínio}:** Se a sessão envolve {área de domínio} → invocar agent `.claude/agents/{domain-audit}.md`
-- **{Segurança}:** Se a sessão envolve auth, pagamentos ou dados sensíveis → ler skill `.claude/skills/security-review/README.md`
+- **{Segurança — backend}:** Se a sessão envolve auth, pagamentos ou dados sensíveis no backend → ler skill `.claude/skills/security-review-backend/README.md`
+- **{Segurança — frontend}:** Se a sessão envolve componente com input/upload/render dinâmico → ler skill `.claude/skills/security-review-frontend/README.md`
 
 @.claude/framework-defaults/pre-commit-gates.md
 

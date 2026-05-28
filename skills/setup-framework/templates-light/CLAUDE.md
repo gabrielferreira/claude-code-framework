@@ -82,7 +82,8 @@ Specs: consultar `SPECS_INDEX.md` para localizar. Arquivos em `.claude/specs/` (
 |---|---------|-------|-------------|
 | 1 | Vai implementar item não-trivial? | `.claude/skills/spec-driven/README.md` | ⛔ Sempre |
 | 2 | Vai escrever/modificar testes? | `.claude/skills/testing/README.md` | ⛔ Sempre |
-| 3 | Vai criar/modificar rota ou service? | `.claude/skills/security-review/README.md` | ⛔ Sempre |
+| 3 | Vai criar/modificar rota, endpoint ou service? | `.claude/skills/security-review-backend/README.md` | ⛔ Sempre |
+| 3b | Vai criar/modificar componente, view ou fetch? | `.claude/skills/security-review-frontend/README.md` | ⛔ Sempre |
 | 4 | Vai finalizar entrega? | `.claude/skills/definition-of-done/README.md` | ⛔ Sempre |
 | 5 | Vai adicionar log ou try/catch? | `.claude/skills/logging/README.md` | Recomendado |
 | 6 | Vai refatorar ou criar módulo? | `.claude/skills/code-quality/README.md` | Recomendado |

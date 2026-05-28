@@ -1,47 +1,48 @@
 ---
-name: security-review
-description: Revisao de seguranca em endpoints, auth, payloads
-trigger: Vai criar/modificar rota, endpoint ou service?
+name: security-review-backend
+description: Checklist pré-commit de seguranca em endpoints, auth, payloads e integracoes
+trigger: Vai criar/modificar rota, endpoint, service ou integracao externa?
 default-required: always
 user_invocable: false
 ---
-<!-- framework-tag: v2.54.0 framework-file: skills/security-review/README.md -->
-# Skill: Security Review
+<!-- framework-tag: v2.54.0 framework-file: skills/security-review-backend/README.md -->
+# Skill: Security Review (Backend)
 
-> Use esta skill ao implementar novas features, endpoints ou modificar lógica existente.
-> Rode este checklist ANTES de commitar código que toca em rotas, middleware ou services.
+> Checklist para quem está **escrevendo** código backend — guidance pré-commit.
 >
 > **Diferença do agent `security-audit`:** o agent é auditoria read-only do sistema todo.
-> Esta skill é checklist para quem está **escrevendo** código — guidance pré-commit.
+> Aqui é checklist para a feature que está sendo implementada agora.
+>
+> **Frontend:** ver skill `.claude/skills/security-review-frontend/README.md`.
 
 ## Quando usar
 
 - Ao implementar novo endpoint ou rota
-- Ao modificar lógica de autenticação ou autorização
+- Ao modificar lógica de autenticação/autorização
 - Ao adicionar integração com serviço externo (webhook, API, IA)
 - Antes de commitar código que toca middleware, service ou model crítico
 
 ## Quando NÃO usar
 
 - Para auditoria completa do sistema — usar agent `security-audit`
-- Para mudanças puramente de UI sem lógica de backend
-- Para refatoração sem mudança de comportamento (renomear variável, mover arquivo)
+- Mudanças puramente frontend → usar skill `security-review-frontend`
+- Refatoração sem mudança de comportamento (renomear, mover arquivo)
 
-## Regras absolutas do projeto
+## Regras absolutas
 
-{Adaptar: regras inviolaveis de seguranca do projeto. Exemplos comuns:}
+{Adaptar: regras inviolaveis do projeto. Exemplos comuns:}
 
-1. **Dados sensíveis do usuário NUNCA persistidos em texto claro.** {Adaptar: quais dados sensiveis.}
-2. **Prepared statements em toda query SQL.** Zero concatenação de input do usuário em SQL.
-3. **Todo input sanitizado antes de processar.** {Função de sanitização do projeto.}
-4. **Secrets em variáveis de ambiente.** Nunca hardcodar API keys, JWT secrets ou webhook secrets.
+1. **Dados sensíveis NUNCA em texto claro.** {Adaptar: quais dados.}
+2. **Prepared statements em toda query SQL.** Zero concatenação de input em SQL.
+3. **Todo input sanitizado antes de processar.** {Função do projeto.}
+4. **Secrets em variáveis de ambiente.** Nunca hardcodar API keys, JWT secrets, webhook secrets.
 
 ## Checklist por tipo de mudança
 
 ### Nova rota/endpoint
 
-- [ ] Rota usa wrapper async (ex: `asyncHandler`) — frameworks como Express 4 não capturam rejected promises sem wrapper
-- [ ] Auth middleware aplicado — endpoints sem auth precisam de justificativa documentada
+- [ ] Wrapper async aplicado (ex: `asyncHandler`) — frameworks como Express 4 não capturam rejected promises sem wrapper
+- [ ] Auth middleware aplicado — endpoints sem auth precisam justificativa documentada
 - [ ] Params validados por formato antes de uso: IDs → UUID/formato esperado; outros → regex
 - [ ] Body fields validados (tipo, range, obrigatoriedade)
 - [ ] Queries SQL usam prepared statements ($1, $2, ?, etc.) — NUNCA concatenação
@@ -96,34 +97,13 @@ user_invocable: false
 - [ ] Rate limit funciona com IP real do cliente, não IP do proxy
 - [ ] Zero URLs hardcoded — todas vêm de variáveis de ambiente
 
-### Frontend
-
-- [ ] Input sanitizado antes de enviar ao backend
-- [ ] URLs de upload validadas (magic bytes, extensão, tamanho)
-- [ ] Nenhum dado sensível em `localStorage` ou `sessionStorage`
-- [ ] `escapeHtml()` em qualquer valor dinâmico renderizado em HTML
-- [ ] Zero URLs/domínios hardcoded — usar variáveis de ambiente do build
-- [ ] **Todo fetch() tem timeout** — AbortController com timeout adequado (15s API, 30s operações longas). Fetch sem timeout = tela travada
-- [ ] **Botão/ação async tem error handling** — async sem try-catch = UI irresponsiva
-- [ ] **Effect/watcher dependencies nunca são expressões** — `[x > 3]` é bug em React/Vue (framework vê boolean, não variável)
-- [ ] **Timers com cleanup** — setTimeout/setInterval precisam de cleanup no unmount
-- [ ] **Arquivos/dados sensíveis limpos da memória após uso**
-
 ## Padrões de sanitização
 
 {Adaptar com as funções de sanitização do projeto:}
 
 ```
-// Para strings de input
 sanitize(inputString)       // remove tags, control chars, limita tamanho
-
-// Para números
 sanitizeNumber(inputNumber) // NaN → 0, limita range
-
-// Para HTML em e-mails ou relatórios
-escapeHtml(string)          // escapa <, >, &, ", '
-
-// Para comparações timing-safe
 timingSafeCompare(a, b)     // evita timing attacks
 ```
 
@@ -138,8 +118,7 @@ timingSafeCompare(a, b)     // evita timing attacks
 
 ## Quando escalar
 
-Se a mudança envolve:
 - Nova tabela que pode armazenar dados sensíveis → **PARE e revise as regras absolutas**
 - Novo serviço externo recebendo dados de usuário → **Verificar o que está sendo enviado**
 - Mudança em regras de negócio com impacto financeiro → **Conferir em TODOS os lugares**
-- Novo role/permissão → **Atualizar documentação de acesso**
+- Novo role/permissão → **Atualizar `docs/ACCESS_CONTROL.md`**
