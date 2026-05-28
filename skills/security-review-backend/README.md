@@ -5,7 +5,7 @@ trigger: Vai criar/modificar rota, endpoint, service ou integracao externa?
 default-required: always
 user_invocable: false
 ---
-<!-- framework-tag: v2.54.0 framework-file: skills/security-review-backend/README.md -->
+<!-- framework-tag: v2.55.0 framework-file: skills/security-review-backend/README.md -->
 # Skill: Security Review (Backend)
 
 > Checklist para quem está **escrevendo** código backend — guidance pré-commit.

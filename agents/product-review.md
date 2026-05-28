@@ -6,7 +6,7 @@ model: sonnet
 model-rationale: Validacao estruturada de specs contra PRD com criterios claros de cobertura e completude.
 worktree: false
 ---
-<!-- framework-tag: v2.54.0 framework-file: agents/product-review.md -->
+<!-- framework-tag: v2.55.0 framework-file: agents/product-review.md -->
 
 # Agent: Product Review
 

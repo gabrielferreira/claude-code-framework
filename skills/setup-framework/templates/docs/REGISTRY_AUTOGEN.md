@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.54.0 framework-file: docs/REGISTRY_AUTOGEN.md -->
+<!-- framework-tag: v2.55.0 framework-file: docs/REGISTRY_AUTOGEN.md -->
 # Auto-geração das tabelas de Skills e Agents no CLAUDE.md
 
 As tabelas de Skills e Agents no CLAUDE.md são **auto-geradas** por `scripts/gen-registry.sh` a partir do frontmatter de cada skill (`.claude/skills/*/SKILL.md` ou `README.md`) e agent (`.claude/agents/*.md`).
@@ -100,7 +100,8 @@ Defaults do framework valem na maioria dos casos. Para sobrescrever **sem editar
 
 | Skill | Obrigatório? | Trigger custom |
 |-------|--------------|----------------|
-| security-review | ⛔ Sempre | Toda mudança em endpoint que toca dados sensíveis? |
+| security-review-backend | ⛔ Sempre | Toda mudança em endpoint que toca dados sensíveis? |
+| security-review-frontend | ⛔ Sempre | Toda mudança em componente que renderiza input dinâmico? |
 | logging | ⛔ Sempre | Esta stack exige log estruturado em toda função |
 
 ## Agents — overrides do projeto

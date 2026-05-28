@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.54.0 framework-file: docs/portable/PRD_PORTABLE_PROMPT.md -->
+<!-- framework-tag: v2.55.0 framework-file: docs/portable/PRD_PORTABLE_PROMPT.md -->
 # PRD Portable Prompt — Instrucoes para LLMs
 
 > Prompt standalone para criar PRDs com analise de causa raiz profunda.

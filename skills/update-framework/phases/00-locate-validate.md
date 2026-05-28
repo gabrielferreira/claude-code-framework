@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.54.0 framework-file: skills/update-framework/phases/00-locate-validate.md -->
+<!-- framework-tag: v2.55.0 framework-file: skills/update-framework/phases/00-locate-validate.md -->
 # Fase 0 — Localizar e validar
 
 

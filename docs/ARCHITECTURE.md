@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.54.0 framework-file: docs/ARCHITECTURE.md -->
+<!-- framework-tag: v2.55.0 framework-file: docs/ARCHITECTURE.md -->
 # Arquitetura — {NOME_DO_PROJETO}
 
 > Esqueleto. Decisões arquiteturais, integrações e schema.
