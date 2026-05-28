@@ -91,7 +91,7 @@
 
 - [x] **O3-1 [M]** Cortar "Por quê" antes da regra nos 5/6 framework-defaults (`orchestration`, `model-selection`, `output-concision`, `proactive-verification`, `pr-rules`) → ir direto à regra.
 - [x] **O3-2 [M]** `WORKFLOW_DIAGRAM.md` (398 linhas ASCII art) → converter para listas numeradas; manter só diagrama de visão geral.
-- [ ] **O3-3 [G]** Templates `ACCESS_CONTROL`, `ARCHITECTURE`, `SECURITY_AUDIT` — **deferido para PR próprio**. Refactor grande (~400 linhas em 3 arquivos com decisões de design sobre opt-in/EXAMPLES/separado). Não cabe nesse PR sem aumentar muito o escopo.
+- [x] **O3-3 [G]** Templates `ACCESS_CONTROL`, `ARCHITECTURE`, `SECURITY_AUDIT` — **executado (esqueleto seletivo):** ACCESS_CONTROL 242→81 linhas, ARCHITECTURE 208→75 linhas (esqueletos puros sem prescrição de stack); SECURITY_AUDIT mantido na íntegra (OWASP Top 10 + API + LLM = padrão da indústria, compactar perderia valor real).
 - [x] **O3-4 [P]** Consolidar `SKILLS_MAP.md` (dependências) + `SKILLS_GUIDE.md` (catálogo) com cross-reference clara → eliminar overlap.
 - [x] **O3-5 [P]** Eliminar duplicação `spec-driven` § Pós-implementação vs `definition-of-done` § Validação final → DoD vira fonte única, spec-driven aponta.
 
@@ -106,7 +106,7 @@
 - [x] **F2-D [M]** `SPEC_DRIVEN_GUIDE` seções "Por que..." excessivas (cenários, parágrafos justificando regras) → colapsar em 1 frase + link.
 - [x] **F7-D [P]** `SPEC_DRIVEN_GUIDE` "Impacto no consumo de tokens" (cenário inteiro de venda) → cortar; doc é referência, não pitch.
 - [x] **F11-D [P]** `MIGRATION_GUIDE.md` notas 2.4-2.5 stale → esvaziar; manter só pointer para `migrations/`.
-- [ ] **F12-D [M]** `TROUBLESHOOTING.md` baixo sinal — **decisão de manter**: as 7 entradas cobrem casos não-óbvios reais (templates não encontrados, conflict CLAUDE.md no update). Fundir em FAQ perderia esse valor; FAQ atual ficou compacto demais.
+- [x] **F12-D [M]** `TROUBLESHOOTING.md` baixo sinal — **decisão confirmada de manter** (wontfix): as 7 entradas cobrem casos não-óbvios reais (templates não encontrados, conflict CLAUDE.md no update). Auditoria errou — audiência FAQ ≠ audiência troubleshooting. Reabrir só se virar dead.
 - [x] **F15-D [M]** `SKILLS_GUIDE.md` estrutura repetitiva 27x → tabela `Skill | Resumo | Trigger | Output`.
 - [x] **F19-D [P]** `SPEC_DRIVEN_GUIDE` 15 referências bibliográficas → manter 3 core (Lost in the Middle, Context Rot, Task Interference).
 - [x] **F20-D [P]** `SPEC_DRIVEN_GUIDE` "Resumo dos componentes" tabela final duplica seções anteriores → cortar ou substituir por TOC.
@@ -118,7 +118,7 @@
 - [x] **F4-SA [P]** Duplicação `spec-driven` § Pós-implementação vs DoD (já em O3-5).
 - [x] **F8-SA [P]** Mesma duplicação acima (consolidar com O3-5).
 - [x] **F14-SA [P]** `agents/debugger.md` regra "stuck-detector" repetida 3x → manter 1 ocorrência.
-- [ ] **F16-SA [M]** `security-review` Backend+Frontend split — **deferido para PR próprio**. Refactor que cria 2 skills novas (security-review-backend / -frontend) ou reorganiza por seção condicional. Não-trivial, melhor isolar.
+- [x] **F16-SA [M]** `security-review` Backend+Frontend split — **executado (opção A — split):** `security-review/` (145 linhas mistas) virou `security-review-backend/` (118 linhas) + `security-review-frontend/` (66 linhas). Cada skill com trigger específico; regras universais duplicadas em vez de criar 3ª skill -common. Atualizações em cascata: MANIFEST, CLAUDE.template (+ mirror), README, agents/security-audit, SPEC_EXAMPLE, VERIFY_HOOK, context-fresh, update-framework phases, sensitive-warn.sh, templates-light/CLAUDE.md. Tabela de skills regenerada via gen-registry.sh.
 - [x] **F19-SA [M]** "Quando NÃO usar" — auditado: apenas 3 skills com 4+ bullets (context-fresh, research, discuss), todos bullets úteis. Nenhuma ação necessária — os bullets óbvios criticados pela auditoria já haviam sido removidos em ondas anteriores.
 - [x] **F20-SA [P]** `execution-plan` "Mapa de arquivos" sem dizer como descobrir → adicionar instrução.
 - [x] **F21-SA [P]** `spec-driven` PR draft com comandos `gh` inline → mover para skill `pr`; spec-driven só referencia.
