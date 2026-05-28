@@ -303,99 +303,13 @@ Resultado:
   Sugestao: criar skill payments-compliance (Stripe detectado)
 ```
 
-### Projeto Python (FastAPI + SQLAlchemy)
-
-```
-/setup-framework
-
-Analise:
-  Stack: Python 3.12, FastAPI, SQLAlchemy, Alembic
-  Tipo sugerido: single repo / backend
-  Teste: Pytest
-  Comandos: uvicorn main:app, pytest, alembic upgrade head
-
-Confirmacao:
-  "Nao detectei indicadores de monorepo. Isso e um single repo
-   ou tem uma estrutura de monorepo diferente?"
-  → Single repo
-
-Perguntas:
-  Nome: health-api
-  Descricao: API para prontuario eletronico
-  Dominio: Healthtech
-  Modelo specs: Hibrido (produto no Jira, tecnico no repo)
-  Skills: core + dba-review + agents
-
-Resultado:
-  16 arquivos criados
-  verify.sh adaptado para Pytest + SQLAlchemy
-  reports.sh + backlog-report.cjs instalados
-  SPECS_INDEX.md com secao Jira + secao local
-  Regras de seguranca incluem HIPAA/LGPD
-```
-
-### CLI tool (Go + Cobra)
-
-```
-/setup-framework
-
-Analise:
-  Stack: Go 1.22, Cobra CLI
-  Tipo sugerido: single repo / CLI
-  Teste: go test
-  Comandos: go run main.go, go test ./..., go build -o bin/mytool
-
-Confirmacao:
-  "Nao detectei indicadores de monorepo. Single repo?"
-  → Sim
-
-Perguntas:
-  Nome: mytool
-  Descricao: CLI para geracao de relatorios a partir de CSV
-  Dominio: Data processing
-  Skills: core + cli-review (sugerida)
-  Coverage: 80% global, 100% para cmd/ e internal/
-
-Resultado:
-  14 arquivos criados
-  CLAUDE.md com mindset CLI (exit codes, stdout/stderr, flags)
-  verify.sh adaptado para Go (go test, go vet, staticcheck)
-  reports.sh + backlog-report.cjs instalados
-```
-
-### Infra/IaC (Terraform + AWS)
-
-```
-/setup-framework
-
-Analise:
-  Stack: Terraform 1.8, AWS provider
-  Tipo sugerido: single repo / Infra/IaC
-  Teste: nenhum detectado
-  Comandos: terraform plan, terraform apply
-
-Confirmacao:
-  "Nao detectei indicadores de monorepo. Single repo?"
-  → Sim
-
-Perguntas:
-  Nome: platform-infra
-  Descricao: Infraestrutura AWS da plataforma (VPC, ECS, RDS, CloudFront)
-  Dominio: Cloud infrastructure
-  Skills: core + infra-review (sugerida)
-  Testes: "Nao detectei framework de teste. Quer adicionar Terratest?"
-  → Sim, adicionar como pendencia
-
-Resultado:
-  13 arquivos criados
-  CLAUDE.md com mindset Infra (blast radius, state, drift, secrets)
-  verify.sh adaptado para Terraform (fmt, validate, tflint)
-  Pendencia: configurar Terratest para validacao automatizada
-```
 
 ### Monorepo novo (Next.js + Fastify + shared packages)
 
 ```
+
+
+> Outras stacks (Python/FastAPI, Go/Cobra, Terraform, etc.) seguem o mesmo padrão: wizard detecta a stack, faz perguntas específicas, gera o framework adaptado. O fluxo (analise → confirmação → perguntas → geração → relatório) é idêntico.
 /setup-framework
 
 Analise:
@@ -435,62 +349,6 @@ Resultado:
   Sugestao: criar skill payments-compliance
 ```
 
-### Monorepo com sub-projeto migrado de repo solo
-
-```
-/setup-framework
-
-Analise:
-  Tipo sugerido: monorepo (multiplos package.json detectados)
-
-Confirmacao:
-  "Detectei indicadores de monorepo. Sub-diretorios com projeto:
-   apps/api, apps/web, packages/shared. Confirma?"
-  → Sim
-
-  "Mapa do monorepo:
-   apps/api     — Express  — COM framework (.claude/, CLAUDE.md) — tipo: backend
-   apps/web     — Next.js  — sem framework — tipo: frontend
-   packages/shared — TypeScript — sem framework — tipo: lib
-   Correto?"
-  → Sim
-
-Perguntas:
-  "apps/api ja tem framework configurado. Promover para L2 (recomendado) ou manter independente?"
-  → Promover para L2
-  "apps/web e packages/shared nao tem framework. Configurar como L2?"
-  → Sim
-
-Resultado:
-  CLAUDE.md L0 criado na raiz (convencoes globais extraidas do apps/api)
-    Secao "## Monorepo" preenchida com tabela de sub-projetos e convencoes de camada
-  apps/api/CLAUDE.md adaptado para L2 (removidas secoes globais, mantidas regras do modulo)
-  apps/web/CLAUDE.md L2 criado (Next.js detectado)
-  packages/shared/CLAUDE.md L2 criado
-  Specs mantidas em apps/api/.claude/specs/ (distribuidas)
-  verify.sh raiz criado (orquestrador)
-```
-
-### Re-run em monorepo com sub-projeto novo
-
-```
-/setup-framework
-
-Analise:
-  Raiz: framework configurado (L0) ✓
-
-Confirmacao:
-  "Mapa do monorepo:
-   apps/api    — L2 configurado ✓
-   apps/web    — L2 configurado ✓
-   apps/mobile — React Native — sem framework (NOVO)
-   Correto?"
-  → Sim, configurar apps/mobile
-
-Resultado:
-  apps/mobile/CLAUDE.md L2 criado (React Native detectado)
-  Demais arquivos mantidos (complementar, nao sobrescrever)
-```
 
 ---
 
