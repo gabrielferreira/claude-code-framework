@@ -19,7 +19,7 @@ Preenche o template de PR com informacoes extraidas da spec e do diff da branch,
 
 ## Quando NAO usar
 
-- Quick task sem spec — usar o fluxo normal de PR do Claude Code
+- Tarefa Trivial sem spec — usar o fluxo normal de PR do Claude Code
 - Branch sem commits (nada para abrir PR)
 - Quando quiser fazer push direto (proibido pelo framework, mas a skill nao se aplica)
 

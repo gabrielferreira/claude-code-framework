@@ -18,7 +18,7 @@ user_invocable: false
 
 ## Quando NÃO usar
 
-- Quick tasks (typo, bump, config) — verify.sh basta
+- Tarefas Trivial (typo, bump, config — ver `spec-driven` § Triagem) — verify.sh basta
 - Spikes ou exploração sem compromisso de entrega
 
 ## Checklist universal

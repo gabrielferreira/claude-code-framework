@@ -24,13 +24,12 @@ user_invocable: false
 
 ## Triagem: classificar antes de iniciar
 
-> **Quick task:** Correções triviais (typo, bump, ajuste de config, fix de 1-2 linhas sem lógica de negócio nova) não precisam de spec. Implementar → testar → verify.sh → commit → PR. **Se toca lógica de negócio, não é trivial.**
+Antes de implementar, classificar a tarefa. A categoria determina o nível de cerimônia.
 
-Para tudo que não é quick task:
-
-| Tamanho | Critério | Fluxo |
+| Categoria | Critério | Fluxo |
 |---|---|---|
-| **Pequeno** | ≤3 arquivos, sem nova abstração | Spec light → implementa → testa → commit |
+| **Trivial** | Typo, bump, ajuste de string/config — sem regra de negócio nova | Implementar → testar → verify.sh → commit → PR (sem spec, sem backlog) |
+| **Pequeno** | ≤3 arquivos, sem nova abstração, sem mudança de schema | Spec light + backlog → implementa → testa → commit |
 | **Médio** | 4-10 arquivos, escopo claro | Spec completa → implementa sequencialmente → commit |
 
 > Na dúvida, classificar para cima. Se aparecem >5 passos → Médio.

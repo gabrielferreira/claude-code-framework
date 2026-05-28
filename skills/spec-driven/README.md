@@ -195,7 +195,7 @@ Regra: **"Está na definição da minha task? Se não, não toco."**
 Durante a implementação, ideias e descobertas vão surgir. Não agir sobre elas:
 
 1. **Melhoria ou ideia** → registrar em `STATE.md` seção "Notas" + continuar task atual
-2. **Bug real encontrado** → registrar em `STATE.md` seção "Notas" ou resolver como quick task (se trivial)
+2. **Bug real encontrado** → registrar em `STATE.md` seção "Notas" ou resolver como Trivial (se aplicável — ver § Triagem)
 3. **Tentação de scope creep** → criar entrada no backlog como novo item. Não misturar com a task atual
 
 O heurístico: "Se não está nos critérios de aceitação da minha task, não entra neste commit."
