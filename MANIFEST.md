@@ -71,6 +71,7 @@ Skills têm `{placeholders}` substituídos por valores do projeto. Atualização
 | `.claude/skills/api-testing/README.md` | `skills/api-testing/README.md` | structural | full |
 | `.claude/skills/dependency-audit/README.md` | `skills/dependency-audit/README.md` | structural | full |
 | `.claude/skills/prd-creator/SKILL.md` | `skills/prd-creator/SKILL.md` | structural | full |
+| `.claude/skills/prd-creator/PROTOCOL.md` | `skills/prd-creator/PROTOCOL.md` | overwrite | full |
 | `.claude/skills/context-fresh/README.md` | `skills/context-fresh/README.md` | structural | full |
 | `.claude/skills/research/README.md` | `skills/research/README.md` | structural | full |
 | `.claude/skills/execution-plan/README.md` | `skills/execution-plan/README.md` | structural | full |
