@@ -77,13 +77,7 @@ Para critérios detalhados de sizing (Pequeno/Médio/Grande/Complexo) e artefato
 
 ## Referencia cruzada
 
-| Nivel | Template | Skill | Agent de validacao |
-|---|---|---|---|
-| PRD | `prds/PRD_TEMPLATE.md` | `/prd` | `product-review` |
-| Spec | `specs/TEMPLATE.md` | `/spec` | `spec-validator` |
-| Research notes | `.claude/specs/{id}-research.md` | skill research | — (descartavel) |
-| Design doc | `specs/DESIGN_TEMPLATE.md` | — (manual) | — |
-| Backlog | `specs/backlog.md` | `/backlog-update` | `backlog-report` |
+Para mapeamento completo (template → skill → agent → trigger), ver `docs/SKILLS_MAP.md` e `docs/SKILLS_GUIDE.md`.
 
 ---
 

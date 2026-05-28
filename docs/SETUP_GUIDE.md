@@ -157,35 +157,8 @@ Se o projeto ja tem `CLAUDE.md`:
 
 ## O que o setup faz automaticamente vs o que pergunta
 
-### Detectado automaticamente (nao pergunta)
-
-| O que | Como detecta |
-|---|---|
-| Stack/linguagem | package.json, requirements.txt, go.mod, Cargo.toml, etc. |
-| Frameworks | Dependencias nos arquivos de pacote |
-| Monorepo vs single | Presenca de workspaces, lerna, turbo, nx, pnpm-workspace |
-| Frontend/backend/fullstack | Estrutura de diretorios (routes/, pages/, components/) |
-| Ferramentas de teste | jest.config, vitest.config, pytest.ini, etc. |
-| CI/CD | .github/workflows/, .gitlab-ci.yml, etc. |
-| DB/ORM | Migrations, schema files, Prisma, Drizzle, SQLAlchemy |
-| Docker | Dockerfile, docker-compose.yml |
-| Comandos de dev/test/build | Scripts do package.json, Makefile, scripts/ |
-| Linting/formatting | .eslintrc, .prettierrc, ruff.toml, etc. |
-
-### Perguntado ao usuario (requer decisao)
-
-| O que | Por que |
-|---|---|
-| Path do framework (se templates nao embutidos) | Precisa saber onde estao os templates |
-| Nome e descricao do projeto | Pode nao coincidir com nome do diretorio |
-| Dominio de negocio | Impacta mindset e regras de seguranca |
-| Modelo de specs | Decisao estrategica (repo, externo, hibrido) |
-| Ferramenta externa (se aplicavel) | Jira, Linear, Notion, etc. |
-| Fases do roadmap | Especifico do planejamento do projeto |
-| Skills a incluir | Preferencia do usuario (todas recomendadas ou selecao) |
-| Coverage minimo | Pode variar por projeto |
-| Modulos com 100% | Especifico do dominio |
-| Docs a incluir | Nem todo projeto precisa de todos os docs |
+- **Detecta automaticamente:** stack/linguagem, frameworks, monorepo vs single, frontend/backend, ferramentas de teste, CI/CD, DB/ORM, Docker, comandos de dev/test/build, linting/formatting (via arquivos de manifest do projeto: `package.json`, `requirements.txt`, `go.mod`, `Cargo.toml`, configs como `jest.config`, `pytest.ini`, etc.).
+- **Pergunta ao dev:** nome/descrição do projeto, domínio de negócio, modelo de specs (repo/Notion/híbrido), fases do roadmap, skills a incluir, coverage mínimo, módulos com 100%, docs a incluir.
 
 ---
 
