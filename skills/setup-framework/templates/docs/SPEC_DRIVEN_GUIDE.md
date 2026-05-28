@@ -779,17 +779,6 @@ A partir da v2.1.0, o framework suporta integração nativa com Notion via MCP. 
 
 A configuração é armazenada na seção `## Integracao Notion (specs)` do CLAUDE.md, que inclui o data source ID da database e a tabela de mapeamento de templates por complexidade. Ver `docs/SETUP_GUIDE.md` para detalhes da configuração.
 
-## Impacto no consumo de tokens
-
-Para um time usando Claude Code via API pay-as-you-go, o impacto é mensurável.
-
-Cenário sem índice: o modelo lê 5 specs de ~500 linhas cada para encontrar a relevante. São ~2.500 linhas de input desnecessário por sessão. Com prompt caching, parte disso é amortizada — mas a primeira leitura é custo total.
-
-Cenário com índice: o modelo lê ~80 linhas do índice + ~500 linhas da spec relevante. Redução de ~75% no consumo de tokens de input para a fase de discovery.
-
-Multiplicado por 30 desenvolvedores fazendo várias sessões por dia, a economia acumula.
-
-O context budget por modelo adiciona outra camada de economia: ao dividir tarefas grandes em sessões menores (~60-70% do context window), cada sessão é mais eficiente e precisa.
 
 ## Convenções recomendadas para as specs
 
@@ -893,29 +882,3 @@ Se o projeto tem menos de 10 specs e todas cabem confortavelmente no contexto do
 
 O ponto de inflexão geralmente está em torno de 15-20 specs, ou quando o conteúdo total ultrapassa ~5.000 linhas. A partir daí, a fase de discovery começa a competir com o espaço de contexto que o modelo precisa para gerar código.
 
-## Resumo dos componentes
-
-| Componente | O que é | Onde vive |
-| --- | --- | --- |
-| `SPECS_INDEX.md` | Catálogo leve com metadados, resumos e owner. O modelo lê inteiro a cada sessão. | Raiz do repo |
-| `specs/` (ou fonte externa) | Specs completas. O modelo abre sob demanda, apenas a relevante. | Repo, submodule, ou Notion |
-| `specs/done/` | Specs concluídas. Arquivo histórico, fora do fluxo ativo. | Dentro de specs/ |
-| `CLAUDE.md` (trecho de specs) | Instrução explícita para o modelo seguir o fluxo: índice → classificar → spec → implementação. | Raiz do repo |
-| Mapa de dependências | Tabela no final do SPECS_INDEX mostrando relações entre specs. | Dentro do SPECS_INDEX |
-| Seção de dependências por spec | Dentro de cada spec, lista o que usa de outras specs e qual seção. | Dentro de cada spec |
-| Seção "Não fazer" | Boundaries explícitos de escopo negativo. Previne over-implementation pelo modelo. | Dentro de cada spec |
-| Critérios de aceitação | Condições verificáveis que alimentam o ciclo TDD e a verificação pós-implementação. | Dentro de cada spec |
-| Breakdown de tasks | Tasks com ordem de execução, dependências e marcador [P] para paralelismo. | Dentro de cada spec (Grande/Complexo) |
-| Resumo por entrada | 1-2 frases com termos técnicos. Permite ao modelo descartar specs irrelevantes sem abri-las. | Dentro do SPECS_INDEX |
-| Status por entrada | Previne implementação de specs em `rascunho` ou `descontinuada`. | Dentro do SPECS_INDEX |
-| Owner por entrada | Responsável pela spec (opcional). Útil para times com múltiplos PMs/leads. | Dentro do SPECS_INDEX |
-| IDs de requisitos (RF-XXX) | Identificador estável para citar no PR description e no review (Done checklist). | Dentro de cada spec + PR description |
-| Auto-sizing | Tabela de 4 tamanhos (Pequeno/Médio/Grande/Complexo) que define nível de cerimônia. | CLAUDE.md |
-| Context budget | Limite de ~60-70% do context window por sessão, por modelo. Previne degradação de qualidade. | CLAUDE.md |
-| STATE.md | Memória persistente entre sessões (decisões, blockers, lições, ideias adiadas). | specs/STATE.md |
-| Design doc | Decisões arquiteturais separadas da spec. Obrigatório para Complexo, recomendado para Grande. | specs/{id}-design.md |
-| Scope guardrail | 3 regras para não sair do escopo (não corrigir bugs alheios, não implementar ideias). | CLAUDE.md |
-| Fluxo RPI | Research → Plan → Implement em sessões separadas (Grande/Complexo). | CLAUDE.md |
-| `/spec` | Skill que cria spec + entrada no índice automaticamente, classificando complexidade. | Slash command |
-| `/setup-framework` | Skill que analisa projeto e gera toda a estrutura de arquivos do framework automaticamente. | Slash command |
-| `scripts/verify.sh` | CI check que valida integridade estrutural: índice ↔ filesystem + testes + segurança. | Raiz do repo / pipeline CI |

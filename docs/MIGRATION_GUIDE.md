@@ -32,23 +32,7 @@ Para ver o que mudaria sem aplicar:
 
 ## Notas de migracao por versao
 
-### v2.4 para v2.5
-
-- **Novas skills:** `security-review`, `seo-performance` e `golden-tests` adicionadas ao framework. Sao instaladas automaticamente como `structural`.
-- **Novo agent:** `seo-audit` para analise automatizada de SEO e performance. Instalado como `overwrite`.
-- **Acao necessaria:** nenhuma. O `/update-framework` adiciona os novos arquivos automaticamente.
-
-### v2.3 para v2.4
-
-- **Selecao de modelo nos agents:** campo `model:` adicionado ao frontmatter de todos os agents (opus, sonnet, haiku).
-- **Guidelines de dispatch autonomo:** agents agora incluem orientacoes sobre quando devem ser acionados.
-- **Acao necessaria:** nenhuma. Agents sao `overwrite` — substituidos automaticamente.
-
-### v2.2 para v2.3
-
-- **Campo `worktree` nos agents:** todos os agents ganharam `worktree: true/false` no frontmatter.
-- **Secao worktrees no CLAUDE.md:** o template inclui nova secao sobre worktrees e subagents.
-- **Acao necessaria:** revisar o diff do CLAUDE.md (estrategia `manual`) e incorporar a secao de worktrees manualmente.
+Notas detalhadas de cada release vivem em `migrations/v{X}-to-v{Y}.md` no repo do framework. O `/update-framework` aplica patches structural e mostra content patches do migration correspondente ao seu gap de versão.
 
 ## Estrategias de atualizacao
 
