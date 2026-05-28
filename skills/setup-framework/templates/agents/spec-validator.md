@@ -71,6 +71,19 @@ Verificar se `.claude/specs/{id}-plan.md` existe:
 
 - **Não existe:** registrar como ⚪ Info: "Sem execution-plan — verificação de cobertura não aplicável"
 
+### 8. Critérios de aceitação têm teste correspondente (gate de Done)
+
+Aplicar quando a spec está prestes a ser movida para `done/`.
+
+Para cada critério de aceitação e cada RF da spec:
+- Localizar teste correspondente por **comportamento** (nome do `describe`/`it`, arquivo testado, asserções)
+- Marcar: ✅ teste claro identificado | ⚠️ teste com nome ambíguo (cobre mas não dá pra ter certeza) | ❌ sem teste correspondente
+- Se ❌ ou ⚠️ majoritário: **bloquear move para `done/`**, reportar gap
+
+Não usar grep por RF-XXX no código — IDs não vivem no código nem no nome do teste (ver SPEC_DRIVEN_GUIDE "Comentários no código" e "Rastreabilidade spec ↔ implementação"). O check é leitura humana: bater spec contra teste por comportamento.
+
+Incluir seção "Cobertura de testes" no output (ver template abaixo).
+
 ## Output
 
 ```markdown
@@ -104,6 +117,7 @@ Verificar se `.claude/specs/{id}-plan.md` existe:
 | Critérios testáveis | ✅/❌ | N de M são testáveis |
 | Escopo negativo | ✅/❌ | Presente e concreto |
 | Cobertura do execution plan | ✅/⚪ | N de M RFs cobertos (ou "sem plano") |
+| Critérios com teste correspondente | ✅/⚠️/❌ | N de M critérios identificados em teste (gate pre-`done/`) |
 
 ## Cobertura do execution plan
 
@@ -115,6 +129,17 @@ Verificar se `.claude/specs/{id}-plan.md` existe:
 | CA-001: {texto} | ✅/⚠️/❌ | task-N | — ou {gap} |
 
 **Tasks sem RF mapeado (orphans):** task-N — {motivo ou "sem RF direto"}
+
+## Cobertura de testes
+
+*(Presente quando spec está prestes a ser movida para `done/`)*
+
+| RF / Critério | Cobertura | Teste(s) identificado(s) | Gap |
+|---|---|---|---|
+| RF-001: {texto} | ✅/⚠️/❌ | `shipping.test.ts > calcula taxa adicional para Norte` | — ou {gap} |
+| CA-001: {texto} | ✅/⚠️/❌ | `shipping.test.ts > rejeita CEP inválido` | — ou {gap} |
+
+**Bloqueio para `done/`:** sim se algum ❌ | sim se múltiplos ⚠️ | não caso contrário.
 
 ## Recomendação
 

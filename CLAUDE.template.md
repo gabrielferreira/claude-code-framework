@@ -11,7 +11,7 @@
 
 > Estas regras se aplicam a TODA interacao. Nao pular nenhuma, mesmo que o pedido pareca simples.
 
-1. **Spec-driven obrigatorio.** Antes de implementar → classificar o trabalho seguindo `.claude/skills/spec-driven/README.md`. **Quick task** (typo, bump, ajuste de mensagem/config, fix trivial sem lógica de negócio nova) → implementar direto, sem spec. **Spec única** → consultar specs existentes (via `SPECS_INDEX.md` ou Notion), criar se não existe. **Iniciativa maior** (2+ specs) → `/prd` antes. A complexidade determina o nível de detalhe (spec light para Pequeno, spec completa para Médio+).
+1. **Spec-driven obrigatorio.** Antes de implementar → classificar via `.claude/skills/spec-driven/README.md` § Triagem (5 categorias: Trivial / Pequeno / Médio / Grande / Complexo). **Trivial** (typo, bump, ajuste de string/config) commita direto, sem spec nem backlog. **Pequeno+** segue fluxo com spec light/completa. **Grande/Complexo** começa por design doc/PRD. A categoria determina o nível de cerimônia.
 2. **Skills sao pre-requisito, nao pos-requisito.** Ler a skill correspondente ANTES de comecar a codificar (ver mapeamento na secao "Skills" abaixo). Nao codificar primeiro e validar depois.
 3. **Agents para auditoria, nao para implementacao.** Agents devolvem relatorios. Se encontraram problemas → criar item no backlog ou spec. Nunca aplicar fix direto do report sem passar pelo fluxo spec-driven.
 4. **Nao assumir. Nao esconder confusao.** Se o pedido tem multiplas interpretacoes, apresentar — nao escolher silenciosamente. Se algo nao esta claro, parar e perguntar. Se existe abordagem mais simples, dizer. Pushback e esperado quando justificado.
@@ -147,17 +147,16 @@ Esta é uma das regras mais importantes do projeto. Testes são escritos **ANTES
 | 16 | Dev novo no projeto ou retomando após longa ausência? | `.claude/skills/onboarding/SKILL.md` | Recomendado |
 | 17 | Vai abrir Pull Request? | `.claude/skills/pr/SKILL.md` | Recomendado |
 | 18 | Vai definir produto/feature nova? | `.claude/skills/prd-creator/SKILL.md` | Recomendado |
-| 19 | Correção trivial (typo, bump, config)? | `.claude/skills/quick/SKILL.md` | ⛔ Sempre (se trivial) |
-| 20 | Item Grande/Complexo? Domínio novo? | `.claude/skills/research/README.md` | ⛔ Sempre (Grande/Complexo) |
-| 21 | Sessão caiu no meio de uma task (crash/timeout/context limit)? | `.claude/skills/resume/SKILL.md` | ⛔ Sempre |
-| 22 | Vai criar/modificar rota, endpoint ou service? | `.claude/skills/security-review/README.md` | ⛔ Sempre |
-| 23 | Vai mexer em página pública? | `.claude/skills/seo-performance/README.md` | Recomendado |
-| 24 | Vai criar nova spec? | `.claude/skills/spec-creator/SKILL.md` | ⛔ Sempre |
-| 25 | Vai implementar qualquer item não-trivial? | `.claude/skills/spec-driven/README.md` | ⛔ Sempre |
-| 26 | Vai escrever/modificar testes? | `.claude/skills/testing/README.md` | ⛔ Sempre |
-| 27 | Atualizar instalacao do framework no projeto | `.claude/skills/update-framework/SKILL.md` | Recomendado |
-| 28 | Converter projeto de modo light para full | `.claude/skills/upgrade-framework/SKILL.md` | Recomendado |
-| 29 | Vai criar/modificar componente visual? | `.claude/skills/ux-review/README.md` | Recomendado |
+| 19 | Item Grande/Complexo? Domínio novo? | `.claude/skills/research/README.md` | ⛔ Sempre (Grande/Complexo) |
+| 20 | Sessão caiu no meio de uma task (crash/timeout/context limit)? | `.claude/skills/resume/SKILL.md` | ⛔ Sempre |
+| 21 | Vai criar/modificar rota, endpoint ou service? | `.claude/skills/security-review/README.md` | ⛔ Sempre |
+| 22 | Vai mexer em página pública? | `.claude/skills/seo-performance/README.md` | Recomendado |
+| 23 | Vai criar nova spec? | `.claude/skills/spec-creator/SKILL.md` | ⛔ Sempre |
+| 24 | Vai implementar qualquer item não-trivial? | `.claude/skills/spec-driven/README.md` | ⛔ Sempre |
+| 25 | Vai escrever/modificar testes? | `.claude/skills/testing/README.md` | ⛔ Sempre |
+| 26 | Atualizar instalacao do framework no projeto | `.claude/skills/update-framework/SKILL.md` | Recomendado |
+| 27 | Converter projeto de modo light para full | `.claude/skills/upgrade-framework/SKILL.md` | Recomendado |
+| 28 | Vai criar/modificar componente visual? | `.claude/skills/ux-review/README.md` | Recomendado |
 <!-- skills-table:end -->
 
 {Adaptar: para sobrescrever defaults, criar seção `## Skills — overrides do projeto` abaixo com tabela `Skill | Obrigatório? | Trigger custom`.}

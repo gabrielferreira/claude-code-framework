@@ -97,7 +97,7 @@ O Claude lê o CLAUDE.md automaticamente ao iniciar. Para retomar trabalho:
 
 | Situação | Comando | O que acontece |
 |---|---|---|
-| Fix trivial (typo, config, ≤3 arquivos) | `/quick` | Implementa direto sem spec |
+| Trivial (typo, bump, config) | — (commit direto) | Sem spec, sem backlog — ver `spec-driven` § Triagem |
 | Escopo vago, domínio novo, gray areas | `/discuss` | Scout + decisões + spec gerada |
 | Tarefa clara, escopo definido | `/spec` | Cria spec estruturada |
 

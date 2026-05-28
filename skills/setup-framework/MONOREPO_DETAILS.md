@@ -351,7 +351,7 @@ raiz/
 **Hooks (pre-commit, etc.) em monorepo:**
 - Se o time usa hooks (pre-commit, husky, lefthook), configurar para rodar o verify.sh do sub-projeto afetado, nao todos
 - Exemplo com lefthook: `glob: "backend/**"` → roda `backend/scripts/verify.sh`
-- O setup nao configura hooks de pre-commit (husky/lefthook) automaticamente — apenas informa o modelo recomendado no SETUP_REPORT.md. Para o hook de pos-commit do Claude Code (PostToolUse), ver passo 3.12.
+- O setup nao configura hooks de pre-commit (husky/lefthook) automaticamente — apenas informa o modelo recomendado no SETUP_REPORT.md. Para o hook de pré-commit do Claude Code (PreToolUse), ver passo 3.12.
 
 ---
 

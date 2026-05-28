@@ -19,7 +19,7 @@ Toda saída de texto deve ser curta e direta. Verbosidade é custo, não qualida
 
 > Estas regras se aplicam a TODA interacao. Nao pular nenhuma, mesmo que o pedido pareca simples.
 
-1. **Spec-driven obrigatorio.** Antes de implementar → classificar o trabalho seguindo `.claude/skills/spec-driven/README.md`. **Quick task** (typo, bump, ajuste trivial) → implementar direto, sem spec. **Demais** → consultar specs existentes (via `SPECS_INDEX.md`), criar se não existe.
+1. **Spec-driven obrigatorio.** Antes de implementar → classificar via `.claude/skills/spec-driven/README.md` § Triagem (5 categorias). **Trivial** (typo, bump, ajuste de string/config) commita direto, sem spec nem backlog. **Pequeno+** → consultar specs existentes (via `SPECS_INDEX.md`), criar se não existe.
 2. **Skills sao pre-requisito, nao pos-requisito.** Ler a skill correspondente ANTES de comecar a codificar.
 3. **Nao assumir. Nao esconder confusao.** Se algo nao esta claro, parar e perguntar.
 4. **verify.sh antes de commit.** Sem excecoes.
@@ -80,17 +80,16 @@ Specs: consultar `SPECS_INDEX.md` para localizar. Arquivos em `.claude/specs/` (
 
 | # | Trigger | Skill | Obrigatório? |
 |---|---------|-------|-------------|
-| 1 | Correção trivial? | `/quick` — fast-path sem spec | ⛔ Sempre (se trivial) |
-| 2 | Vai implementar item não-trivial? | `.claude/skills/spec-driven/README.md` | ⛔ Sempre |
-| 3 | Vai escrever/modificar testes? | `.claude/skills/testing/README.md` | ⛔ Sempre |
-| 4 | Vai criar/modificar rota ou service? | `.claude/skills/security-review/README.md` | ⛔ Sempre |
-| 5 | Vai finalizar entrega? | `.claude/skills/definition-of-done/README.md` | ⛔ Sempre |
-| 6 | Vai adicionar log ou try/catch? | `.claude/skills/logging/README.md` | Recomendado |
-| 7 | Vai refatorar ou criar módulo? | `.claude/skills/code-quality/README.md` | Recomendado |
-| 8 | Vai criar nova spec? | `/spec {ID} {Título}` | ⛔ Sempre |
-| 9 | Vai atualizar o backlog? | `/backlog-update {ID} {ação}` | ⛔ Sempre |
-| 10 | Vai abrir Pull Request? | `/pr` | Recomendado |
-| 11 | Sessão caiu no meio de uma task? | `/resume` | ⛔ Sempre |
+| 1 | Vai implementar item não-trivial? | `.claude/skills/spec-driven/README.md` | ⛔ Sempre |
+| 2 | Vai escrever/modificar testes? | `.claude/skills/testing/README.md` | ⛔ Sempre |
+| 3 | Vai criar/modificar rota ou service? | `.claude/skills/security-review/README.md` | ⛔ Sempre |
+| 4 | Vai finalizar entrega? | `.claude/skills/definition-of-done/README.md` | ⛔ Sempre |
+| 5 | Vai adicionar log ou try/catch? | `.claude/skills/logging/README.md` | Recomendado |
+| 6 | Vai refatorar ou criar módulo? | `.claude/skills/code-quality/README.md` | Recomendado |
+| 7 | Vai criar nova spec? | `/spec {ID} {Título}` | ⛔ Sempre |
+| 8 | Vai atualizar o backlog? | `/backlog-update {ID} {ação}` | ⛔ Sempre |
+| 9 | Vai abrir Pull Request? | `/pr` | Recomendado |
+| 10 | Sessão caiu no meio de uma task? | `/resume` | ⛔ Sempre |
 
 ### Ordem de precedência
 

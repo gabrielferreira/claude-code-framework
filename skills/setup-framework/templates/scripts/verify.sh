@@ -38,12 +38,16 @@ section "Testes"
 
 # 1. Testes unitários e de integração passam
 # {ADAPTAR: comando de teste do projeto}
-if cd {backend} && npx jest --silent --forceExit 2>/dev/null; then
+# Exemplo Go:    TEST_OUTPUT=$(make test 2>&1)
+# Exemplo Node:  TEST_OUTPUT=$(cd {backend} && npx jest --forceExit 2>&1)
+TEST_OUTPUT=$(make test 2>&1)
+TEST_EXIT=$?
+if [ $TEST_EXIT -eq 0 ]; then
   pass "Testes passam"
 else
   fail "Testes FALHARAM — corrigir antes de commitar"
+  echo "$TEST_OUTPUT" | grep -E "FAIL|Error|error:|panic|no such" | head -10
 fi
-cd "$REPO_ROOT"
 
 # 1b. Build de produção passa
 # {ADAPTAR: comando de build do projeto}

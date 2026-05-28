@@ -217,12 +217,15 @@ Os templates prontos para copiar estão organizados por tipo de setup. Use A se 
     4. Limite: máximo de 2 specs dependentes por tarefa. Se precisar de mais, pare e pergunte — pode ser sinal de escopo grande demais.
     5. Se detectar dependência circular, carregue apenas a seção relevante de cada spec, não a spec inteira.
 
-    ### Rastreabilidade de requisitos
+    ### Comentários no código
 
-    Ao implementar código que atende diretamente um requisito funcional da spec:
-    - Adicione comentário: `// Implements RF-XXX from SPEC-ID: descrição curta`
-    - Em testes: `// Tests RF-XXX from SPEC-ID`
-    - Use o mesmo formato consistentemente para permitir grep.
+    Comente quando o "porquê" não está óbvio. Boa prática de engenharia, independe de existir spec.
+
+    **Comente:** regra de negócio não-óbvia, divergência intencional de convenção, workaround que alguém pode "limpar" por engano.
+
+    **Não comente:** quando o nome já explica, quando só repete o código, ou só para criar link com spec/ticket/RF. Esse link vive no PR description e no review — não no código (polui e fica stale quando a spec é renomeada).
+
+    Comente a **regra**, não a spec. Em vez de `// Implements RF-003`: `// CEP do Norte usa rota especial: transportadora padrão não cobre AM/RR/AP`.
 
     ### Scope guardrail — não sair do escopo
 
@@ -239,7 +242,7 @@ Os templates prontos para copiar estão organizados por tipo de setup. Use A se 
     - Se não lembrar se uma decisão foi aprovada, pergunte em vez de assumir.
 
     ### Ao criar código novo
-    - Referencie o ID do requisito funcional (RF-001, RF-002...) em comentários no código quando a lógica implementa diretamente um requisito da spec.
+    - Comente o **porquê** da regra quando não for óbvio (ver "Comentários no código" acima). Não cite spec/RF — esse link vive no PR description.
     - Respeite os edge cases documentados na spec — cada um deve ter cobertura de teste.
     ```
 
@@ -374,7 +377,7 @@ Cada entrada contém os campos mínimos para o modelo decidir se precisa abrir a
 | Campo | Propósito |
 | --- | --- |
 | Domínio | Agrupamento funcional (auth, billing, notifications). Permite ao modelo filtrar por área antes de ler as entradas. |
-| ID | Identificador único da spec. Pode ser o ID do tracker (AUTH-100, BILL-210). Permite rastreabilidade bidirecional entre código e spec. |
+| ID | Identificador único da spec. Pode ser o ID do tracker (AUTH-100, BILL-210). Usado no PR description e no review para conectar entrega → spec. |
 | Spec (caminho ou referência) | Onde encontrar a spec completa. Pode ser um path local, um Page ID do Notion, ou uma URL de Confluence. |
 | Status | `rascunho` · `aprovada` · `em andamento` · `concluída` · `descontinuada`. O modelo usa isso para decidir se deve implementar ou parar e perguntar. |
 | Owner | Quem é responsável pela spec. Opcional — útil em times onde specs têm responsáveis diferentes. |
@@ -401,7 +404,7 @@ A instrução deve cobrir estes pontos:
 3. **Respeitar o status.** Specs em `rascunho` não devem ser implementadas sem confirmação. Specs `descontinuada` não devem ser implementadas de forma alguma.
 4. **Focar na seção relevante.** Dentro da spec, o modelo lê a seção que importa para a tarefa (API Contract para endpoints, Edge Cases para testes, Data Model para migrations).
 5. **Classificar complexidade.** Antes de começar, avaliar se é Pequeno/Médio/Grande/Complexo e ajustar o fluxo (ver auto-sizing).
-6. **Referenciar requisitos no código.** IDs de requisitos funcionais (RF-001, RF-002) devem aparecer como comentários no código, criando rastreabilidade entre implementação e especificação.
+6. **Rastreabilidade via PR e review.** PR description lista RFs cobertos. Done checklist confirma manualmente cada critério da spec contra teste correspondente. Código e nome de teste descrevem regra/comportamento — não citam ID da spec.
 7. **Validar a spec contra o código atual.** Antes de implementar, confirmar que os arquivos e funções mencionados na spec ainda existem e se comportam como esperado.
 8. **Respeitar o scope guardrail.** Não implementar nada fora do escopo da task/spec. Ideias e bugs não relacionados vão para o backlog ou STATE.md.
 
@@ -913,39 +916,21 @@ Regra: antes de tocar em código, abrir os arquivos que a spec menciona e confir
 6. Só então escrever testes e implementar
 ```
 
-### Rastreabilidade bidirecional spec ↔ código (RF-XXX)
+### Rastreabilidade spec ↔ implementação
 
-Quando o dev comenta `// Implements RF-003 from CHECKOUT-1` no código, o loop se fecha: da spec para o código e do código de volta para a spec.
+Vive em dois lugares — nenhum deles é o código de produção ou o nome do teste:
 
-**Da spec para o código:**
+**1. PR description** — seção fixa listando RFs cobertos:
 
-```bash
-$ grep -rn "RF-003" src/
-src/checkout/shipping.ts:42:  // Implements RF-003 from CHECKOUT-1: cálculo de frete por CEP
-src/checkout/shipping.test.ts:15:  // Tests RF-003 from CHECKOUT-1
+```
+## Specs cobertas
+- CHECKOUT-1 RF-003: cálculo de frete por CEP
+- CHECKOUT-1 RF-004: taxa adicional para Norte
 ```
 
-**Do código para a spec:**
+**2. Done checklist (review)** — antes de mover spec para `done/`, review confirma 1:1 que cada critério da spec tem teste correspondente. Manual, não grep. Automatizado pelo agent `spec-validator` (check "Critérios com teste correspondente").
 
-```bash
-$ grep -rn "CHECKOUT-1" src/
-src/checkout/shipping.ts:42:  // Implements RF-003 from CHECKOUT-1
-src/checkout/shipping.ts:67:  // Implements RF-004 from CHECKOUT-1
-src/checkout/shipping.test.ts:15:  // Tests RF-003 from CHECKOUT-1
-src/checkout/shipping.test.ts:38:  // Tests RF-004 from CHECKOUT-1
-```
-
-**Na verificação pós-implementação:**
-
-```bash
-# Quais requisitos da spec CHECKOUT-1 foram implementados?
-$ grep -rn "from CHECKOUT-1" src/ | grep -oP 'RF-\d+' | sort -u
-RF-003
-RF-004
-RF-005
-
-# Comparar com a lista de RFs da spec para identificar gaps
-```
+Grep falha silenciosamente quando nome muda ou marcador some. Review humano falha alto — gap fica visível.
 
 ### Spec como proteção contra context drift do modelo
 
@@ -991,7 +976,7 @@ Wave 3 (integração):  T7 → T8
 - **Onde:** `src/routes/items.ts`
 - **Depende de:** T1 (schema precisa existir)
 - **Reutiliza:** middleware de auth existente
-- **Pronto quando:** Tests RF-003 from ITEMS-1 passam
+- **Pronto quando:** testes de listagem paginada (lista, paginação, ordenação) passam
 ```
 
 Tasks marcadas com `[P]` podem rodar em sub-agents simultâneos do Claude Code, cada um com seu próprio context limpo. Isso é especialmente útil para features que tocam em áreas independentes do código.
@@ -1015,11 +1000,10 @@ Template em `specs/DESIGN_TEMPLATE.md`. Obrigatório para Complexo, recomendado 
 
 Antes de mover uma spec para `concluída`:
 
-- [ ]  Cada critério de aceitação verificado no código (abrir o arquivo e confirmar, não de memória)
+- [ ]  Cada critério de aceitação verificado 1:1 contra teste correspondente (abrir spec + abrir arquivo de teste, confirmar nome a nome — não de memória)
 - [ ]  Cada checkbox do escopo marcado `[x]` ou movido para novo item no backlog
 - [ ]  Cada item da seção "Não fazer" confirmado como não implementado
 - [ ]  Todos os testes passam localmente
-- [ ]  Rastreabilidade verificada: grep pelos RF-XXX retorna implementação para todos os requisitos
 - [ ]  Docs atualizados (docstrings, README, contratos)
 - [ ]  Status no SPECS_INDEX atualizado para `concluída`
 - [ ]  Se implementação foi parcial: itens pendentes explícitos como novos cards no backlog
@@ -1031,7 +1015,7 @@ Red flags que indicam problema de processo:
 
 - Spec em `done/` com status `rascunho` no SPECS_INDEX → alguém implementou sem a spec estar aprovada
 - Spec em `done/` com checkboxes desmarcados → implementação incompleta aceita como completa
-- Grep por RF-XXX retorna menos requisitos do que a spec lista → funcionalidade faltando
+- Critério da spec não tem teste correspondente identificável → funcionalidade faltando ou teste com nome ambíguo
 - Seção "Não fazer" violada no código → escopo extrapolado
 
 ### CI check concreto
@@ -1176,7 +1160,7 @@ Endpoints, request/response examples, error codes.
 Cenários de borda documentados explicitamente.
 ```
 
-Os IDs numerados (RF-001) são importantes: o modelo pode referenciar `// Implements RF-003 from Spec: Checkout Flow` em comentários no código, criando um vínculo buscável entre implementação e requisito.
+Os IDs numerados (RF-001) são importantes para o PR description e para o review — não para anotar no código ou no nome do teste. O modelo cobre cada RF com um teste de nome descritivo do comportamento, e cita os RFs cobertos na descrição do PR.
 
 ## Manutenção do índice
 
@@ -1229,7 +1213,7 @@ O ponto de inflexão geralmente está em torno de 15-20 specs, ou quando o conte
 | Resumo por entrada | 1-2 frases com termos técnicos. Permite ao modelo descartar specs irrelevantes sem abri-las. | Dentro do SPECS_INDEX |
 | Status por entrada | Previne implementação de specs em `rascunho` ou `descontinuada`. | Dentro do SPECS_INDEX |
 | Owner por entrada | Responsável pela spec (opcional). Útil para times com múltiplos PMs/leads. | Dentro do SPECS_INDEX |
-| IDs de requisitos (RF-XXX) | Rastreabilidade bidirecional entre código e especificação via grep. | Dentro de cada spec + comentários no código |
+| IDs de requisitos (RF-XXX) | Identificador estável para citar no PR description e no review (Done checklist). | Dentro de cada spec + PR description |
 | Auto-sizing | Tabela de 4 tamanhos (Pequeno/Médio/Grande/Complexo) que define nível de cerimônia. | CLAUDE.md |
 | Context budget | Limite de ~60-70% do context window por sessão, por modelo. Previne degradação de qualidade. | CLAUDE.md |
 | STATE.md | Memória persistente entre sessões (decisões, blockers, lições, ideias adiadas). | specs/STATE.md |

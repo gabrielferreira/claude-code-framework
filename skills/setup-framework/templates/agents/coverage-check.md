@@ -5,6 +5,7 @@ default-required: recommended
 model: sonnet
 model-rationale: Checklist estruturado comparando metricas de coverage contra targets definidos.
 worktree: false
+tools: [Read, Grep, Glob, Bash]
 ---
 <!-- framework-tag: v2.53.0 framework-file: agents/coverage-check.md -->
 # Agent: Coverage Check

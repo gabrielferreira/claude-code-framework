@@ -19,7 +19,7 @@ user_invocable: true
 
 ## Quando NÃO usar
 
-- Para iniciar sessão em projeto sem STATE.md ativo (nada para retomar)
+- Pausa curta sem perda de contexto (continuar direto na mesma sessão)
 - Para revisar o que foi feito historicamente — usar `git log` para isso
 - Se a task foi concluída na sessão anterior — iniciar nova task normalmente
 

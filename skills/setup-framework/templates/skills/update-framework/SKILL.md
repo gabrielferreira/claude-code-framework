@@ -461,6 +461,42 @@ Se algum arquivo estava trackeado no git (STATE.md, `*-plan.md`, `*-research.md`
 - **NÃO executar `git rm --cached` automaticamente.** Os arquivos seguem trackeados até o usuário rodar o comando manualmente — `git rm --cached` afeta a working tree de outros devs e precisa de coordenação.
 - Apenas confirmar: ".gitignore atualizado com {N} entradas. Para remover arquivos do tracking, execute os comandos da seção 🔧 do relatório quando estiver coordenado com o time."
 
+### 3.8 Cleanup de placeholders legados (auto + report)
+
+Projetos instalados antes de v2.54.0 podem ter placeholders crus (`{src}`, `{ext}`, `{Adaptar: ...}`) em agents/skills/CLAUDE.md que nunca foram substituidos pelo setup. Esta sub-fase faz duas passagens:
+
+**3.8a — Substituicao automatica de `{src}/{ext}/{frontend}/{backend}/{tests}/{DB}`**
+
+Reusar a Fase 1 (deteccao de stack/estrutura) para obter os valores. Escanear `.claude/agents/*.md`, `.claude/skills/*/*.md` (e ate L2 em monorepo) procurando os placeholders. Substituir em-place com os valores detectados.
+
+| Placeholder | Mapeamento |
+|---|---|
+| `{src}` | path do diretorio de codigo principal |
+| `{ext}` | extensoes ativas separadas por virgula |
+| `{frontend}` / `{backend}` | paths dos sub-projetos (monorepo) ou vazio |
+| `{tests}` | path do diretorio de testes |
+| `{DB}` | nome do banco (se detectavel) |
+
+Se um placeholder nao tem mapeamento confiavel, deixar como esta — proxima sub-fase reporta.
+
+**Report no UPDATE_REPORT.md:** `✅ Substitui N placeholders em M arquivos` ou `⚠️ K placeholders sem mapeamento — listados abaixo`.
+
+**3.8b — Deteccao e report de `{Adaptar: ...}` residuais**
+
+Escanear os mesmos diretorios + CLAUDE.md (raiz e L2) procurando blocos `{Adaptar: ...}`. **Nao substituir** — substituicao precisa de input humano sobre o conteudo. Apenas reportar.
+
+**Report no UPDATE_REPORT.md:**
+```
+⚠️ {N} blocos {Adaptar:} residuais detectados:
+- .claude/agents/security-audit.md:42 — {Adaptar: regras especificas do dominio}
+- CLAUDE.md:38 — {Adaptar: regras inviolaveis do projeto}
+...
+
+Acoes sugeridas:
+- Preencher manualmente com conteudo especifico do projeto, ou
+- Converter em comentario HTML <!-- {Adaptar: ...} --> para o modelo ignorar
+```
+
 ---
 
 ## Fase 4 — Monorepo (se aplicável)
@@ -698,19 +734,29 @@ Após salvar:
 - Sugerir: "Revise os arquivos `manual` listados acima e ajuste conforme seu projeto."
 - **Se instalou skills novas com SKILL.md (slash commands):** avisar: "Skills novas instaladas so ficam disponiveis como slash commands apos iniciar uma **nova sessao** (ou `/clear`)."
 
-### Check: Hook de verificação pós-commit
+### Check: Hooks pré-commit e PR
 
 Se `scripts/verify.sh` ou `scripts/check.sh` existir no projeto:
 
 ```bash
-HOOK_OK=$(jq -e '.hooks.PostToolUse // empty' .claude/settings.json 2>/dev/null)
+HOOK_NEW=$(jq -e '.hooks.PreToolUse // empty' .claude/settings.json 2>/dev/null)
+HOOK_OLD=$(jq -e '.hooks.PostToolUse // empty' .claude/settings.json 2>/dev/null)
+SCRIPT_EXISTS=$([ -f .claude/hooks/pre-commit-verify.sh ] && echo yes || echo no)
 ```
 
-- **Hook ausente ou settings.json não existe:** adicionar ao UPDATE_REPORT.md:
+- **PreToolUse presente + script existe:** silêncio (ok — hooks configurados corretamente).
+- **PostToolUse legado presente:** adicionar ao UPDATE_REPORT.md:
   ```
-  💡 Hook pós-commit não configurado. Economiza tokens após cada git commit — ver docs/VERIFY_HOOK.md
+  ⚠️  Hook pós-commit legado (PostToolUse) detectado — migrar para PreToolUse com permissionDecision: deny. Ver docs/VERIFY_HOOK.md
   ```
-- **Hook já presente:** silêncio (não mencionar).
+- **Nenhum hook + settings.json não existe ou sem PreToolUse:** adicionar ao UPDATE_REPORT.md:
+  ```
+  💡 Hooks pré-commit não configurados — bloqueia commits quebrados antes de executar. Ver docs/VERIFY_HOOK.md
+  ```
+- **PreToolUse presente mas script `.claude/hooks/pre-commit-verify.sh` ausente:** adicionar ao UPDATE_REPORT.md:
+  ```
+  ⚠️  settings.json tem PreToolUse mas .claude/hooks/pre-commit-verify.sh não existe — recriar o script (ver docs/VERIFY_HOOK.md)
+  ```
 
 ---
 

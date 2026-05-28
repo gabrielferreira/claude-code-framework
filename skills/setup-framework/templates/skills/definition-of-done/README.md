@@ -23,15 +23,15 @@ user_invocable: false
 - Para WIP (work in progress) — aguardar a entrega estar completa
 - Para revisão de código de terceiros — este checklist é para quem implementa
 
-## Quick tasks (fast-path)
+## Trivial (fast-path)
 
-Para quick tasks (typo, bump de dependência, ajuste de mensagem/config, fix trivial sem lógica de negócio nova), o DoD é simplificado:
+Para tarefas **Trivial** (typo, bump de dependência, ajuste de string/config, sem regra de negócio nova — ver `spec-driven` § Triagem), o DoD é simplificado:
 
 - [ ] `bash scripts/verify.sh` passa sem erros
 - [ ] Commit segue Conventional Commits
 - [ ] PR aberto (não push direto para main)
 
-Sem spec, sem STATE.md, sem checklist completo abaixo. Se a mudança toca lógica de negócio, não é quick task — usar o checklist universal.
+Sem spec, sem STATE.md, sem checklist completo. Se a mudança toca lógica de negócio, não é Trivial — usar o checklist universal.
 
 ## Checklist universal (toda entrega não-trivial)
 
@@ -40,7 +40,7 @@ O checklist tem duas partes: o que a **máquina verifica** (verify.sh) e o que p
 ### Verificação automatizada (máquina)
 - [ ] `bash scripts/verify.sh` passa sem erros
 
-> O verify.sh cobre: testes passam, console.log, test.skip/only, contagens nos docs, prepared statements, secrets hardcoded, OWASP checks mecânicos, specs indexadas. Se o verify.sh passa, esses itens estão ok — não precisa verificar manualmente.
+> O verify.sh cobre o que está implementado nele no projeto. **Abrir `scripts/verify.sh` para confirmar os checks vigentes** antes de pular validação manual — o conjunto comum (testes, console.log, test.skip/only, prepared statements, secrets) costuma estar lá, mas o framework não garante o que cada projeto manteve/customizou.
 
 ### Planejamento (inteligência)
 

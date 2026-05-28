@@ -4,9 +4,9 @@
 
 ## Fluxo básico
 
-1. **Recebeu demanda?** → Classificar:
-   - Trivial (typo, config, 1-2 linhas)? → `/quick` — implementar direto
-   - Não trivial? → Continuar abaixo
+1. **Recebeu demanda?** → Classificar via `spec-driven` § Triagem (5 categorias):
+   - Trivial (typo, bump, ajuste de string/config)? → commit direto, sem spec
+   - Pequeno+? → Continuar abaixo
 
 2. **Criar spec:** `/spec {ID} {Título}`
    - Preencher: contexto, o que fazer, critérios de aceitação
@@ -27,7 +27,6 @@
 | `/spec {ID} {Título}` | Cria nova spec |
 | `/backlog-update {ID} add {título}` | Adiciona item ao backlog |
 | `/backlog-update {ID} done` | Marca item como concluído |
-| `/quick` | Fast-path para tarefas triviais |
 | `/resume` | Retoma sessão após crash/timeout |
 | `/pr` | Abre Pull Request |
 

@@ -313,6 +313,10 @@ Ao criar um novo agent, seguir este checklist:
 5. **Sincronizar** source + template (regra 1)
 6. **MANIFEST** com entrada completa (regra 2)
 7. **CLAUDE.template.md** — adicionar o agent ao mapeamento na secao "Agents"
+8. **Tools restritas por tier:**
+   - **Read-only sem MCP** (`worktree: false`, sem dependencia de tools MCP dinamicas): `tools: [Read, Grep, Glob, Bash]` no frontmatter. Garante mecanicamente que o agent nao edita arquivos e reduz contexto de schemas no dispatch.
+   - **Read-only com MCP** (ex: agents que consomem Notion via `notion-fetch`/`notion-search` quando o projeto esta em modo Notion): **omitir** o campo `tools:`. Whitelist com nomes fixos quebraria o dual-mode — tools MCP tem nomes dinamicos por projeto. O contrato read-only fica no prompt + `worktree: false`.
+   - **Write/execucao** (`worktree: true`, ex: task-runner, refactor-agent): **omitir** o campo `tools:` — precisam acesso completo.
 
 ## Padrao para criar skills
 

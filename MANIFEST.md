@@ -61,7 +61,6 @@ Skills têm `{placeholders}` substituídos por valores do projeto. Atualização
 | `.claude/skills/logging/README.md` | `skills/logging/README.md` | structural | core |
 | `.claude/skills/security-review/README.md` | `skills/security-review/README.md` | structural | core |
 | `.claude/skills/pr/SKILL.md` | `skills/pr/SKILL.md` | structural | core |
-| `.claude/skills/quick/SKILL.md` | `skills/quick/SKILL.md` | structural | core |
 | `.claude/skills/resume/SKILL.md` | `skills/resume/SKILL.md` | structural | core |
 | `.claude/skills/ux-review/README.md` | `skills/ux-review/README.md` | structural | conditional |
 | `.claude/skills/dba-review/README.md` | `skills/dba-review/README.md` | structural | conditional |
@@ -194,6 +193,14 @@ Estes scripts existem apenas no repo do framework. NAO são copiados para projet
 | `skills/update-framework/STRUCTURAL_MERGE_DETAILS.md` | Auxiliar: receita de merge structural extraída do SKILL.md (PF7) |
 | `skills/update-framework/NOTION_UPDATE_DETAILS.md` | Auxiliar: conteúdo condicional de Notion extraído do SKILL.md (PF7) |
 | `skills/update-framework/AUDIT_DETAILS.md` | Auxiliar: auditoria de completude extraída do SKILL.md (PF7) |
+
+### Hooks de automação
+
+| Arquivo no projeto | Source no framework | Estratégia | Tier |
+|---|---|---|---|
+| `.claude/hooks/pre-commit-verify.sh` | `skills/setup-framework/templates/.claude/hooks/pre-commit-verify.sh` | overwrite | full |
+
+`.claude/settings.json` não está nesta tabela — é gerado dinamicamente pelo setup/update, não copiado de template estático.
 
 ### Projeto-específicos (skip)
 

@@ -1,6 +1,6 @@
 ---
 name: spec-driven
-description: Classificacao de complexidade e roteamento (quick / spec / multi-spec)
+description: Classificacao de complexidade e roteamento (trivial / spec / multi-spec)
 trigger: Vai implementar qualquer item não-trivial?
 default-required: always
 user_invocable: false
@@ -25,11 +25,25 @@ user_invocable: false
 
 ## Triagem: classificar antes de iniciar
 
-> **Fast-path (quick task):** Correções triviais (typo, bump de dependência, ajuste de mensagem/config, rename, fix de 1-2 linhas sem nova lógica de negócio) não precisam de spec. Implementar → testar → verify.sh → commit → PR. Sem spec, sem STATE.md, sem DoD completo. Backlog pós-facto se relevante. **Se a mudança toca lógica de negócio, não é trivial.**
+Antes de implementar, classifique a tarefa em uma das 5 categorias. A categoria determina o nível de cerimônia (spec, plan, design doc, research).
 
-Para tudo que não é quick task, seguir o fluxo abaixo:
+| Categoria | Critérios | O que criar | Fluxo |
+|---|---|---|---|
+| **Trivial** | Typo, bump de dependência, ajuste de string/config, sem regra de negócio nova | — (nada) | Implementar → testar → verify.sh → commit → PR |
+| **Pequeno** | ≤3 arquivos, sem nova abstração, sem mudança de schema, sem regra de negócio nova | Spec light + entrada no backlog | Backlog → spec → implementa → testa → commit |
+| **Médio** | <10 tasks, escopo claro, sem decisão arquitetural | Spec breve + execution-plan | Backlog → spec → execution-plan → implementa → commit |
+| **Grande** | Multi-componente, >10 tasks, OU domínio novo, OU decisão arquitetural | Spec completa + breakdown + design doc (opcional) | Backlog → research (recomendado) → spec → design → execution-plan (waves) → implementa → commit |
+| **Complexo** | Ambiguidade alta, domínio novo, >20 tasks, OU 2+ specs filhas | PRD + decomposição em specs + design + tasks com `[P]` | Fluxo RPI (research/plan/implement) → spec → design → execution-plan (waves) → implementa → commit |
 
-## Fluxo: da demanda ao código
+**Na dúvida, classificar para cima** (Médio vira Grande > Pequeno vira Médio).
+
+**Safety valve:** se ao começar a planejar você enumera >5 tasks distintas ou identifica dependências complexas entre arquivos, reclassifique como Grande.
+
+**Por que Trivial não tem backlog:** typo/bump/ajuste de string não geram aprendizado nem dependência futura. O commit já é o registro.
+
+## Fluxo (Pequeno+): da demanda ao código
+
+> Para **Trivial**: pular esta seção e implementar direto.
 
 1. **Localizar a spec relevante ao domínio:**
    - **Modo Notion** (`## Integracao Notion (specs)` presente no `CLAUDE.md`): `notion-search` na database "Specs" filtrando por domínio/título. `notion-fetch` para abrir.
@@ -39,20 +53,9 @@ Para tudo que não é quick task, seguir o fluxo abaixo:
 4. **Verificar status da spec:**
    - `rascunho` → perguntar antes de implementar — pode estar incompleta.
    - `descontinuada` → NÃO implementar. Verificar qual spec a substituiu.
-5. **Classificar complexidade ANTES de começar.** O nível de cerimônia depende do tamanho:
-
-| Tamanho | Critério | O que criar | Fluxo |
-|---|---|---|---|
-| **Pequeno** | ≤3 arquivos, sem nova abstração, sem mudança de schema, sem regra de negócio nova | Spec light (contexto + critério mínimo) | Backlog → spec → implementa → testa → commit |
-| **Médio** | <10 tasks, escopo claro, sem decisão arquitetural | Spec breve (contexto + requisitos + critérios) | Backlog → spec → execution-plan → implementa → commit |
-| **Grande** | Multi-componente, >10 tasks | Spec completa + breakdown de tasks + design doc (opcional) | Backlog → research (recomendado) → spec → design → execution-plan (waves) → implementa → commit |
-| **Complexo** | Ambiguidade, domínio novo, >20 tasks | Spec + design + tasks com `[P]` + STATE.md | Fluxo RPI (skill research) → spec → design → execution-plan (waves) → implementa → commit |
-
-> **Toda mudança não-trivial tem spec.** Quick tasks seguem o fast-path (ver seção "Triagem" acima). Para o resto, a complexidade determina o nível de detalhe: Pequeno = spec light (2 frases de contexto + critério de aceitação). Médio+ = spec completa conforme template.
+5. **Se a spec não existe ainda:** criar conforme a categoria classificada acima.
 
 > **Execução (Médio+):** Implementar sequencialmente seguindo a ordem do execution-plan. Se o projeto usa sub-agents: delegar cada parte seguindo `.claude/skills/context-fresh/README.md` (sessão principal planeja, orquestra e integra; sub-agents executam).
-
-   Na dúvida, classificar para cima (Médio vira Grande). **Safety valve:** se ao listar tasks inline aparecem >5 steps ou dependências complexas, reclassificar como Grande.
 
 > **Gate obrigatório (Médio+):** Antes de escrever a primeira linha de código, devem existir **como arquivos no disco**:
 > 1. Spec com status `aprovada` (arquivo em `.claude/specs/` ou página no Notion)
@@ -145,7 +148,7 @@ Toda implementação segue uma sequência de fases com critérios explícitos de
   O PR draft serve como: (1) histórico do plano, (2) container dos commits de implementação, (3) review incremental. O `/pr` no final atualiza o body e tira do draft.
 
 **Execute (`/clear` ou sessão nova — contexto limpo):**
-- Carregar APENAS: spec + design doc + STATE.md + `{id}-research.md` (se existe) + `{id}-plan.md`
+- Além do contexto base (CLAUDE.md + framework-defaults + skills pré-requisito), abrir: spec + design doc + STATE.md + `{id}-research.md` (se existe) + `{id}-plan.md`
 - Implementar seguindo a ordem do execution-plan, uma parte por vez
 - Se o projeto usa sub-agents: seguir protocolo de despacho da skill context-fresh (`.claude/skills/context-fresh/README.md`)
 
@@ -192,7 +195,7 @@ Regra: **"Está na definição da minha task? Se não, não toco."**
 Durante a implementação, ideias e descobertas vão surgir. Não agir sobre elas:
 
 1. **Melhoria ou ideia** → registrar em `STATE.md` seção "Notas" + continuar task atual
-2. **Bug real encontrado** → registrar em `STATE.md` seção "Notas" ou resolver como quick task (se trivial)
+2. **Bug real encontrado** → registrar em `STATE.md` seção "Notas" ou resolver como Trivial (se aplicável — ver § Triagem)
 3. **Tentação de scope creep** → criar entrada no backlog como novo item. Não misturar com a task atual
 
 O heurístico: "Se não está nos critérios de aceitação da minha task, não entra neste commit."
