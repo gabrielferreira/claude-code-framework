@@ -7,6 +7,51 @@ Este projeto segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [2.55.0] — 2026-05-28
+
+Auditoria de prolixidade do framework — 5 ondas, saldo **~5.000 linhas cortadas** do conteúdo distribuído sem perda de funcionalidade. Cobre os 75 findings da auditoria + 3 itens originalmente deferidos (F12-D mantido por decisão consciente; O3-3 e F16-SA executados).
+
+### Adicionado
+
+- **Skill `security-review-backend`** (118 linhas) e **`security-review-frontend`** (66 linhas) com triggers específicos. Dev backend não carrega checklist frontend (e vice-versa).
+- **`prd-creator/PROTOCOL.md`** lazy-loaded — 10 passos de root cause analysis com exemplos concretos do caso "Suporte" amarrando templates de 5-porques, Como, Miro e Mermaid. Skill principal fica curta (apenas wrapper); protocolo só carrega em deep dives.
+- **`update-framework` split em orchestrator + 8 `phases/*.md`** lazy. SKILL.md vira tabela de fases; cada fase carrega só quando executada (`phases/00-locate-validate.md` até `phases/05-report.md`).
+- **Hooks pré-commit/PR extraídos** para scripts dedicados: `.claude/hooks/sensitive-warn.sh` (avisa staged files em paths críticos) e `.claude/hooks/pr-dod-reminder.sh` (lembra DoD antes de `gh pr create`). Antes eram JSON inline ilegível no `settings.json`.
+- **Portable prompts opt-in** (`docs/portable/PRD_PORTABLE_PROMPT.md` e `BUG_INVESTIGATION_PORTABLE_PROMPT.md`). Setup pergunta no Bloco 2c (default N); update detecta caminho antigo e oferece migração ou remoção.
+
+### Mudado
+
+- **`docs/ACCESS_CONTROL.md`** (242→81 linhas) e **`docs/ARCHITECTURE.md`** (208→75 linhas) viraram **esqueletos puros** — estrutura de seções + prompts guiados sem prescrição de stack (era SQL/Postgres/JWT/Express). `docs/SECURITY_AUDIT.md` mantido na íntegra (OWASP é padrão da indústria).
+- **`docs/WORKFLOW_DIAGRAM.md`** (398→150 linhas) — ASCII art substituído por listas numeradas + 1 diagrama de visão geral.
+- **`docs/SKILLS_GUIDE.md`** (339→59 linhas) — 27 seções repetitivas viraram 4 tabelas compactas por função.
+- **`docs/SPEC_DRIVEN_GUIDE.md`** — apêndices A/B consolidados, "Por quê" colapsado, 15 refs bibliográficas → 3 core.
+- **Skills `testing`, `code-quality`, `golden-tests`, `api-testing`, `logging`** — code blocks multi-stack removidos (Jest/Python/Node/Go/Rust/Dart/C#). Devs adaptam a partir do conceito + suas próprias docs de stack.
+- **`pr/SKILL.md` Passo 0** verboso (50+ linhas) → tabela `Check | Comando | Falha → ação`.
+- **`agents/security-audit` output template** com placeholders (risco de copy-paste literal) → versão enxuta com regras de estrutura.
+- **`CLAUDE.template`** + framework-defaults — múltiplos cortes (Mindset por domínio, Regras de código, model-selection, orchestration, etc.) sem perda de comportamento.
+
+### Renomeado
+
+- **`skills/security-review/`** → split em **`skills/security-review-backend/`** + **`skills/security-review-frontend/`**. Cross-refs atualizadas em CLAUDE.template, agents (security-audit, infra-audit, refactor-agent, task-runner), skills (api-testing, dependency-audit, context-fresh), docs (SKILLS_GUIDE, SKILLS_MAP, SETUP_GUIDE, SPEC_EXAMPLE, VERIFY_HOOK), templates-light/CLAUDE.md.
+- **`docs/PRD_PORTABLE_PROMPT.md`** → `docs/portable/PRD_PORTABLE_PROMPT.md` (mesmo para `BUG_INVESTIGATION_PORTABLE_PROMPT.md`).
+- **`skills/prd-creator/SKILL.md`** — protocolo de 10 passos extraído para `PROTOCOL.md` lazy.
+- **`skills/update-framework/SKILL.md`** — fases extraídas para `phases/*.md` lazy.
+
+### Removido
+
+- Skill antiga `skills/security-review/` (substituída pelo split).
+- Cenários redundantes do `SETUP_GUIDE` (5 cenários cobrindo o mesmo fluxo); "Impacto no consumo de tokens"; "Resumo dos componentes" duplicado.
+- Stack-specific code examples em `testing`, `code-quality`, `golden-tests`, `api-testing`, `logging`.
+
+### Migração
+
+Ver `migrations/v2.54.0-to-v2.55.0.md`. Mudanças **⚠️ Migravel** principais:
+- Rename de skill `security-review/` → split (projetos precisam renomear/dividir customizações)
+- Skill splits: `prd-creator`, `update-framework` ganham arquivos novos (`PROTOCOL.md`, `phases/`) — adicionados via structural merge
+- Portable prompts: movidos para `docs/portable/` — update detecta caminho antigo e oferece migração/remoção
+- Hooks JSON inline → `.sh`: `settings.json` precisa do bloco PreToolUse atualizado (documentado no migration)
+- ACCESS_CONTROL e ARCHITECTURE viraram esqueletos: projetos com conteúdo customizado precisam revisar manualmente (structural merge não cobre intra-section)
+
 ## [2.54.0] — 2026-05-28
 
 ### Adicionado
