@@ -61,7 +61,6 @@ Skills têm `{placeholders}` substituídos por valores do projeto. Atualização
 | `.claude/skills/logging/README.md` | `skills/logging/README.md` | structural | core |
 | `.claude/skills/security-review/README.md` | `skills/security-review/README.md` | structural | core |
 | `.claude/skills/pr/SKILL.md` | `skills/pr/SKILL.md` | structural | core |
-| `.claude/skills/quick/SKILL.md` | `skills/quick/SKILL.md` | structural | core |
 | `.claude/skills/resume/SKILL.md` | `skills/resume/SKILL.md` | structural | core |
 | `.claude/skills/ux-review/README.md` | `skills/ux-review/README.md` | structural | conditional |
 | `.claude/skills/dba-review/README.md` | `skills/dba-review/README.md` | structural | conditional |

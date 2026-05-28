@@ -29,8 +29,8 @@ Harness engineering é a disciplina de configurar as instruções, constraints e
 │  (checks evolutivos + OWASP)               │
 ├─────────────────────────────────────────────┤
 │  Slash commands (SKILL.md)                  │  ← Automação de processos
-│  (/spec, /pr, /discuss, /quick, /resume,    │
-│   /onboarding, /setup-framework, +6 mais)   │
+│  (/spec, /pr, /discuss, /resume,            │
+│   /onboarding, /setup-framework, +5 mais)   │
 ├─────────────────────────────────────────────┤
 │  docs/                                      │  ← Documentação expandida
 │  (git, guias, arquitetura, segurança)       │
@@ -402,7 +402,6 @@ Slash commands são skills invocáveis pelo usuário com `/nome`.
 | `/backlog-update` | Adicionar, concluir ou editar itens no backlog |
 | `/pr` | Preencher PR template com contexto de spec + diff e abrir via gh |
 | `/discuss` | Modo conversacional — scout + gray areas + spec gerada ao final |
-| `/quick` | Quick task — implementação direta sem spec para correções triviais |
 | `/resume` | Retomada estruturada após crash, timeout ou context limit |
 | `/onboarding` | Guia contextualizado do fluxo de trabalho para devs novos |
 | `/map-codebase` | Analisa o projeto em paralelo e gera mapa de stack e arquitetura |
@@ -884,7 +883,6 @@ claude-code-framework/
     ├── spec-creator/SKILL.md              # /spec
     ├── pr/SKILL.md                        # /pr
     ├── discuss/SKILL.md                   # /discuss
-    ├── quick/SKILL.md                     # /quick
     ├── resume/SKILL.md                    # /resume
     ├── onboarding/SKILL.md                # /onboarding
     ├── map-codebase/SKILL.md              # /map-codebase
