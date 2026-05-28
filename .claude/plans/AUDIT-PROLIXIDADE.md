@@ -118,12 +118,12 @@
 - [x] **F4-SA [P]** Duplicação `spec-driven` § Pós-implementação vs DoD (já em O3-5).
 - [x] **F8-SA [P]** Mesma duplicação acima (consolidar com O3-5).
 - [x] **F14-SA [P]** `agents/debugger.md` regra "stuck-detector" repetida 3x → manter 1 ocorrência.
-- [ ] **F16-SA [M]** `security-review` Backend + Frontend juntos (arrastam contexto frontend para tasks backend) → split em sub-skills ou setor por gatilho.
-- [ ] **F19-SA [M]** "Quando NÃO usar" inflado em várias skills → eliminar bullets óbvios.
+- [ ] **F16-SA [M]** `security-review` Backend+Frontend split — **deferido para PR próprio**. Refactor que cria 2 skills novas (security-review-backend / -frontend) ou reorganiza por seção condicional. Não-trivial, melhor isolar.
+- [x] **F19-SA [M]** "Quando NÃO usar" — auditado: apenas 3 skills com 4+ bullets (context-fresh, research, discuss), todos bullets úteis. Nenhuma ação necessária — os bullets óbvios criticados pela auditoria já haviam sido removidos em ondas anteriores.
 - [x] **F20-SA [P]** `execution-plan` "Mapa de arquivos" sem dizer como descobrir → adicionar instrução.
 - [x] **F21-SA [P]** `spec-driven` PR draft com comandos `gh` inline → mover para skill `pr`; spec-driven só referencia.
 - [x] **F22-SA [P]** `agents/security-audit` output template completo com placeholders (risco de copy-paste literal) → versão enxuta (regras de estrutura).
-- [ ] **F27-SA [M]** `pr/SKILL.md` Passo 0 verboso (50+ linhas de validações) → tabela `Check | Comando | Falha → ação`.
+- [x] **F27-SA [M]** `pr/SKILL.md` Passo 0 verboso (50+ linhas de validações) → tabela `Check | Comando | Falha → ação`.
 
 ---
 
