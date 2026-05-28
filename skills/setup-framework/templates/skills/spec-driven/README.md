@@ -206,21 +206,11 @@ Se a spec tem RFs com marcadores `[ADDED]`/`[MODIFIED]`/`[REMOVED]`, seguir esta
 
 Specs sem marcadores continuam funcionando — os marcadores sao aditivos.
 
-## Pós-implementação — EXECUTAR TODOS OS PASSOS (tool calls reais)
+## Pós-implementação
 
-> **REGRA:** cada passo abaixo deve ser EXECUTADO (Read, Edit, Bash), nao apenas mencionado. Se a spec nao foi aberta e editada, se o STATE.md nao foi resetado, se o verify.sh nao foi rodado — a conclusao e invalida. "Ja fiz" sem tool call = nao fez.
+Seguir o checklist completo em `.claude/skills/definition-of-done/README.md` § "Validação final". Esse checklist cobre: marcar checkboxes, atualizar metadata, mover para `done/`, atualizar índice, resetar STATE.md, rodar `verify.sh`, deletar artefatos de trabalho, sugerir `/pr`.
 
-1. **Marcar checkboxes na spec** — abrir a spec (Read), marcar cada `- [ ]` como `- [x]` (Edit), atualizar status para `concluida`, atualizar metadata (Responsavel, Concluida em).
-2. **Mover spec para done/** (apenas modo local) — `mv .claude/specs/{id}.md .claude/specs/done/` (Bash). **Mover entrada do `SPECS_INDEX.md` para `SPECS_INDEX_ARCHIVE.md`** (Edit). No **modo Notion**: atualizar a property "Status" para `concluida` via `notion-update-page` — não há arquivo a mover nem índice a atualizar (SW8, v2.52.0).
-3. **Se a spec nao foi 100% coberta:** NAO mover para `done/`. Status `parcial`, criar sub-itens no backlog.
-4. **Se spec descontinuada:** atualizar status. Modo local: mover entrada para `SPECS_INDEX_ARCHIVE.md` (secao Descontinuadas). Modo Notion: Status `descontinuada` na database, sem passo extra.
-5. **Se adicionou regra nova:** adicionar check em `scripts/verify.sh` (secao CHECKS EVOLUTIVOS).
-6. **Resetar STATE.md** — limpar "Em andamento" (nenhum item ativo), "Proximo" com proximo item do backlog (ou vazio), "Notas" limpo de contexto do item concluido. Nenhum trabalho em progresso.
-7. **Rodar verify.sh** — `bash scripts/verify.sh` (Bash). Zero ❌.
-8. **Deletar artefatos de trabalho** — remover `{id}-plan.md` e `{id}-research.md` de `.claude/specs/` (Bash). Commitar a remocao (fica no historico do PR mas nao polui o repo apos merge).
-9. **Sugerir finalizar PR** — perguntar ao dev: "DoD completo. PR draft #{number} esta pronto para review. Quer executar `/pr` para atualizar o body e marcar como ready? [Sim/Nao]". Se sim: executar `/pr`. Se nao: informar que o PR draft continua aberto para o dev finalizar manualmente. Nunca push direto para `main`.
-
-> **Modo local:** se `SPECS_INDEX_ARCHIVE.md` nao existe no projeto, criar com o template do framework antes de mover. **Modo Notion:** sem `SPECS_INDEX_ARCHIVE.md` — Status concluida na database e suficiente.
+DoD é a fonte única de "como fechar uma spec". Esta skill (spec-driven) apenas referencia.
 
 ## Checklist
 

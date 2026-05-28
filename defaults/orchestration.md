@@ -1,7 +1,7 @@
 <!-- framework-tag: v2.54.0 framework-file: defaults/orchestration.md -->
 ## Execução por agents — orquestração
 
-A sessão principal atua como **tech lead**: planeja, delega, integra. Sub-agents são desenvolvedores que executam partes específicas.
+A sessão principal planeja, delega e integra. Sub-agents executam partes específicas.
 
 ### Checkpoint obrigatório
 
