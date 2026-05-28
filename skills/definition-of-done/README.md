@@ -40,7 +40,7 @@ O checklist tem duas partes: o que a **máquina verifica** (verify.sh) e o que p
 ### Verificação automatizada (máquina)
 - [ ] `bash scripts/verify.sh` passa sem erros
 
-> O verify.sh cobre: testes passam, console.log, test.skip/only, contagens nos docs, prepared statements, secrets hardcoded, OWASP checks mecânicos, specs indexadas. Se o verify.sh passa, esses itens estão ok — não precisa verificar manualmente.
+> O verify.sh cobre o que está implementado nele no projeto. **Abrir `scripts/verify.sh` para confirmar os checks vigentes** antes de pular validação manual — o conjunto comum (testes, console.log, test.skip/only, prepared statements, secrets) costuma estar lá, mas o framework não garante o que cada projeto manteve/customizou.
 
 ### Planejamento (inteligência)
 

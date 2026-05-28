@@ -148,7 +148,7 @@ Toda implementação segue uma sequência de fases com critérios explícitos de
   O PR draft serve como: (1) histórico do plano, (2) container dos commits de implementação, (3) review incremental. O `/pr` no final atualiza o body e tira do draft.
 
 **Execute (`/clear` ou sessão nova — contexto limpo):**
-- Carregar APENAS: spec + design doc + STATE.md + `{id}-research.md` (se existe) + `{id}-plan.md`
+- Além do contexto base (CLAUDE.md + framework-defaults + skills pré-requisito), abrir: spec + design doc + STATE.md + `{id}-research.md` (se existe) + `{id}-plan.md`
 - Implementar seguindo a ordem do execution-plan, uma parte por vez
 - Se o projeto usa sub-agents: seguir protocolo de despacho da skill context-fresh (`.claude/skills/context-fresh/README.md`)
 
