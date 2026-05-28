@@ -1219,6 +1219,35 @@ Copiar `${FRAMEWORK_PATH}/.github/pull_request_template.md` para `.github/pull_r
 - **Se o usuario informou formato de PR customizado no Bloco 5 (Convencoes):** perguntar se quer manter o template existente ou substituir pelo do framework.
 - **Criar diretorio `.github/` se nao existir.**
 
+### 3.15 Substituicao de placeholders em agents/skills
+
+Templates de agents e skills (`code-quality`, `dba-review`, `mock-mode`, `security-audit`, etc.) contem placeholders `{src}`, `{ext}`, `{frontend}`, `{backend}`, `{tests}` em greps/exemplos de codigo. Substituir pelos paths/extensoes detectados na Fase 1 antes de finalizar.
+
+**Mapeamento** (usar valores detectados na Fase 1.1/1.2):
+
+| Placeholder | Substitui por | Fonte |
+|---|---|---|
+| `{src}` | path do diretorio de codigo principal (ex: `src`, `backend/src`) | deteccao de stack |
+| `{ext}` | extensoes ativas separadas por virgula (ex: `ts,tsx`, `js`, `py`) | stack detectado |
+| `{frontend}` | path do frontend (ex: `frontend`, `apps/web`) | mapa monorepo |
+| `{backend}` | path do backend (ex: `backend`, `services/api`) | mapa monorepo |
+| `{tests}` | path do diretorio de testes (ex: `tests`, `__tests__`) | deteccao de stack |
+| `{DB}` | nome do banco (ex: `PostgreSQL`, `MySQL`) | resposta do questionario |
+
+**Aplicacao:** apos copiar os arquivos para `.claude/agents/` e `.claude/skills/`, rodar substituicao em todos os `.md` desses diretorios. Se um placeholder nao tem mapeamento (ex: projeto sem frontend), deixar o placeholder original — proxima fase reportara.
+
+**Validacao:** apos substituicao, escanear novamente. Se sobraram placeholders nao mapeados, adicionar ao SETUP_REPORT como `⚠️ N placeholders nao resolvidos em {arquivo}` para o dev preencher manualmente.
+
+### 3.16 Validacao de placeholders `{Adaptar: ...}` residuais
+
+Apos gerar todos os arquivos, escanear `CLAUDE.md` (raiz + L2 em monorepo), `.claude/agents/*.md`, `.claude/skills/*/*.md`, `docs/*.md` procurando blocos `{Adaptar: ...}`. Para cada bloco encontrado:
+
+1. **Se o questionario coletou contexto que pode preencher o bloco** (ex: `{Adaptar: mindset backend}` e o usuario respondeu sobre stack backend): preencher.
+2. **Se nao tem contexto suficiente:** converter o bloco em comentario HTML (`<!-- {Adaptar: ...} -->`) para o modelo ignorar e o humano ver ao abrir o arquivo.
+3. **Em ambos os casos, registrar no SETUP_REPORT** quais arquivos tiveram blocos resolvidos vs convertidos em comentario.
+
+**Justificativa:** placeholders `{Adaptar: ...}` que sobrevivem viram instrucoes para o modelo no dia a dia. Forcar resolucao (ou converter em comentario) garante que o contexto carregado em toda sessao e apenas conteudo intencional.
+
 ---
 
 ## Fase 4 — Sugestao de skills customizadas

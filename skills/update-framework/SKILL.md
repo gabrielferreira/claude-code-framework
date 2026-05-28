@@ -461,6 +461,42 @@ Se algum arquivo estava trackeado no git (STATE.md, `*-plan.md`, `*-research.md`
 - **NÃO executar `git rm --cached` automaticamente.** Os arquivos seguem trackeados até o usuário rodar o comando manualmente — `git rm --cached` afeta a working tree de outros devs e precisa de coordenação.
 - Apenas confirmar: ".gitignore atualizado com {N} entradas. Para remover arquivos do tracking, execute os comandos da seção 🔧 do relatório quando estiver coordenado com o time."
 
+### 3.8 Cleanup de placeholders legados (auto + report)
+
+Projetos instalados antes de v2.54.0 podem ter placeholders crus (`{src}`, `{ext}`, `{Adaptar: ...}`) em agents/skills/CLAUDE.md que nunca foram substituidos pelo setup. Esta sub-fase faz duas passagens:
+
+**3.8a — Substituicao automatica de `{src}/{ext}/{frontend}/{backend}/{tests}/{DB}`**
+
+Reusar a Fase 1 (deteccao de stack/estrutura) para obter os valores. Escanear `.claude/agents/*.md`, `.claude/skills/*/*.md` (e ate L2 em monorepo) procurando os placeholders. Substituir em-place com os valores detectados.
+
+| Placeholder | Mapeamento |
+|---|---|
+| `{src}` | path do diretorio de codigo principal |
+| `{ext}` | extensoes ativas separadas por virgula |
+| `{frontend}` / `{backend}` | paths dos sub-projetos (monorepo) ou vazio |
+| `{tests}` | path do diretorio de testes |
+| `{DB}` | nome do banco (se detectavel) |
+
+Se um placeholder nao tem mapeamento confiavel, deixar como esta — proxima sub-fase reporta.
+
+**Report no UPDATE_REPORT.md:** `✅ Substitui N placeholders em M arquivos` ou `⚠️ K placeholders sem mapeamento — listados abaixo`.
+
+**3.8b — Deteccao e report de `{Adaptar: ...}` residuais**
+
+Escanear os mesmos diretorios + CLAUDE.md (raiz e L2) procurando blocos `{Adaptar: ...}`. **Nao substituir** — substituicao precisa de input humano sobre o conteudo. Apenas reportar.
+
+**Report no UPDATE_REPORT.md:**
+```
+⚠️ {N} blocos {Adaptar:} residuais detectados:
+- .claude/agents/security-audit.md:42 — {Adaptar: regras especificas do dominio}
+- CLAUDE.md:38 — {Adaptar: regras inviolaveis do projeto}
+...
+
+Acoes sugeridas:
+- Preencher manualmente com conteudo especifico do projeto, ou
+- Converter em comentario HTML <!-- {Adaptar: ...} --> para o modelo ignorar
+```
+
 ---
 
 ## Fase 4 — Monorepo (se aplicável)
