@@ -60,21 +60,7 @@ Golden tests precisam de serializers para normalizar dados dinâmicos. Sem eles,
 | Hashes | `$2b$10$...` | `→ "[HASH]"` |
 | Contadores dinâmicos | `count: 42` | Manter se determinístico, normalizar se não |
 
-**Exemplo de serializer (JavaScript/Jest):**
-
-```javascript
-expect.addSnapshotSerializer({
-  test: (val) => typeof val === "string" && /^\d{4}-\d{2}-\d{2}T/.test(val),
-  print: () => '"[TIMESTAMP]"',
-});
-
-expect.addSnapshotSerializer({
-  test: (val) => typeof val === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-/.test(val),
-  print: () => '"[UUID]"',
-});
-```
-
-{Adaptar para o test framework do projeto.}
+**Como serializar (padrão):** registrar um serializer por tipo de campo dinâmico que (1) detecta o padrão (regex de timestamp ISO, UUID v4, JWT, etc.) e (2) substitui pelo placeholder estável (`[TIMESTAMP]`, `[UUID]`, etc.). A API varia: Jest tem `expect.addSnapshotSerializer`, pytest-snapshot tem `serializers=...`, insta (Rust) tem filters, etc. {Adaptar ao framework de teste do projeto.}
 
 ## Regras
 

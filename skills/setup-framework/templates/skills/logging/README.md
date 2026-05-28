@@ -34,15 +34,6 @@ user_invocable: false
 
 ## Formato obrigatório
 
-```javascript
-// ✅ Correto — prefixo [MODULE], dados estruturados
-console.error("[AUTH] Token refresh falhou:", { accountId, reason: "expired" });
-
-// ❌ Errado — texto livre, sem módulo, dados sensíveis
-console.log("Erro ao processar para " + email);
-console.error(err);  // stack trace em produção
-```
-
 ## O que NUNCA logar
 
 - {Dados sensíveis do domínio — PII, cartão, senha, tokens, etc.}
@@ -64,62 +55,17 @@ console.error(err);  // stack trace em produção
 
 {Se usa asyncHandler ou equivalente, o error handler global já cuida.}
 
-```javascript
-// ✅ OK — asyncHandler propaga para global handler
-router.get("/resource/:id", auth, asyncHandler(async (req, res) => {
-  const result = await db.query("SELECT id FROM resources WHERE id = $1", [id]);
-  if (result.rows.length === 0) return res.status(404).json({ error: "not_found" });
-  res.json(result.rows[0]);
-}));
-```
-
 ### Rota com serviço externo
 
 Try/catch OBRIGATÓRIO — para log contextual e status específico (502/503).
-
-```javascript
-try {
-  const result = await externalService.call(data);
-  res.json(result);
-} catch (err) {
-  console.error("[SERVICE] Erro:", { context, error: err.message });
-  res.status(502).json({ error: "service_unavailable", message: "Serviço temporariamente indisponível." });
-}
-```
 
 ### Fallback no catch (compensação)
 
 Se o catch executa operação que pode falhar, DEVE ter try/catch próprio.
 
-```javascript
-} catch (err) {
-  try {
-    await compensate(resourceId);  // protegido — não esconde erro original
-  } catch (compErr) {
-    console.error("[MODULE] Falha ao compensar:", { resourceId, error: compErr.message });
-  }
-  console.error("[MODULE] Erro principal:", { error: err.message });
-  res.status(502).json({ error: "service_error" });
-}
-```
-
 ### Transaction
 
 SEMPRE: `try/catch/finally` com `BEGIN`, `COMMIT`, `ROLLBACK`, `client.release()`.
-
-```javascript
-const client = await db.connect();
-try {
-  await client.query("BEGIN");
-  // ... queries com client (não db) ...
-  await client.query("COMMIT");
-} catch (err) {
-  await client.query("ROLLBACK");
-  throw err;
-} finally {
-  client.release();  // SEMPRE — mesmo se ROLLBACK falhar
-}
-```
 
 ## Módulos registrados
 

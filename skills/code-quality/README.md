@@ -91,16 +91,11 @@ Se um valor de negocio aparece em mais de 2 arquivos -> extrair para constante c
 
 ### Verificacao por runtime
 
-{Adaptar ao runtime do projeto}
+{Adaptar ao runtime do projeto — comando que valida sintaxe sem executar.}
 
-**Node.js / JavaScript:**
-```bash
-for f in $(git diff --name-only --cached | grep '\.js$\|\.jsx$\|\.ts$\|\.tsx$'); do
-  node -c "$f" && echo "✓ $f" || echo "✗ $f SYNTAX ERROR"
-done
-```
+Exemplos por runtime: `node -c` (JS), `python -m py_compile` (Python), `tsc --noEmit` (TS), `go vet ./...` (Go), `cargo check` (Rust), `dart analyze` (Dart), `dotnet build --no-restore` (C#).
 
-Se qualquer arquivo falhar, **NÃO commitar**.
+Aplicar no `verify.sh` rodando o comando contra os arquivos staged. Se qualquer falhar, **NÃO commitar**.
 
 ### Build de produção
 

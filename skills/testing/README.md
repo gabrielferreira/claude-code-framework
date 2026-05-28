@@ -95,17 +95,6 @@ A base é larga (unitários) e o topo é estreito (E2E). Cada camada cobre o que
 - Caros de manter — cada mudança de UI pode quebrar
 - Cobrem o que nenhum outro tipo cobre: o fluxo real do usuário
 
-```javascript
-// ✅ Bom teste E2E — fluxo completo de login
-test("user can login with valid credentials", async ({ page }) => {
-  await page.goto("/login");
-  await page.fill('[name="email"]', "user@example.com");
-  await page.click('button[type="submit"]');
-  // ... auth flow ...
-  await expect(page.locator('[data-testid="dashboard"]')).toBeVisible();
-});
-```
-
 **Regra de ouro:** se um cenário pode ser coberto com teste unitário ou de integração, NÃO escreva E2E para ele. E2E é para o que só E2E consegue validar.
 
 ### Carga / Performance — o estresse
@@ -124,17 +113,6 @@ test("user can login with valid credentials", async ({ page }) => {
 - Identificam bottlenecks antes que os usuários encontrem
 - Não são parte do CI — rodam sob demanda ou em schedule
 
-```javascript
-// Exemplo k6
-export default function () {
-  const res = http.get(`${BASE_URL}/api/health`);
-  check(res, {
-    "status 200": (r) => r.status === 200,
-    "latency < 500ms": (r) => r.timings.duration < 500,
-  });
-}
-```
-
 ### Golden tests — o snapshot inteligente
 
 **O que são:** comparam output atual contra um "golden file" (snapshot aprovado). Se mudou, o teste falha e você decide se a mudança é intencional.
@@ -151,14 +129,6 @@ export default function () {
 - Detectam regressões sutis que testes manuais não pegariam
 - Precisam de review quando falham — nem toda mudança é bug
 - Golden files vivem no repo e são versionados
-
-```javascript
-// Exemplo de golden test
-test("API response matches golden", () => {
-  const response = generateReport(inputData);
-  expect(response).toMatchSnapshot();  // ou compara com arquivo .golden
-});
-```
 
 **Regra:** quando o golden falha, NÃO atualize automaticamente. Leia o diff, entenda a mudança, e só então aprove.
 
@@ -249,197 +219,19 @@ Istanbul/c8 só instrumenta arquivos carregados via `require`/`import` dentro do
 
 **Dart (Mockito):** `@GenerateMocks([Classe])` com build_runner gera mocks em compile time. Similar ao Go: se a interface muda, o código gerado muda e o compilador pega inconsistências.
 
-```go
-// Interface que a dependência real e o mock implementam
-type UserRepository interface {
-    FindByID(ctx context.Context, id string) (*User, error)
-    Create(ctx context.Context, user *User) error
-}
-
-// Mock
-type mockUserRepo struct {
-    findByIDFn func(ctx context.Context, id string) (*User, error)
-    createFn   func(ctx context.Context, user *User) error
-}
-
-func (m *mockUserRepo) FindByID(ctx context.Context, id string) (*User, error) {
-    return m.findByIDFn(ctx, id)
-}
-func (m *mockUserRepo) Create(ctx context.Context, user *User) error {
-    return m.createFn(ctx, user)
-}
-
-// Uso no teste
-func TestGetUser(t *testing.T) {
-    repo := &mockUserRepo{
-        findByIDFn: func(ctx context.Context, id string) (*User, error) {
-            return &User{ID: id, Name: "Test"}, nil
-        },
-    }
-    svc := NewUserService(repo)  // injeção de dependência
-
-    user, err := svc.GetUser(context.Background(), "uuid-1")
-    assert.NoError(t, err)
-    assert.Equal(t, "Test", user.Name)
-}
-```
-
 ### Mock básico de banco de dados
-
-```javascript
-// {ADAPTAR à stack}
-
-// Mocks ANTES dos imports
-jest.mock("../../db", () => ({
-  query: jest.fn(),
-  connect: jest.fn(),
-  on: jest.fn(),
-}));
-
-const db = require("../../db");
-const { myFunction } = require("../../services/my-service");
-
-beforeEach(() => {
-  jest.clearAllMocks();
-  db.query.mockReset();
-});
-
-test("should return user by ID", async () => {
-  db.query.mockResolvedValueOnce({ rows: [{ id: "uuid-1", name: "Test" }] });
-  const result = await myFunction("uuid-1");
-  expect(result.name).toBe("Test");
-  expect(db.query).toHaveBeenCalledWith(
-    expect.stringContaining("WHERE id = $1"),
-    ["uuid-1"]
-  );
-});
-```
 
 ### Mock de transactions (connect → client)
 
 Operações que usam `BEGIN/COMMIT/ROLLBACK` precisam de mock mais elaborado — simular o client com `query`, `release`, e tracking de chamadas:
 
-```javascript
-// {ADAPTAR à stack}
-function createMockClient(queryResponses = []) {
-  let callIndex = 0;
-  const queries = [];
-  const client = {
-    query: jest.fn(async (sql, params) => {
-      queries.push({ sql, params });
-      return queryResponses[callIndex++] || { rows: [] };
-    }),
-    release: jest.fn(),
-  };
-  return { client, queries };
-}
-
-// Uso no teste
-test("should rollback on error", async () => {
-  const { client, queries } = createMockClient([
-    { rows: [] },  // BEGIN
-    { rows: [{ id: "1" }] },  // SELECT
-    // INSERT vai falhar — simulamos no teste
-  ]);
-  client.query.mockRejectedValueOnce(new Error("constraint_violation"));
-  db.connect.mockResolvedValueOnce(client);
-
-  await expect(myTransactionalFunction()).rejects.toThrow();
-
-  // Verificar que ROLLBACK foi chamado
-  expect(queries.some(q => q.sql === "ROLLBACK")).toBe(true);
-  expect(client.release).toHaveBeenCalled();
-});
-```
-
 ### Mock de JWT para testes de rota
 
 Testes de endpoint precisam simular autenticação. Gerar token real com a lib de JWT, usando o mesmo secret do ambiente de teste:
 
-```javascript
-// {ADAPTAR à stack}
-const jwt = require("jsonwebtoken");
-const request = require("supertest");
-const app = require("../../app");
-
-function generateTestToken(payload = {}) {
-  return jwt.sign(
-    { id: "test-uuid", email: "test@test.com", ...payload },
-    process.env.JWT_SECRET || "test-secret",
-    { expiresIn: "1h", issuer: "{your-issuer}" }
-  );
-}
-
-test("should return 200 with valid token", async () => {
-  const token = generateTestToken();
-  db.query.mockResolvedValueOnce({ rows: [{ id: "test-uuid" }] });
-
-  const res = await request(app)
-    .get("/api/protected-resource")
-    .set("Authorization", `Bearer ${token}`)
-    .expect(200);
-});
-
-test("should return 401 without token", async () => {
-  await request(app)
-    .get("/api/protected-resource")
-    .expect(401);
-});
-
-test("should return 403 with wrong role", async () => {
-  const token = generateTestToken({ role: "viewer" });  // precisa de "admin"
-  await request(app)
-    .get("/api/admin/users")
-    .set("Authorization", `Bearer ${token}`)
-    .expect(403);
-});
-```
-
 ### Mock de serviços compostos (webhook = externo + DB + email)
 
 Webhooks e fluxos complexos precisam mockar múltiplas dependências de uma vez. Organizar por "cenário", não por "dependência":
-
-```javascript
-// {ADAPTAR à stack}
-jest.mock("../../db", () => ({ query: jest.fn(), connect: jest.fn() }));
-jest.mock("../../services/email-service", () => ({ send: jest.fn() }));
-jest.mock("../../services/external-service", () => ({ verify: jest.fn() }));
-
-const db = require("../../db");
-const email = require("../../services/email-service");
-const external = require("../../services/external-service");
-
-function setupHappyPath() {
-  external.verify.mockResolvedValueOnce({ valid: true, eventId: "evt_123" });
-  db.query
-    .mockResolvedValueOnce({ rows: [] })           // check duplicata
-    .mockResolvedValueOnce({ rows: [{ id: "1" }] }) // INSERT
-    ;
-  email.send.mockResolvedValueOnce({ success: true });
-}
-
-test("webhook happy path — processes event", async () => {
-  setupHappyPath();
-  const res = await request(app)
-    .post("/api/webhook")
-    .set("x-signature", "valid-sig")
-    .send({ type: "payment.completed", data: { id: "pay_1" } })
-    .expect(200);
-});
-
-test("webhook duplicate — returns 200 without processing", async () => {
-  external.verify.mockResolvedValueOnce({ valid: true });
-  db.query.mockResolvedValueOnce({ rows: [{ id: "existing" }] });  // já existe
-
-  const res = await request(app)
-    .post("/api/webhook")
-    .set("x-signature", "valid-sig")
-    .send({ type: "payment.completed", data: { id: "pay_1" } })
-    .expect(200);
-
-  expect(email.send).not.toHaveBeenCalled();  // não reprocessou
-});
-```
 
 ### Quando mockar vs quando usar real
 
