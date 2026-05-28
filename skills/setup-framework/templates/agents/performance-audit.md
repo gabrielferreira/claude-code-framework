@@ -5,6 +5,7 @@ default-required: recommended
 model: sonnet
 model-rationale: checklist com thresholds e analise de impacto requer julgamento estruturado
 worktree: false
+tools: [Read, Grep, Glob, Bash]
 ---
 <!-- framework-tag: v2.53.0 framework-file: agents/performance-audit.md -->
 

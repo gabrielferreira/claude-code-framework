@@ -5,6 +5,7 @@ default-required: always
 model: opus
 model-rationale: Seguranca tem consequencia real de erro — requer correlacionar findings entre vetores de ataque e julgar severidade.
 worktree: false
+tools: [Read, Grep, Glob, Bash]
 ---
 <!-- framework-tag: v2.53.0 framework-file: agents/security-audit.md -->
 # Agent: Security Audit

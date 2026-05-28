@@ -5,6 +5,7 @@ default-required: recommended
 model: sonnet
 model-rationale: Correlação de erro com contexto de código e STATE.md, ranking de hipóteses por evidência — heurística estruturada com julgamento moderado
 worktree: false
+tools: [Read, Grep, Glob, Bash]
 ---
 <!-- framework-tag: v2.53.0 framework-file: agents/debugger.md -->
 # Agent: Debugger

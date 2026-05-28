@@ -5,6 +5,7 @@ default-required: recommended
 model: sonnet
 model-rationale: Checklist estruturado com thresholds claros para meta tags, Core Web Vitals e acessibilidade.
 worktree: false
+tools: [Read, Grep, Glob, Bash]
 ---
 <!-- framework-tag: v2.53.0 framework-file: agents/seo-audit.md -->
 # Agent: SEO Audit
