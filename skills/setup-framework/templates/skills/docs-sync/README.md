@@ -62,46 +62,6 @@ user_invocable: false
 
 ## Verificação automatizada pré-commit
 
-<!-- Exemplo concreto — adaptar ou remover -->
-<!-- Script completo para projeto Node.js + Express:
-```bash
-#!/bin/bash
-echo "=== Contagem de testes ==="
-REAL=$(grep -rc "test(\|it(" tests/ --include="*.test.js" | awk -F: '{s+=$2} END {print s}')
-DOCS=$(grep -oP 'Testes: \K[0-9]+' CLAUDE.md)
-echo "Real: $REAL testes | Docs: $DOCS"
-[ "$REAL" != "$DOCS" ] && echo "DIVERGENCIA: atualizar CLAUDE.md"
-
-echo ""
-echo "=== Endpoints ==="
-ROTAS=$(grep -rc "router\.\(get\|post\|put\|delete\|patch\)" src/routes/ --include="*.js" | awk -F: '{s+=$2} END {print s}')
-echo "Rotas no codigo: $ROTAS"
-
-echo ""
-echo "=== Tabelas no schema ==="
-TABELAS=$(grep -c "CREATE TABLE" database/schema.sql)
-echo "Tabelas: $TABELAS"
-```
--->
-<!-- Script completo para projeto Django/Python:
-```bash
-#!/bin/bash
-echo "=== Contagem de testes ==="
-REAL=$(grep -rc "def test_" tests/ --include="*.py" | awk -F: '{s+=$2} END {print s}')
-echo "Real: $REAL testes"
-
-echo ""
-echo "=== Endpoints ==="
-ROTAS=$(grep -rc "path(\|re_path(" */urls.py | awk -F: '{s+=$2} END {print s}')
-echo "Rotas no codigo: $ROTAS"
-
-echo ""
-echo "=== Models ==="
-MODELS=$(grep -rc "class.*models.Model" */models.py | awk -F: '{s+=$2} END {print s}')
-echo "Models: $MODELS"
-```
--->
-
 ```bash
 #!/bin/bash
 # Rodar apos completar uma feature para verificar sync
