@@ -17,6 +17,6 @@ SENSITIVE=$(git diff --cached --name-only 2>/dev/null | grep -E "$SENSITIVE_PATH
 
 if [ -n "$SENSITIVE" ]; then
   cat <<EOF
-{"hookSpecificOutput":{"additionalContext":"Staged files incluem codigo sensivel ($SENSITIVE_PATHS). Verifique .claude/skills/security-review/README.md antes de commitar."}}
+{"hookSpecificOutput":{"additionalContext":"Staged files incluem codigo sensivel ($SENSITIVE_PATHS). Verifique .claude/skills/security-review-backend/README.md antes de commitar."}}
 EOF
 fi

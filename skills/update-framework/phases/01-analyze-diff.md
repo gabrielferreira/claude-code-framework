@@ -94,7 +94,7 @@ Estes arquivos foram adicionados ao framework e não existem no projeto:
 
 ### 🗑️ Arquivos removidos do framework
 Estes arquivos não existem mais no framework:
-- .claude/skills/security-review/README.md → substituído por agents/security-audit.md
+- .claude/skills/security-review/README.md → split em security-review-backend/ + security-review-frontend/
 - .claude/skills/syntax-check/README.md → absorvido por code-quality
 
 ### ⏭️ Ignorados (skip)

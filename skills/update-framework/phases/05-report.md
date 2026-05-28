@@ -23,7 +23,7 @@ Salvar em `.claude/UPDATE_REPORT.md` (append, não overwrite):
 ### Removidos
 | Arquivo | Motivo |
 |---|---|
-| .claude/skills/security-review/ | Substituído por agents/security-audit |
+| .claude/skills/security-review/ | Split em security-review-backend + security-review-frontend |
 
 ### Ignorados
 - backlog.md, STATE.md, PROJECT_CONTEXT.md (conteúdo do projeto)

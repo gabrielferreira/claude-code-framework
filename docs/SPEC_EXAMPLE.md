@@ -127,7 +127,7 @@ Wave 3 (integracao): T5
 ## Skills a consultar
 
 - [ ] `.claude/skills/testing/README.md`
-- [ ] `.claude/skills/security-review/README.md`
+- [ ] `.claude/skills/security-review-backend/README.md`
 - [ ] `.claude/skills/dba-review/README.md`
 
 ## Notas

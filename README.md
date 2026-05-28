@@ -115,7 +115,8 @@ Nem tudo no framework é para o Claude. Alguns artefatos são para humanos, algu
     │   ├── testing/README.md            # Core: pirâmide, cobertura
     │   ├── definition-of-done/README.md # Core: checklists por tipo
     │   ├── code-quality/README.md       # Core: smells, thresholds
-    │   ├── security-review/README.md    # Domínio: OWASP, auth, webhooks
+    │   ├── security-review-backend/README.md   # Domínio: OWASP, auth, webhooks (backend)
+    │   ├── security-review-frontend/README.md  # Domínio: input/upload/render (frontend)
     │   ├── ux-review/README.md          # Domínio: design system, a11y
     │   ├── dba-review/README.md         # Domínio: schema, queries, N+1
     │   ├── ...                          # + 10 skills README (ver tabela)
@@ -274,7 +275,8 @@ Skills são **checklists especializados por domínio**. Vivem em `.claude/skills
 | UX Review | `ux-review/README.md` | Telas e fluxos — design system, mobile first, WCAG |
 | DBA Review | `dba-review/README.md` | Schema, queries, índices — migrations, N+1, pool |
 | Mock Mode | `mock-mode/README.md` | Integração externa — fixtures, smoke test |
-| Security Review | `security-review/README.md` | Rotas, endpoints — OWASP, auth, webhooks, race conditions |
+| Security Review (Backend) | `security-review-backend/README.md` | Rotas, endpoints — OWASP, auth, webhooks, race conditions |
+| Security Review (Frontend) | `security-review-frontend/README.md` | Componentes — input/upload, render dinâmico, fetch timeout |
 | SEO & Performance | `seo-performance/README.md` | Páginas públicas — meta tags, CWV, bundle, a11y |
 | API Testing | `api-testing/README.md` | Testes de API — contratos, status codes, edge cases |
 | Golden Tests | `golden-tests/README.md` | Snapshot tests — serializers, quando usar/não usar |
@@ -869,7 +871,8 @@ claude-code-framework/
     ├── code-quality/README.md             # Skill: Code Quality
     ├── docs-sync/README.md                # Skill: Docs Sync
     ├── logging/README.md                  # Skill: Logging & Error Handling
-    ├── security-review/README.md          # Skill: Security Review
+    ├── security-review-backend/README.md  # Skill: Security Review (Backend)
+    ├── security-review-frontend/README.md # Skill: Security Review (Frontend)
     ├── ux-review/README.md                # Skill: UX Review
     ├── dba-review/README.md               # Skill: DBA Review
     ├── mock-mode/README.md                # Skill: Mock Mode

@@ -1177,7 +1177,7 @@ Estrutura com os 3 hooks dentro de uma única entrada `matcher: "Bash"`:
           },
           {
             "type": "command",
-            "command": "if echo \"${CLAUDE_TOOL_INPUT_COMMAND:-}\" | grep -q 'git commit'; then SENSITIVE=$(git diff --cached --name-only 2>/dev/null | grep -E '/(handlers|middleware|services|gateway|webhooks|nfe)/' | head -5); if [ -n \"$SENSITIVE\" ]; then echo '{\"hookSpecificOutput\":{\"additionalContext\":\"Staged files incluem codigo sensivel (handlers/middleware/services/gateway/webhooks/nfe). Verifique .claude/skills/security-review/README.md antes de commitar.\"}}'; fi; fi",
+            "command": "if echo \"${CLAUDE_TOOL_INPUT_COMMAND:-}\" | grep -q 'git commit'; then SENSITIVE=$(git diff --cached --name-only 2>/dev/null | grep -E '/(handlers|middleware|services|gateway|webhooks|nfe)/' | head -5); if [ -n \"$SENSITIVE\" ]; then echo '{\"hookSpecificOutput\":{\"additionalContext\":\"Staged files incluem codigo sensivel (handlers/middleware/services/gateway/webhooks/nfe). Verifique .claude/skills/security-review-backend/README.md antes de commitar.\"}}'; fi; fi",
             "once": true
           },
           {
