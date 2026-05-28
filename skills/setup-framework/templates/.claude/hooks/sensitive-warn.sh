@@ -1,6 +1,6 @@
 #!/bin/bash
 # PreToolUse hook: warn when staged files include sensitive code paths.
-# Triggers on git commit; emits additionalContext to remind security-review.
+# Triggers on git commit; emits additionalContext to remind security-review-backend.
 # Adapt SENSITIVE_PATHS to the critical paths of your project.
 
 set -eu

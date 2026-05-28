@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.54.0 framework-file: skills/setup-framework/MONOREPO_DETAILS.md -->
+<!-- framework-tag: v2.55.0 framework-file: skills/setup-framework/MONOREPO_DETAILS.md -->
 # Monorepo Details — setup-framework
 
 > Conteudo condicional carregado pelo SKILL.md quando monorepo e detectado.
@@ -226,7 +226,8 @@ Percorrer cada skill e perguntar onde fica:
 | `logging` | Sim — se stacks diferentes | Libs e formatos diferentes |
 | `code-quality` | Sim — se stacks diferentes | Grep patterns, linters diferentes |
 | `testing` | Sim — se stacks diferentes | Frameworks de teste diferentes |
-| `security-review` | Depende | Validacao e auth podem variar |
+| `security-review-backend` | Depende | Validacao e auth podem variar por sub-projeto |
+| `security-review-frontend` | Depende | Padroes de escape/sanitizacao podem variar |
 | `spec-driven` | Nao — sempre L0 | Processo e universal |
 | `definition-of-done` | Nao — sempre L0 | Checklist e universal |
 | `docs-sync` | Nao — sempre L0 | Convencoes de docs sao globais |

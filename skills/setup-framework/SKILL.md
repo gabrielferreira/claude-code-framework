@@ -3,7 +3,7 @@ name: setup-framework
 description: Wizard interativo para implantar o claude-code-framework em um repositorio existente
 user_invocable: true
 ---
-<!-- framework-tag: v2.54.0 framework-file: skills/setup-framework/SKILL.md -->
+<!-- framework-tag: v2.55.0 framework-file: skills/setup-framework/SKILL.md -->
 
 # /setup-framework — Setup interativo do Claude Code Framework
 
@@ -566,7 +566,7 @@ Perguntar: "Esse projeto vai usar prompts portaveis para criar PRDs ou investiga
 Opcoes condicionais: so mostrar skills cujas condicoes foram detectadas na Fase 1.
 
 **Skills core (SEMPRE incluidas, sem perguntar):**
-- spec-driven, spec-creator, backlog-update, definition-of-done, testing, code-quality, logging, security-review, docs-sync, pr, quick, resume
+- spec-driven, spec-creator, backlog-update, definition-of-done, testing, code-quality, logging, security-review-backend, security-review-frontend, docs-sync, pr, resume
 
 > **ATENCAO:** `spec-driven` e `spec-creator` sao skills DIFERENTES e ambas obrigatorias:
 > - `spec-driven` = processo/metodologia de desenvolvimento (README.md)
@@ -974,9 +974,12 @@ Ver exemplo concreto de customizacao para projeto Go com `elogger` em `EXAMPLES.
 
 Ver exemplo de regra de consistencia para projeto Go em `EXAMPLES.md` secao "Regra de consistencia".
 
-**Skill `security-review`** — se `CODE_PATTERNS.errors` ou `CODE_PATTERNS.validation` detectados:
+**Skill `security-review-backend`** — se `CODE_PATTERNS.errors` ou `CODE_PATTERNS.validation` detectados:
 - Adaptar exemplos de validacao com a lib real (ex: `zod` em vez de validacao manual)
 - Adaptar exemplos de error handling seguro com a lib real
+
+**Skill `security-review-frontend`** — se detectado fluxo de input/upload no frontend:
+- Adaptar exemplos de escape com a lib/framework real (React/Vue/Svelte auto-escape, ou função explícita)
 
 **Para skills sem CODE_PATTERNS relevante:** manter os exemplos genericos do template. Os placeholders `{ADAPTAR:...}` permanecem para o usuario customizar depois.
 
@@ -1153,12 +1156,16 @@ command -v python3 &>/dev/null && PYTHON3_OK=true
 
 Se `VERIFY_SCRIPT` vazio: omitir esta fase — nao configurar hooks.
 
-**Passo 2 — Copiar script pré-commit** (modo `full` apenas):
+**Passo 2 — Copiar scripts de hook** (modo `full` apenas):
 ```bash
 mkdir -p .claude/hooks
 cp "${FRAMEWORK_PATH}/.claude/hooks/pre-commit-verify.sh" .claude/hooks/
-chmod +x .claude/hooks/pre-commit-verify.sh
+cp "${FRAMEWORK_PATH}/.claude/hooks/sensitive-warn.sh" .claude/hooks/
+cp "${FRAMEWORK_PATH}/.claude/hooks/pr-dod-reminder.sh" .claude/hooks/
+chmod +x .claude/hooks/pre-commit-verify.sh .claude/hooks/sensitive-warn.sh .claude/hooks/pr-dod-reminder.sh
 ```
+
+> **Adaptar:** após copiar, editar `SENSITIVE_PATHS` em `.claude/hooks/sensitive-warn.sh` para refletir os paths críticos do projeto (default: `handlers|middleware|services|gateway|webhooks|nfe`).
 
 **Passo 3 — Escrever `.claude/settings.json`:**
 
@@ -1177,12 +1184,12 @@ Estrutura com os 3 hooks dentro de uma única entrada `matcher: "Bash"`:
           },
           {
             "type": "command",
-            "command": "if echo \"${CLAUDE_TOOL_INPUT_COMMAND:-}\" | grep -q 'git commit'; then SENSITIVE=$(git diff --cached --name-only 2>/dev/null | grep -E '/(handlers|middleware|services|gateway|webhooks|nfe)/' | head -5); if [ -n \"$SENSITIVE\" ]; then echo '{\"hookSpecificOutput\":{\"additionalContext\":\"Staged files incluem codigo sensivel (handlers/middleware/services/gateway/webhooks/nfe). Verifique .claude/skills/security-review-backend/README.md antes de commitar.\"}}'; fi; fi",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/sensitive-warn.sh",
             "once": true
           },
           {
             "type": "command",
-            "command": "if echo \"${CLAUDE_TOOL_INPUT_COMMAND:-}\" | grep -q 'gh pr create'; then echo '{\"hookSpecificOutput\":{\"additionalContext\":\"DoD obrigatorio antes de abrir PR. Verifique .claude/skills/definition-of-done/README.md e confirme todos os itens aplicaveis antes de prosseguir.\"}}'; fi",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/pr-dod-reminder.sh",
             "once": true
           }
         ]

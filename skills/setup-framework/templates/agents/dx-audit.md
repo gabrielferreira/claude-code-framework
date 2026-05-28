@@ -7,7 +7,7 @@ model-rationale: leitura e checklist simples, sem julgamento subjetivo
 worktree: false
 tools: [Read, Grep, Glob, Bash]
 ---
-<!-- framework-tag: v2.54.0 framework-file: agents/dx-audit.md -->
+<!-- framework-tag: v2.55.0 framework-file: agents/dx-audit.md -->
 
 # DX Audit — Auditoria de Developer Experience
 

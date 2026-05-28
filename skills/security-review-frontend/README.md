@@ -5,7 +5,7 @@ trigger: Vai criar/modificar componente, view ou fetch no frontend?
 default-required: always
 user_invocable: false
 ---
-<!-- framework-tag: v2.54.0 framework-file: skills/security-review-frontend/README.md -->
+<!-- framework-tag: v2.55.0 framework-file: skills/security-review-frontend/README.md -->
 # Skill: Security Review (Frontend)
 
 > Checklist para quem está **escrevendo** código frontend — guidance pré-commit.

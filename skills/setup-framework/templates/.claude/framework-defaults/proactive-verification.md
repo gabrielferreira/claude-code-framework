@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.54.0 framework-file: defaults/proactive-verification.md -->
+<!-- framework-tag: v2.55.0 framework-file: defaults/proactive-verification.md -->
 ## Verificação proativa (antes de implementar)
 
 Antes da primeira linha de código:

@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.54.0 framework-file: defaults/output-concision.md -->
+<!-- framework-tag: v2.55.0 framework-file: defaults/output-concision.md -->
 ## Output — concisão obrigatória
 
 Toda saída curta e direta:

@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.54.0 framework-file: skills/setup-framework/AUDIT_DETAILS.md -->
+<!-- framework-tag: v2.55.0 framework-file: skills/setup-framework/AUDIT_DETAILS.md -->
 # Audit Details — setup-framework
 
 > Conteudo condicional carregado pelo SKILL.md na Fase 5b (auditoria de completude).
@@ -52,7 +52,7 @@ Para cada agent em `[security-audit, spec-validator, coverage-check, backlog-rep
 
 ### Categoria 3 — Skills
 
-Para cada skill core em `[spec-driven, research, definition-of-done, testing, code-quality, logging, docs-sync, security-review, mock-mode, golden-tests, api-testing, dependency-audit, context-fresh, execution-plan]` + condicionais `[dba-review, ux-review, seo-performance]` + slash commands `[quick, discuss, spec-creator, backlog-update, prd-creator, map-codebase, resume, pr]`:
+Para cada skill core em `[spec-driven, research, definition-of-done, testing, code-quality, logging, docs-sync, security-review-backend, security-review-frontend, mock-mode, golden-tests, api-testing, dependency-audit, context-fresh, execution-plan]` + condicionais `[dba-review, ux-review, seo-performance]` + slash commands `[discuss, spec-creator, backlog-update, prd-creator, map-codebase, resume, pr]`:
 
 1. **Arquivo existe** em `.claude/skills/{nome}/README.md` ou `SKILL.md`? → 🔴 para core, 🟡 para condicionais
 2. **Framework-tag** presente? → 🟡 se nao
@@ -144,7 +144,7 @@ Ler o conteudo das skills instaladas e verificar se os exemplos de codigo corres
 | Skill `logging` usa exemplos de linguagem diferente da stack | 🟠 alto | Projeto Go com exemplos `console.error("[MODULE]", ...)` em JS |
 | Skill `code-quality` tem grep patterns de outra linguagem | 🟠 alto | Projeto Python com `grep "function "` (sintaxe JS) |
 | Skill `testing` referencia framework de teste errado | 🟠 alto | Projeto com Pytest mas skill menciona Jest |
-| Skill `security-review` tem exemplos de validacao de outra stack | 🟡 medio | Projeto Go com exemplos de `express-validator` |
+| Skill `security-review-backend` tem exemplos de validacao de outra stack | 🟡 medio | Projeto Go com exemplos de `express-validator` |
 | Blocos de codigo no CLAUDE.md (secao "Padroes") em linguagem errada | 🟠 alto | Secao "Backend" com exemplos JS num projeto Go |
 
 **Acao ao detectar:** gerar a sugestao concreta ANTES de perguntar. O usuario precisa ver exatamente o que vai ficar:
@@ -183,7 +183,7 @@ Se CODE_PATTERNS foi preenchido na Fase 1.6, verificar se as skills usam as libs
 | Skill `logging` usa lib generica mas projeto tem lib especifica | 🟠 alto | Skill usa `log.Printf` mas projeto usa `elogger` |
 | Skill `code-quality` nao menciona lib de erros do projeto | 🟠 alto | Skill sugere `fmt.Errorf` mas projeto usa lib interna `erros` |
 | CLAUDE.md "Regras de codigo" nao menciona libs obrigatorias do projeto | 🟡 medio | Nenhuma regra sobre usar `elogger` em vez de `fmt.Println` |
-| Skill `security-review` nao conhece lib de validacao do projeto | 🟡 medio | Projeto usa `zod` mas skill tem exemplos de validacao manual |
+| Skill `security-review-backend` nao conhece lib de validacao do projeto | 🟡 medio | Projeto usa `zod` mas skill tem exemplos de validacao manual |
 
 **Acao ao detectar:** gerar regra concreta e mostrar antes de aplicar:
 
@@ -287,7 +287,7 @@ Quando o usuario escolher "Remover" em qualquer check acima, a remocao deve ser 
 2. **Remover a linha correspondente na tabela de Skills ou Agents do CLAUDE.md** — nao deixar referencia dangling
 3. **Remover de `SETUP_REPORT.md`** (se existir) — mover para secao "Removidos"
 4. **Se a skill era referenciada em `verify.sh`** — remover ou comentar o check correspondente
-5. **Se o agent era referenciado em outra skill** (ex: security-audit referenciado em security-review) — avisar que a referencia sera quebrada
+5. **Se o agent era referenciado em outra skill** (ex: security-audit referenciado em security-review-backend) — avisar que a referencia sera quebrada
 
 **Antes de executar**, mostrar resumo do que sera removido:
 ```

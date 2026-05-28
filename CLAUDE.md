@@ -309,7 +309,7 @@ Ao criar um novo agent, seguir este checklist:
 1. **Frontmatter obrigatorio:** `description`, `model`, `worktree`, `model-rationale`
 2. **Secoes obrigatorias:** "Quando usar", "Input", "O que verificar", "Output", "Regras"
 3. **Severidade padrao no output:** 🔴 critico, 🟠 alto, 🟡 medio, ⚪ info
-4. **Secao "Proximos passos"** linkando para skills relacionadas (ex: security-audit → security-review skill para correcao)
+4. **Secao "Proximos passos"** linkando para skills relacionadas (ex: security-audit → security-review-backend/-frontend skill para correcao)
 5. **Sincronizar** source + template (regra 1)
 6. **MANIFEST** com entrada completa (regra 2)
 7. **CLAUDE.template.md** — adicionar o agent ao mapeamento na secao "Agents"

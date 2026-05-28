@@ -7,7 +7,7 @@ model-rationale: checklist com thresholds e analise de impacto requer julgamento
 worktree: false
 tools: [Read, Grep, Glob, Bash]
 ---
-<!-- framework-tag: v2.54.0 framework-file: agents/performance-audit.md -->
+<!-- framework-tag: v2.55.0 framework-file: agents/performance-audit.md -->
 
 # Performance Audit — Auditoria de Performance
 

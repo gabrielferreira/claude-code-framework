@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.54.0 framework-file: skills/update-framework/phases/01-analyze-diff.md -->
+<!-- framework-tag: v2.55.0 framework-file: skills/update-framework/phases/01-analyze-diff.md -->
 # Fase 1 — Análise de diferenças
 
 
@@ -78,7 +78,7 @@ Estes arquivos são genéricos e serão substituídos diretamente:
 Estes arquivos têm seções novas ou removidas. Conteúdo customizado será preservado:
 - .claude/skills/definition-of-done/README.md
   + Seção nova: "Checklist para CLI commands"
-  - Referência removida: security-review → security-audit
+  - Referência removida: security-review (antiga) → security-review-backend/-frontend
 - .claude/skills/code-quality/README.md
   + Seção nova: "Verificação de sintaxe" (merge de syntax-check)
 
