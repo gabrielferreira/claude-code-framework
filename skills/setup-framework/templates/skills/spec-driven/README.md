@@ -138,14 +138,7 @@ Toda implementação segue uma sequência de fases com critérios explícitos de
 - Criar execution-plan e salvar em `.claude/specs/{id}-plan.md` (skill execution-plan)
 - Atualizar `STATE.md` com decisões tomadas
 - O plan é artefato descartável — deletado na fase done após verificação
-- **Abrir PR draft** com o execution plan como primeiro commit:
-  ```bash
-  git add .claude/specs/{id}-plan.md .claude/specs/{id}.md
-  git commit -m "plan: {id} — execution plan"
-  git push -u origin {branch}
-  gh pr create --draft --title "feat: {id} — {titulo}" --body "## Execution Plan\n\nVer commits para o plano de implementação."
-  ```
-  O PR draft serve como: (1) histórico do plano, (2) container dos commits de implementação, (3) review incremental. O `/pr` no final atualiza o body e tira do draft.
+- **Abrir PR draft** com o execution plan como primeiro commit (via skill `pr` com `--draft`). O draft serve como histórico do plano, container dos commits e review incremental. No fim, `/pr` atualiza o body e marca como ready.
 
 **Execute (`/clear` ou sessão nova — contexto limpo):**
 - Além do contexto base (CLAUDE.md + framework-defaults + skills pré-requisito), abrir: spec + design doc + STATE.md + `{id}-research.md` (se existe) + `{id}-plan.md`
