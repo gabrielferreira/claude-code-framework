@@ -7,7 +7,7 @@ model-rationale: checklist com thresholds de infra requer analise estruturada
 worktree: false
 tools: [Read, Grep, Glob, Bash]
 ---
-<!-- framework-tag: v2.53.0 framework-file: agents/infra-audit.md -->
+<!-- framework-tag: v2.54.0 framework-file: agents/infra-audit.md -->
 
 # Infra Audit — Auditoria de Infraestrutura
 

@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.53.0 framework-file: docs/MIGRATION_GUIDE.md -->
+<!-- framework-tag: v2.54.0 framework-file: docs/MIGRATION_GUIDE.md -->
 
 # Guia de Migracao
 

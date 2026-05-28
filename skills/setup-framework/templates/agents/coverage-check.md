@@ -7,7 +7,7 @@ model-rationale: Checklist estruturado comparando metricas de coverage contra ta
 worktree: false
 tools: [Read, Grep, Glob, Bash]
 ---
-<!-- framework-tag: v2.53.0 framework-file: agents/coverage-check.md -->
+<!-- framework-tag: v2.54.0 framework-file: agents/coverage-check.md -->
 # Agent: Coverage Check
 
 > Sub-agente autônomo que identifica gaps de cobertura de testes e sugere cenários.
