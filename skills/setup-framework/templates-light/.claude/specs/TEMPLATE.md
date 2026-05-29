@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.55.0 framework-file: light:specs/TEMPLATE.md -->
+<!-- framework-tag: v2.56.0 framework-file: light:specs/TEMPLATE.md -->
 <!-- framework-mode: light -->
 # {ID} — {Título}
 

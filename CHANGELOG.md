@@ -7,6 +7,14 @@ Este projeto segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [2.56.0] — 2026-05-29
+
+Detecção automática de mudanças intra-seção (3-way merge) no `/update-framework`. Nenhum arquivo distribuído para projetos mudou de conteúdo — para projetos já instalados é uma atualização apenas de versão (framework-tags v2.55.0 → v2.56.0).
+
+### Adicionado
+
+- **3-way merge intra-seção no `/update-framework`** (sub-fase 3.2c): o update agora detecta e propaga mudanças que o framework faz *dentro* de seções já existentes — não apenas seções novas/removidas. Compara a base (`git show TAG_INSTALADA:{template}`) × template novo × arquivo do projeto: **auto-aplica** onde você não customizou, **pergunta em conflito** (nunca sobrescreve sua customização), e **reporta** seções sem correspondente (header renomeado) em vez de descartá-las. Cobre arquivos `structural` e `manual` (incl. CLAUDE.md, com diff focado em vez do diff bruto). Content patches de migration passam a ser override opcional; há fallback ao comportamento anterior quando a base não está disponível (clone raso/tag ausente). O ganho entra ao atualizar o clone do framework para v2.56.0 — a skill roda do clone, sem ação no projeto.
+
 ## [2.55.0] — 2026-05-28
 
 Auditoria de prolixidade do framework — 5 ondas, saldo **~5.000 linhas cortadas** do conteúdo distribuído sem perda de funcionalidade. Cobre os 75 findings da auditoria + 3 itens originalmente deferidos (F12-D mantido por decisão consciente; O3-3 e F16-SA executados).

@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.55.0 framework-file: defaults/model-selection.md -->
+<!-- framework-tag: v2.56.0 framework-file: defaults/model-selection.md -->
 ## Modelos para sub-agents
 
 **Default:** `sonnet`. Cada agent custom define `model:` no frontmatter (sonnet/opus/haiku); override pontual via `model` na chamada do Agent tool tem prioridade máxima.

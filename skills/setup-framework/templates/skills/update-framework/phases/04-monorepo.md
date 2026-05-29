@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.55.0 framework-file: skills/update-framework/phases/04-monorepo.md -->
+<!-- framework-tag: v2.56.0 framework-file: skills/update-framework/phases/04-monorepo.md -->
 # Fase 4 — Monorepo (se aplicável)
 
 

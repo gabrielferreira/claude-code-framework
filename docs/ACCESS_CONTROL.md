@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.55.0 framework-file: docs/ACCESS_CONTROL.md -->
+<!-- framework-tag: v2.56.0 framework-file: docs/ACCESS_CONTROL.md -->
 # Controle de Acesso — {NOME_DO_PROJETO}
 
 > Esqueleto. Preencher com o modelo de auth do projeto.

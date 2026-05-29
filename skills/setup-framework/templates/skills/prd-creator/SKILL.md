@@ -5,7 +5,7 @@ trigger: Vai definir produto/feature nova?
 default-required: recommended
 user_invocable: true
 ---
-<!-- framework-tag: v2.55.0 framework-file: skills/prd-creator/SKILL.md -->
+<!-- framework-tag: v2.56.0 framework-file: skills/prd-creator/SKILL.md -->
 
 # /prd — Criar novo PRD
 

@@ -5,7 +5,7 @@ trigger: Vai finalizar entrega?
 default-required: always
 user_invocable: false
 ---
-<!-- framework-tag: v2.55.0 framework-file: light:skills/definition-of-done/README.md -->
+<!-- framework-tag: v2.56.0 framework-file: light:skills/definition-of-done/README.md -->
 <!-- framework-mode: light -->
 # Skill: Definition of Done — {NOME_DO_PROJETO}
 
