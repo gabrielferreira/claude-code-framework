@@ -58,6 +58,20 @@ Adicionalmente: verificar se `.gitignore` do projeto contém as entradas a segui
 
 Para cada entrada ausente, **adicionalmente** rodar `git ls-files` para detectar se ja existem arquivos trackeados que matcham o padrao (ex: `git ls-files '.claude/specs/*-plan.md'`). Se sim: reportar na categoria 🔧 do relatorio (`Migrações de gitignore`) com instrucoes de `git rm --cached` — mesma logica do STATE.md, nao executar automaticamente.
 
+### 1.2c Pré-visualizar mudanças intra-seção (3-way)
+
+Se `THREE_WAY_AVAILABLE` (Fase 0.3b), para cada arquivo `structural` ou `manual` **modificado** (M na lista 1.1), computar um preview das mudanças que o framework fez **dentro** de seções existentes — não só headers novos/removidos. Isso dá ao dev visibilidade antes de aplicar (Fase 3.2c).
+
+Para cada arquivo:
+1. Obter `base` (`git show ${TAG_INSTALADA}:{template-path}`), `novo` (template atual) e `projeto`.
+2. Para cada seção H2/H3 presente em projeto **e** novo, comparar normalizado (ignorar linha `framework-tag`, trailing whitespace):
+   - `base == novo` → sem mudança (não listar)
+   - `base != novo` e `projeto == base` → **auto-aplicável** (framework mudou, dev não customizou)
+   - `base != novo` e `projeto` diverge de ambos → **conflito** (decisão na Fase 3.2c)
+3. Contar auto-aplicáveis e conflitos por arquivo.
+
+Se `THREE_WAY_AVAILABLE=false`: pular este preview (registrar que mudanças intra-seção dependerão de content patches).
+
 ### 1.3 Gerar relatório de mudanças
 
 Agrupar por ação necessária:
@@ -78,9 +92,13 @@ Estes arquivos são genéricos e serão substituídos diretamente:
 Estes arquivos têm seções novas ou removidas. Conteúdo customizado será preservado:
 - .claude/skills/definition-of-done/README.md
   + Seção nova: "Checklist para CLI commands"
+  ~ Seção alterada pelo framework: "Gates mínimos" — auto-aplicável (você não customizou)
   - Referência removida: security-review (antiga) → security-review-backend/-frontend
 - .claude/skills/code-quality/README.md
   + Seção nova: "Verificação de sintaxe" (merge de syntax-check)
+  ~ Seção alterada pelo framework: "Regras de código" — ⚠️ conflito (você customizou; decidir na aplicação)
+
+> Linhas `~` (intra-seção) só aparecem com `THREE_WAY_AVAILABLE` (Fase 0.3b). Sem a base, mudanças dentro de seções existentes não são pré-visualizadas aqui.
 
 ### 👀 Revisão manual necessária (manual)
 Estes arquivos precisam de decisão humana:

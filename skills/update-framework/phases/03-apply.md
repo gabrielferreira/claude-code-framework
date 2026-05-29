@@ -50,9 +50,15 @@ Para arquivos `migrations/v{X}-to-v{Y}.md`, o comportamento é diferente do over
 
 Informar ao usuário: "Migrations aplicadas: {lista de copiadas}. Migrations removidas: {lista de deletadas}."
 
-> **[Structural]** Para arquivos structural/renames: ler `STRUCTURAL_MERGE_DETAILS.md` — contem receita mecanica de merge (3.1b renames, 3.2 structural, 3.2b content patches, 3.2b.CLAUDE content patches direcionados a CLAUDE.md), filtros pre-aplicacao, verificacao pos-aplicacao (3.5) e remocao de obsoletos (3.6).
+> **[Structural]** Para arquivos structural/renames: ler `STRUCTURAL_MERGE_DETAILS.md` — contem receita mecanica de merge (3.1b renames, 3.2 structural, **3.2c 3-way intra-secao**, 3.2b content patches, 3.2b.CLAUDE content patches direcionados a CLAUDE.md), filtros pre-aplicacao, verificacao pos-aplicacao (3.5) e remocao de obsoletos (3.6).
+
+> **[3-way intra-secao]** Apos o merge structural (3.2) de cada arquivo `structural`, se `THREE_WAY_AVAILABLE` (Fase 0.3b), executar a sub-fase **3.2c** (ver `STRUCTURAL_MERGE_DETAILS.md`): detecta mudancas que o framework fez DENTRO de secoes existentes, auto-aplica onde o dev nao customizou e pergunta em conflito. Se `false`, pular — mudancas intra-secao dependem dos content patches (3.2b). A 3.2c roda antes da verificacao 3.5.
 
 ### 3.3 Aplicar manual
+
+**Se `THREE_WAY_AVAILABLE` (Fase 0.3b):** usar o **3-way** (sub-fase 3.2c) tambem para arquivos `manual` (CLAUDE.md L0 e cada L2+ em monorepo). Isso substitui o diff bruto template-vs-projeto por perguntas focadas (mostra so a mudanca do framework, `base -> novo`). Excecao da politica `manual`: **sempre perguntar por secao, mesmo quando o dev nao customizou** (nunca auto-aplicar em CLAUDE.md). Atualizar `framework-tag` ao final.
+
+**Se `THREE_WAY_AVAILABLE=false`** (fallback — base indisponivel), seguir o fluxo de diff manual:
 
 1. Mostrar diff completo entre o template source e o arquivo instalado
 2. Destacar as linhas que mudaram no source
@@ -60,7 +66,7 @@ Informar ao usuário: "Migrations aplicadas: {lista de copiadas}. Migrations rem
 4. Aguardar confirmação do usuário para cada edição
 5. Atualizar o header `framework-tag` após aplicar
 
-> **[CLAUDE.md cleanup opt-in]** Apos 3.3, se o migration desta versao tem secao `### 🔧 Content patches — CLAUDE.md (manual, opt-in)`, executar sub-fase **3.2b.CLAUDE** (ver `STRUCTURAL_MERGE_DETAILS.md`). Cada patch e apresentado individualmente com diff + rationale; aprovacao explicita por patch, mesmo com `--yes`. Aplica a CLAUDE.md L0 e cada CLAUDE.md L2+ em monorepo. Se o migration nao tem essa secao → skip silencioso.
+> **[CLAUDE.md cleanup opt-in]** Apos 3.3, se o migration desta versao tem secao `### 🔧 Content patches — CLAUDE.md (manual, opt-in)`, executar sub-fase **3.2b.CLAUDE** (ver `STRUCTURAL_MERGE_DETAILS.md`). Cada patch e apresentado individualmente com diff + rationale; aprovacao explicita por patch, mesmo com `--yes`. Aplica a CLAUDE.md L0 e cada CLAUDE.md L2+ em monorepo. Patches declarados tem **precedencia** sobre o 3-way (3.2c) para as secoes que cobrem — uteis para `replace-with-import` e remocao de blocos legados que o 3-way nao trata. Se o migration nao tem essa secao → skip silencioso.
 
 ### 3.4 Instalar novos
 
