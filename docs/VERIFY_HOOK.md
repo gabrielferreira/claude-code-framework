@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.55.0 framework-file: docs/VERIFY_HOOK.md -->
+<!-- framework-tag: v2.56.0 framework-file: docs/VERIFY_HOOK.md -->
 # Hooks de automação (pré-commit e PR)
 
 Hooks que bloqueiam ou alertam em momentos críticos do fluxo de desenvolvimento, sem gastar tokens quando tudo está ok.

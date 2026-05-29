@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.55.0 framework-file: docs/README.md -->
+<!-- framework-tag: v2.56.0 framework-file: docs/README.md -->
 <!-- framework-mode: light -->
 # {NOME_DO_PROJETO} — Índice de Documentação
 

@@ -17,7 +17,7 @@ Ao **concluir** um item: mover para `done/` e atualizar tabela abaixo. Ao **desc
 
 | ID | Arquivo | Versão |
 |----|---------|--------|
-| PF8 | [done/PF8.md](done/PF8.md) | pendente release |
+| PF8 | [done/PF8.md](done/PF8.md) | v2.56.0 — 2026-05-29 |
 | SW8 | [done/SW8.md](done/SW8.md) | v2.52.0 — 2026-05-20 |
 | CE9 | [done/CE9.md](done/CE9.md) | v2.52.0 — 2026-05-20 |
 | CE7 | [done/CE7.md](done/CE7.md) | v2.52.0 — 2026-05-20 |

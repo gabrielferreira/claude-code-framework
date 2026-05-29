@@ -7,7 +7,7 @@ model-rationale: Checklist estruturado com thresholds claros para meta tags, Cor
 worktree: false
 tools: [Read, Grep, Glob, Bash]
 ---
-<!-- framework-tag: v2.55.0 framework-file: agents/seo-audit.md -->
+<!-- framework-tag: v2.56.0 framework-file: agents/seo-audit.md -->
 # Agent: SEO Audit
 
 > Sub-agente autônomo que audita páginas públicas em SEO, Core Web Vitals e acessibilidade.

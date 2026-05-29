@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.55.0 framework-file: defaults/pr-rules.md -->
+<!-- framework-tag: v2.56.0 framework-file: defaults/pr-rules.md -->
 ## Entrega via Pull Request (obrigatorio)
 
 **NUNCA push direto para `main` (ou `develop`).** Nem `git push`, nem `--force`, sem exceções. Toda entrega via PR.

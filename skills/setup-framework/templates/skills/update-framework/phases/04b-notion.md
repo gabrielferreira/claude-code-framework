@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.55.0 framework-file: skills/update-framework/phases/04b-notion.md -->
+<!-- framework-tag: v2.56.0 framework-file: skills/update-framework/phases/04b-notion.md -->
 # Fase 4b — Verificar integracao Notion
 
 

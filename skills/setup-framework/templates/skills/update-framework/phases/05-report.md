@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.55.0 framework-file: skills/update-framework/phases/05-report.md -->
+<!-- framework-tag: v2.56.0 framework-file: skills/update-framework/phases/05-report.md -->
 # Fase 5 — Relatório final
 
 

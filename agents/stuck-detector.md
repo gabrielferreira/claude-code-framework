@@ -7,7 +7,7 @@ model-rationale: Matching de padrão de falha com categorias pré-definidas — 
 worktree: false
 tools: [Read, Grep, Glob, Bash]
 ---
-<!-- framework-tag: v2.55.0 framework-file: agents/stuck-detector.md -->
+<!-- framework-tag: v2.56.0 framework-file: agents/stuck-detector.md -->
 # Agent: Stuck Detector
 
 > Sub-agente de diagnóstico invocado quando a sessão principal detecta um loop de retry sem progresso. Analisa o histórico de tentativas, identifica a causa raiz e propõe caminhos de resolução concretos. Não implementa — apenas diagnostica.

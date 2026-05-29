@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.55.0 framework-file: docs/WORKFLOW_DIAGRAM.md -->
+<!-- framework-tag: v2.56.0 framework-file: docs/WORKFLOW_DIAGRAM.md -->
 # Workflow do Claude Code Framework
 
 Como o framework funciona — do setup inicial ao uso diário e atualizações. Resumo conciso; para detalhes, ver as skills e docs específicas referenciadas.

@@ -1,4 +1,4 @@
-<!-- framework-tag: v2.55.0 framework-file: skills/update-framework/phases/03-apply.md -->
+<!-- framework-tag: v2.56.0 framework-file: skills/update-framework/phases/03-apply.md -->
 # Fase 3 — Aplicação
 
 

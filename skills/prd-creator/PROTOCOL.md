@@ -3,7 +3,7 @@ name: prd-creator-protocol
 description: Roteiro detalhado dos 10 passos de analise de causa raiz para criacao de PRDs. Carregado pela skill prd-creator quando o comando /prd dispara.
 user_invocable: false
 ---
-<!-- framework-tag: v2.55.0 framework-file: skills/prd-creator/PROTOCOL.md -->
+<!-- framework-tag: v2.56.0 framework-file: skills/prd-creator/PROTOCOL.md -->
 # PRD Creator — Protocolo de Analise de Causa Raiz
 
 > Roteiro detalhado dos 10 passos. Carregado lazy pela skill `prd-creator` quando `/prd` dispara — NAO indexado como skill consultavel.
