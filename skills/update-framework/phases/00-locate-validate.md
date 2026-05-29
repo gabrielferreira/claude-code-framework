@@ -33,6 +33,22 @@ Se a tag instalada é igual à tag do source → "Framework está atualizado. Na
 
 Se diferente → prosseguir para Fase 1.
 
+### 0.3b Verificar disponibilidade da base 3-way (`THREE_WAY_AVAILABLE`)
+
+A Fase 3 usa um **3-way merge por seção** (sub-fase 3.2c) para detectar mudanças intra-seção. Isso exige obter a **base** — a versão dos templates que o projeto recebeu na instalação anterior — via git no clone do framework. Testar a disponibilidade aqui:
+
+```bash
+# A base existe se a tag instalada resolve no FRAMEWORK_PATH (clone git completo)
+cd ${FRAMEWORK_PATH} && git cat-file -e "${TAG_INSTALADA}^{commit}" 2>/dev/null && echo OK
+```
+
+- **Resolve** (`OK`) → `THREE_WAY_AVAILABLE=true`.
+- **Não resolve** — clone raso (`--depth`) sem a tag, tag inexistente, ou `TAG_INSTALADA=v0.0.0` (projeto pré-versionamento) → `THREE_WAY_AVAILABLE=false`.
+
+Guardar `THREE_WAY_AVAILABLE`. Quando `false`, a Fase 3 pula a 3.2c e cai no comportamento conservador (content patches declarados em 3.2b/3.2b.CLAUDE) — registrar no relatório: "detecção 3-way indisponível: {motivo}; mudanças intra-seção dependem de content patches da migration".
+
+> Mesmo com `THREE_WAY_AVAILABLE=true`, um arquivo específico pode ter base inacessível (ex: template renomeado entre versões) — nesse caso a 3.2c pula só aquele arquivo.
+
 ### 0.4 Detectar modo do framework (light/full)
 
 Ordem de prioridade:

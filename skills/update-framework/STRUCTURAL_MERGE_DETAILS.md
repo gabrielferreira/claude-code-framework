@@ -84,8 +84,12 @@ EXISTENTES = headers em ambas as listas
 ### Passo 4 — Aplicar
 
 - **NOVAS:** extrair conteudo da secao do source (desde header ate proximo header de mesmo nivel ou superior) -> APPEND ao final do arquivo do projeto, na posicao equivalente. Se a secao nova e H3, inserir dentro do H2 correspondente.
-- **REMOVIDAS:** perguntar ao usuario: "Secao '{nome}' foi removida do framework. Remover do seu projeto? [Sim/Nao]"
-- **EXISTENTES:** NAO TOCAR. Conteudo do projeto e sagrado. Zero analise de conteudo, zero heuristica de customizacao.
+- **REMOVIDAS:**
+  - **Se `THREE_WAY_AVAILABLE` (base obtida via `git show TAG_INSTALADA:{path}`):** distinguir origem. Se a secao **existe na base** -> o framework a removeu -> perguntar "Secao '{nome}' foi removida do framework. Remover do seu projeto? [Sim/Nao]". Se a secao **nao existe na base** -> foi o dev que criou -> **preservar sem perguntar** (nao e ruido do framework).
+  - **Senao (sem base):** comportamento conservador atual — perguntar "Secao '{nome}' foi removida do framework. Remover do seu projeto? [Sim/Nao]".
+- **EXISTENTES:**
+  - **Se `THREE_WAY_AVAILABLE`:** NAO resolver aqui — encaminhar para a sub-fase **3.2c (3-way intra-secao)**, que detecta mudancas de conteudo dentro da secao comparando base x novo x projeto.
+  - **Senao:** NAO TOCAR. Conteudo do projeto e sagrado. Zero analise de conteudo (fallback: mudancas intra-secao so chegam via content patches 3.2b/3.2b.CLAUDE, se declarados no migration).
 
 ### Passo 5 — Finalizar
 
@@ -95,7 +99,72 @@ EXISTENTES = headers em ambas as listas
 
 ---
 
+## 3.2c Aplicar 3-way intra-secao (deteccao automatica de mudancas de conteudo)
+
+> **Objetivo:** detectar e aplicar mudancas que o framework fez DENTRO de secoes existentes (regra reescrita, tabela atualizada, instrucao alterada) — o ponto cego do merge structural (Passo 4 "EXISTENTES: NAO TOCAR"). Roda apos o Passo 5 do 3.2, para cada arquivo `structural` ou `manual` modificado.
+
+### Pre-condicao
+
+Executar **apenas se `THREE_WAY_AVAILABLE`** (detectado na Fase 0). Se `false` (clone raso, tag instalada inacessivel, projeto sem tag), **pular** — o fluxo cai no comportamento conservador (content patches declarados em 3.2b/3.2b.CLAUDE). Registrar no relatorio: "deteccao 3-way pulada: base indisponivel ({motivo})".
+
+### As tres fontes
+
+| Fonte | Como obter | Papel |
+|---|---|---|
+| **base** | `cd ${FRAMEWORK_PATH} && git show ${TAG_INSTALADA}:{template-path}` | versao que o projeto recebeu na instalacao anterior |
+| **novo** | `${FRAMEWORK_PATH}/{template-path}` (full) ou `${FRAMEWORK_PATH}/../templates-light/{template-path}` se `FRAMEWORK_MODE=light` | versao atual do framework |
+| **projeto** | arquivo instalado no projeto | base + customizacoes do dev |
+
+Se `git show` falhar para um arquivo especifico (ex: o template foi renomeado entre versoes), tratar **esse arquivo** como base indisponivel e pular (registrar no relatorio).
+
+### Normalizacao (antes de comparar — garante idempotencia)
+
+Ao comparar qualquer par de secoes, normalizar ambos os lados:
+- Ignorar a linha `<!-- framework-tag: ... -->` (muda a cada release sem ser mudanca de conteudo)
+- Remover trailing whitespace de cada linha
+- Normalizar fim de linha (LF) e colapsar `\n` final unico
+
+Sem normalizacao, a tag bumpada ou espacos sobrando gerariam falsos conflitos e quebrariam a regra de idempotencia (rodar 2x = nenhuma mudanca na 2a vez).
+
+### Receita
+
+1. **Segmentar por header** (mesma extracao do 3.2 Passo 2): para `base`, `novo` e `projeto`, mapear cada secao H2/H3 ao seu conteudo (do header ate o proximo header de nivel igual/superior).
+2. **Conjunto de secoes a avaliar:** `EXISTENTES` (secoes presentes em `projeto` E `novo`). (NOVAS/REMOVIDAS ja foram tratadas no 3.2 Passo 4.)
+3. **Para cada secao `s` em EXISTENTES**, sejam `b`, `n`, `p` as versoes normalizadas em base/novo/projeto:
+
+   | Condicao | Significado | Acao |
+   |---|---|---|
+   | `b` ausente (secao nova no framework, ja era EXISTENTE no projeto por coincidencia) | sem base confiavel p/ `s` | tratar como conflito -> perguntar |
+   | `b == n` | framework nao mudou `s` | **SKIP** (preserva projeto, mesmo customizado) |
+   | `b != n` e `p == b` | framework mudou; dev nao customizou | **auto-aplicar** `n` (substituir secao no projeto) + registrar |
+   | `b != n` e `p == n` | dev ja esta na versao nova | **SKIP** (idempotente) |
+   | `b != n` e `p != b` e `p != n` | **conflito**: ambos mexeram | **PERGUNTAR** (nunca auto) |
+
+4. **Pergunta de conflito** (`b != n` e dev customizou): mostrar
+   - O que o **framework** mudou: diff `b -> n` (so a mudanca do framework, focada — nao o diff ruidoso template-vs-projeto)
+   - A versao **atual do dev**: `p`
+   - Opcoes: `[aplicar versao do framework / manter a minha / ver diff completo / pular]`
+   - `aplicar` -> substituir `s` no projeto por `n`. `manter`/`pular` -> registrar "conflito nao resolvido — revisar manualmente". `ver diff completo` -> mostrar os tres lados e perguntar de novo.
+5. **Matching falho:** se o framework mudou uma secao (`b != n`) mas nao ha header correspondente no projeto (dev renomeou o header), registrar no relatorio (categoria 👀): "framework mudou a secao '{nome}', nao encontrei correspondente no seu projeto — revise manualmente". **Nunca** descartar silenciosamente.
+6. **Finalizar:** atualizar framework-tag; rodar a verificacao pos-aplicacao (3.5).
+
+### Excecao CLAUDE.md (strategy `manual`)
+
+O 3-way tambem cobre CLAUDE.md (L0 e cada L2+ em monorepo), substituindo o diff ruidoso do 3.3. Diferenca: como CLAUDE.md e `manual` por politica, **sempre perguntar, mesmo quando `p == b`** (nunca auto-aplicar). O ganho e a pergunta focada (mostra `b -> n`, a mudanca do framework) em vez do diff inteiro template-vs-projeto.
+
+### Precedencia sobre content patches
+
+Se o migration desta versao declara um **content patch** (3.2b) ou **patch CLAUDE.md** (3.2b.CLAUDE) que cobre uma secao, o patch declarado **tem precedencia** sobre o 3-way para aquela secao (o autor quis controle fino — ex: `replace-with-import`). O 3-way cobre automaticamente todas as demais secoes. Resultado: content patches deixam de ser **obrigatorios** para propagar mudancas intra-secao; viram refinamento opcional.
+
+### Relatorio
+
+Registrar: secoes auto-aplicadas (framework mudou, dev nao tocou), conflitos resolvidos (aplicado/mantido), conflitos nao resolvidos (revisar), matchings falhos (👀), e arquivos pulados por base indisponivel.
+
+---
+
 ## 3.2b Aplicar content patches (mudancas intra-secao)
+
+> **Nota (v2.56.0+):** com a sub-fase **3.2c (3-way)**, content patches deixaram de ser **obrigatorios** — o 3-way detecta e aplica mudancas intra-secao automaticamente quando `THREE_WAY_AVAILABLE`. Content patches permanecem como **override de controle fino** (ex: `replace-with-import`, matching complexo, ou quando a base nao esta disponivel) e tem **precedencia** sobre o 3-way para as secoes que cobrem.
 
 Apos o merge structural, verificar se o migration desta versao contem **content patches** — mudancas de conteudo dentro de secoes existentes que o merge structural nao aplica automaticamente.
 

@@ -183,6 +183,7 @@ Estes scripts existem apenas no repo do framework. NAO são copiados para projet
 | `scripts/check-sync.sh` | Validacao de sincronia source-template |
 | `scripts/test-setup.sh` | Teste automatizado de simulacao do setup |
 | `.claude/item-specs/` | Specs detalhadas de itens do backlog — interno do repo do framework |
+| `.claude/dev/` | Guias internos de processo (RELEASE, BACKLOG_GUIDE, AUTHORING) extraídos do CLAUDE.md — interno, não distribuído, sem framework-tag |
 | `CLAUDE.template.md` | Fonte do template de CLAUDE.md — distribuido para projetos como `CLAUDE.md` |
 | `SPECS_INDEX.template.md` | Fonte do template de SPECS_INDEX — distribuido para projetos como `SPECS_INDEX.md` |
 | `SPECS_INDEX_ARCHIVE.template.md` | Fonte do template de SPECS_INDEX_ARCHIVE — distribuido para projetos como `SPECS_INDEX_ARCHIVE.md` |
